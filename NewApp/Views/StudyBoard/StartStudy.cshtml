@@ -1,0 +1,87 @@
+﻿@model NewApp.Models.StudyBoard.StartStudyViewModel
+@{
+    ViewBag.Title = "StartStudy";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+
+
+    string nm = "Guest";
+    if(Model.CurrentUser!=null)
+    { 
+        var profile = Model.CurrentUser.Profiles.FirstOrDefault();
+    
+        if (profile != null)
+        {
+            nm = profile.FirstName + " " + profile.LastName;
+        }
+    }
+}
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">Hello, @nm</div>
+                    <div class="col-lg-4 col-md-4 col-sm-4"><center><h4>@Model.Course.Title</h4></center></div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 text-right">@DateTime.Now</div>
+                </div>
+            </div>           
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-3 col-sm-3">
+        @Html.Action("ChapterList", "StudyBoard", new { @id = Model.CurrentChapter.Id, @cpcontentid = Model.CurrentChapterContent == null ? 0 : Model.CurrentChapterContent.Id })
+    </div>
+    <div class="col-lg-9 col-md-9 col-sm-9">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">                        
+                        <h4>@Model.CurrentChapter.Name</h4>
+                    </div>                   
+                </div>
+            </div>
+            <div class="card-body" style="min-height:300px;">
+               @if(Model.CurrentChapterContent==null)
+               {
+                   <p>@Model.CurrentChapter.Description</p>
+               }
+               else
+                {
+                   <h5>@Model.CurrentChapterContent.Content.Title</h5>
+                   if(Model.CurrentChapterContent.Content.ContentType.Name.Equals("Text"))
+                   {
+                       @Html.Raw(Model.CurrentChapterContent.Content.Description)
+                   }
+                   else if (Model.CurrentChapterContent.Content.ContentType.Name.Equals("Youtube"))
+                   {
+                       
+                       @Html.Raw(Model.CurrentChapterContent.Content.Description)
+                       
+                       <center>
+                           <iframe width="560" height="315" src="@Model.CurrentChapterContent.Content.ContentPath" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                       </center>
+                   }
+                   else if (Model.CurrentChapterContent.Content.ContentType.Name.Equals("Video"))
+                   {
+                       
+                       @Html.Raw(Model.CurrentChapterContent.Content.Description)
+
+                       string vpath = "~/Content/Images/Courses/" + Model.CurrentChapterContent.Content.ContentPath;
+
+                    <center>
+                        <video width="560" height="315" controls autoplay="autoplay">
+                            <source src="@Url.Content(vpath)">
+                        </video>
+                    </center>
+                   }
+                }
+               
+                
+                <hr />
+                @*<center> @Html.ActionLink("Continue", "StartStudy", new { id = Model.Course.Id }, new { @class = "btn btn-lg btn-success", @type = "button" })</center>*@
+            </div>
+        </div>
+    </div>
+
+    
+</div>

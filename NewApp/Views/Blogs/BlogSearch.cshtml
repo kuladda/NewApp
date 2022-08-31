@@ -1,0 +1,24 @@
+﻿@model NewApp.Models.Blogs.SearchViewModel
+@{
+    Layout = null;
+}
+
+<div class="card">
+    <h5 class="card-header">Search</h5>
+    <div class="card-body">
+        @using (Html.BeginForm("SearchPost", "Blogs", FormMethod.Post, new { id = "formId" }))
+        {
+            <div class="input-group">
+
+                <input type="text" id="SearchText" name="SearchText" class="form-control">
+                <span class="input-group-btn">
+                    <button class="btn btn-default" type="submit"><i class="fa fa-search"></i></button>
+                </span>
+
+            </div>
+        }
+    </div>
+    
+    <!-- /.input-group -->
+</div>
+

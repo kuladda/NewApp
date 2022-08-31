@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <meta name="description" content="Online Education Service Provider" />
+    @if (TempData["MetaData"] == null)
+    {
+        <meta name="keywords" content="Kul Adda, Online Examination, Examination, Test, Online Test" />
+    }
+    else
+    {
+        <meta name="keywords" content="Kul Adda, Online Examination, Examination, Test, @TempData["MetaData"].ToString()" />
+    }
+    <meta name="author" content="metatags generator">
+    <meta name="robots" content="index, follow" />
+    <meta name="revisit-after" content="1 month" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed" rel="stylesheet">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122093751-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-122093751-1');
+    </script>
+
+
+    <title>@ViewBag.Title - Welcome :: Kul Adda</title>
+    <link rel="shortcut icon" href="~/Content/Images/favicon.ico" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+   
+    <!-- Navigation -->
+    <nav id="navbar-darkgreen" class="navbar navbar-expand-md navbar-dark fixed-top" style="background-color: #036928;">
+        <div class="container-fluid">
+            @Html.ActionLink("Kul Adda", "Index", "Home", null, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active">@Html.ActionLink("Home", "Index", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Videos", "Videos", "Home", null, new { @class = "nav-link" })</li>
+                    @Html.Partial("_PartialMenu")
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+        @Html.Partial("PartialNotification")
+
+        @RenderBody()
+       
+        
+   
+    <!-- Start footer -->
+    <footer id="mu-footer">
+        <!-- start footer top -->
+        <div class="mu-footer-top" style="background-color: #036928; color: white;padding-top:10px;">
+            <div class="container">
+                <div class="mu-footer-top-area">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <div class="mu-footer-widget">
+                                <h4>Information</h4>
+                                <ul>
+                                    <li><a href="#" style="color: white;">About Us</a></li>
+                                    <li><a href="#" style="color: white;">Examination</a></li>
+                                    <li><a href="#" style="color: white;">Course</a></li>
+                                    <li><a href="~/Blogs/Index/" style="color: white;">Blogs</a></li>
+                                    @*<li><a href="">Sitemap</a></li>*@
+                                    <li><a href="#" style="color: white;">Term Of Use</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <div class="mu-footer-widget">
+                                <h4>Student Help</h4>
+                                <ul>
+                                    <li><a href="#" style="color: white;">Get Started</a></li>
+                                    <li><a href="#" style="color: white;">My Questions</a></li>
+                                    <li><a href="#" style="color: white;">Download Files</a></li>
+                                    <li><a href="#" style="color: white;">Latest Course</a></li>
+                                    <li><a href="#" style="color: white;">Academic News</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <div class="mu-footer-widget">
+                                <h4>Contact Us</h4>
+
+                                <p>For more updates.</p>
+
+                                @*<a class="btn btn-lg btn-default btn-block" href="~/Home/Contact/">Contact Us</a>*@
+
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <div class="mu-footer-widget">
+                                <h4>Address</h4>
+                                <address>
+                                    <p>Global Education Center, 6MF / 5/152, B.H. Colony, Near Old Agam Kuan Thana, Patna - 800 026 , (Bihar), India</p>
+                                    <p>Phone: (+91) 8539992572  </p>
+                                    <p>Website: www.kuladda.com</p>
+                                    <p>Email: info@kuladda.com</p>
+                                </address>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end footer top -->
+       
+    </footer>
+    <!-- End footer -->
+
+    <footer class="py-1 bg-dark">
+        <div class="container">
+            <p><center><font color="white"> Kul Adda &copy; @System.DateTime.Now.Year All Right Reserved.</font></center></p>
+        </div>
+        <!-- /.container -->
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

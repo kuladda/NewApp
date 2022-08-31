@@ -1,0 +1,117 @@
+﻿@model NewApp.Models.Blogs.BlogPostViewModel
+@{
+    ViewBag.Title = "New Blog Post";
+    
+   
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    
+    <link href="~/Scripts/summernote/summernote.css" rel="stylesheet" media="screen">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            New Blog
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("BlogAuthors", "Blogs")">Bloggers</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("BPosts", "Blogs", new { @id = Model.Blog_AuthorId })">Bloggers' Post</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Blog
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><h4></h4></div>
+                </div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("NewPost", "Blogs", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+    <div class="row form-group">
+        <div class="col-lg-8 col-md-8 col-sm-8">
+            @Html.LabelFor(m => m.Title_Clean)
+            @Html.TextBoxFor(m => m.Title_Clean, new { @class = "form-control", placeholder = "Title of Blog", required = "required" })
+            @Html.ValidationMessageFor(m => m.Title_Clean, "", new { @class = "field-validation-error" })
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+            <label for="SelectedTestGroup">Select Category</label>
+            @Html.DropDownListFor(m => m.BlogCategoryId, Model.BlogCategoryList, new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            @Html.LabelFor(m => m.Title)
+            @Html.TextAreaFor(m => m.Title, new { @class = "summernote" })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            @Html.LabelFor(m => m.Article)
+            @Html.TextAreaFor(m => m.Article, new { @class = "summernote" })
+            @Html.ValidationMessageFor(m => m.Article, "", new { @class = "field-validation-error" })
+        </div>
+    </div>
+                    <hr/>
+    <div class="row form-group">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            @Html.LabelFor(m => m.file)
+            @Html.TextBoxFor(m => m.file, new { type = "File" })
+            @Html.ValidationMessageFor(m => m.file)
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <br />
+            @Html.CheckBoxFor(m => m.CommentEnabled) Comment Enabled for this post
+        </div>
+    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-save fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Save
+                    </button>
+
+                    @Html.ActionLink("Cancel", "BPosts", new { @id = Model.Blog_AuthorId }, new { @class = "btn btn-primary", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/summernote/summernote.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.summernote').summernote({
+                height: 150
+            });
+        });
+
+    </script>
+}

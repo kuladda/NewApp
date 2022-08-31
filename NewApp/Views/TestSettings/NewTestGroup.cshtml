@@ -1,0 +1,101 @@
+﻿@model NewApp.Models.Test.TestGroupViewModel
+@{
+    ViewBag.Title = "NewTestGroup";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            New Test Group  of @Model.Test.Title
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "TestSettings", new { id = 0 })">Practice Sets</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("TestGroups", "TestSettings", new { id = Model.Test.Id })">Test Groups</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Test Group
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+           
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label>Group Title <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Group Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label>Group Description </label>
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label>Group Code <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.TestGroupCode, new { @class = "form-control", placeholder = "Test Group Code", required = "required" })
+                            @Html.ValidationMessageFor(m => m.TestGroupCode, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label>Group Display Order <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", placeholder = "Display Order", required = "required" })
+                            @Html.ValidationMessageFor(m => m.DisplayOrder, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsShowRandomSequence)
+                            @Html.LabelFor(m => m.IsShowRandomSequence)
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsTimeLimit)
+                            @Html.LabelFor(m => m.IsTimeLimit)
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.TimeLimit)
+                            @Html.TextBoxFor(m => m.TimeLimit, new { @class = "form-control", placeholder = "Max Time Limit" })
+                            @Html.ValidationMessageFor(m => m.TimeLimit, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label>Total Question <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.TotalQuestion, new { @class = "form-control", placeholder = "Total Questions in Group", required = "required" })
+                            @Html.ValidationMessageFor(m => m.TotalQuestion, "", new { @class = "field-validation-error" })
+                        </div>
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-sm btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-save fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Save
+                    </button>
+
+                    @Html.ActionLink("Cancel", "TestGroups", new { @id = Model.Test.Id }, new { @class = "btn btn-primary", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

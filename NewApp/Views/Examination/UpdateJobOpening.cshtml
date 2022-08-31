@@ -1,0 +1,106 @@
+﻿@model NewApp.Models.Examination.JobOpeningViewModel
+@{
+    ViewBag.Title = "UpdateJobOpening";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><h4>Add New Job Opening</h4></div>
+                </div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Title)
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Course Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.ApplicationStartDate)
+                            @Html.TextBoxFor(m => m.ApplicationStartDate, new { @class = "form-control", placeholder = "Start Date" })
+                            @Html.ValidationMessageFor(m => m.ApplicationStartDate, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.ApplicationEndDate)
+                            @Html.TextBoxFor(m => m.ApplicationEndDate, new { @class = "form-control", placeholder = "End Date" })
+                            @Html.ValidationMessageFor(m => m.ApplicationEndDate, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.ExaminationDate)
+                            @Html.TextBoxFor(m => m.ExaminationDate, new { @class = "form-control", placeholder = "Examination Date" })
+                            @Html.ValidationMessageFor(m => m.ExaminationDate, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.fee)
+                            @Html.TextBoxFor(m => m.fee, new { @class = "form-control", placeholder = "Examination Fee" })
+                            @Html.ValidationMessageFor(m => m.fee, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.Website)
+                            @Html.TextBoxFor(m => m.Website, new { @class = "form-control", placeholder = "Website" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsOnline) Is Online Application Open?
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.MetaData)
+                            @Html.TextBoxFor(m => m.MetaData, new { @class = "form-control", placeholder = "Meta Data" })
+                            @Html.ValidationMessageFor(m => m.MetaData, "", new { @class = "field-validation-error" })
+                        </div>
+                    </div>
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-primary">Save</button>
+
+                    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-info", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+@Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/jqueryui")
+    <script type="text/javascript" src="@Url.Content("~/Scripts/nicEdit.js")"></script>
+    <script type="text/javascript">
+        bkLib.onDomLoaded(function () {
+            new nicEditor({ iconsPath: '../../Scripts/nicEditorIcons.gif' }).panelInstance('Description');
+        });
+        $(function () {
+            $("#ApplicationStartDate").datepicker({
+                changeMonth: true,
+                changeYear: true
+            });
+            $("#ApplicationEndDate").datepicker({
+                changeMonth: true,
+                changeYear: true
+            });
+            $("#ExaminationDate").datepicker({
+                changeMonth: true,
+                changeYear: true
+            });
+        });
+    </script>
+}
+
+

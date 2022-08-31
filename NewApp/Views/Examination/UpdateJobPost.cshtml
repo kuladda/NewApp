@@ -1,0 +1,70 @@
+﻿@model NewApp.Models.Examination.JobPostViewModel
+@{
+    ViewBag.Title = "UpdateJobPost";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><h4>Update Job Post of @Model.Jobopening.Title</h4></div>
+                </div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Title)
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Course Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            @Html.LabelFor(m => m.AgeMinLimit)
+                            @Html.TextBoxFor(m => m.AgeMinLimit, new { @class = "form-control", placeholder = "Min Age Limit" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            @Html.LabelFor(m => m.AgeMaxLimit)
+                            @Html.TextBoxFor(m => m.AgeMaxLimit, new { @class = "form-control", placeholder = "Max Age Limit" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            @Html.LabelFor(m => m.Fee)
+                            @Html.TextBoxFor(m => m.Fee, new { @class = "form-control", placeholder = "Fee" })
+                        </div>
+                    </div>
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-primary">Update</button>
+
+                    @Html.ActionLink("Cancel", "JobPostList", new { id = Model.Jobopening.Id }, new { @class = "btn btn-info", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+
+    <script type="text/javascript" src="@Url.Content("~/Scripts/nicEdit.js")"></script>
+    <script type="text/javascript">
+        bkLib.onDomLoaded(function () {
+            new nicEditor({ iconsPath: '../../Scripts/nicEditorIcons.gif' }).panelInstance('Description');
+        });
+    </script>
+}
+
+

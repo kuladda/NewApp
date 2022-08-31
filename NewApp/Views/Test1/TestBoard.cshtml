@@ -1,0 +1,35 @@
+﻿@model NA.Data.Models.Test
+@{
+    ViewBag.Title = "TestBoard";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+}
+
+<div class="row" ng-app="TestBoardModule">
+    @*<div ng-show="isWaiting" class="loading-dialog" data-loading>
+    </div>*@
+    <div ng-view class="col-lg-9 col-md-8 col-sm-12">
+    </div>
+    <div class="col-lg-3 col-md-4 col-sm-12">
+        <div class="card  text-center">
+            @Html.Action("SquareAds", "Ads")
+        </div>
+        <div class="card  text-center">
+            @Html.Action("VerticalAds", "Ads")
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{ 
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-route.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-sanitize.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/appjs/testboardapp.js")"></script>       
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestDetailsController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Services/testDetailsService.js")"></script> 
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Services/TestService.js")"></script> 
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestSummaryController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Services/TestSummaryService.js")"></script> 
+    <script type="text/javascript" src="@Url.Content("~/Scripts/jquery.touchFlow.js")"></script>
+}

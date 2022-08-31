@@ -1,0 +1,177 @@
+﻿@model NewApp.Models.Account.ManageUserViewModel
+
+@{
+    ViewBag.Title = "ManageUser";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Manage Users
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Users
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<!-- Page Heading/Breadcrumbs -->
+@using (Html.BeginForm())
+                        {
+<div class="form-group row">
+    <div class="col-lg-4">
+        <a href="@Url.Action("AddUser","Account")" class="btn btn-sm btn-primary">
+            <span class="fa-stack fa-1x fa-fw">
+                <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+            </span>
+            Add New User
+        </a>
+        @* @Html.ActionLink("Add New User", "AddUser", "Account", null, new { @class = "btn btn-primary" })
+            @Html.CheckBoxFor(k => k.IsActive, new { onchange = @"form.submit();" }) Active*@
+    </div>
+    <div class="col-4">
+    </div>
+    <div class="col-lg-4">
+        @Html.DropDownListFor(k => k.SelectedRole, Model.UserRoles, new { @class = "form-control", onchange = @"form.submit();" })
+    </div>
+    
+    
+</div>
+                        }
+<!-- /.row -->
+ 
+    <div class="row admin_content">
+        <div class="col-12">           
+            <div class="card">
+                @*<div class="card-header">
+                   
+                     
+                   
+                </div>*@
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>User Name</th>
+                                    <th>Roles</th>
+                                    <th>Is Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.UserList)
+                                {
+                                    var profile = item.Profiles.FirstOrDefault();
+                                    string str = "odd gradeX";
+                                    if (item.Id % 2 == 0)
+                                    {
+                                        str = "even gradeC";
+                                    }
+
+                                    string roles = "";
+                                    foreach (var itemRolw in item.AppRoles)
+                                    {
+                                        roles = roles.Length > 0 ? roles + " || " + itemRolw.Name : itemRolw.Name;
+                                    }
+                                    <tr class="@str" id="@item.Id">
+                                        <td>
+
+                                            <a href='@Url.Action("Resetpassword", "Account", new { @id = item.Id })' title='Reset Password'>
+                                                <span class="fa-stack fa-1x fa-fw">
+                                                    <i class="fa fa-circle fa-stack-2x text-danger"></i>
+                                                    <i class="fa fa-refresh fa-stack-1x fa-inverse"></i>
+                                                </span>
+                                            </a>
+
+                                            <a href='@Url.Action("UserProfile", "Account", new { @id = item.Id })' title='User Profile'>
+                                                <span class="fa-stack fa-1x fa-fw">
+                                                    <i class="fa fa-circle fa-stack-2x text-success"></i>
+                                                    <i class="fa fa-user fa-stack-1x fa-inverse"></i>
+                                                </span>
+                                            </a>
+                                            <a class="deleteuser" href="#" title="Delete User">
+                                                <span class="fa-stack fa-1x fa-fw">
+                                                    <i class="fa fa-circle fa-stack-2x text-danger"></i>
+                                                    <i class="fa fa-close fa-stack-1x fa-inverse"></i>
+                                                </span>
+                                            </a>
+                                        </td>
+                                        @if (profile == null)
+                                        {
+                                            <td></td>
+                                        }
+                                        else
+                                        {
+                                            string sName = profile.FirstName;
+                                            sName = profile.MiddleName == null ? sName : sName + " " + profile.MiddleName;
+                                            sName = profile.LastName == null ? sName : sName + " " + profile.LastName;
+
+                                            <td>@sName</td>
+                                        }
+                                        <td>@item.Username</td>
+
+                                        <td>@roles</td>
+                                        <td>@item.Active</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var table1 = $('#dataTables-example').DataTable({ "lengthMenu": [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]] });
+            $("#dataTables-example").on('click', '.deleteuser', function () {
+                if (confirm('Are you sure you want to delete this user?')) {
+                    var parent1 = $(this).parent('td').parent('tr');
+
+                    var trid = parent1.attr('id');
+
+                    $.ajax({
+                        cache: false,
+                        type: "GET",
+                        url: "/Account/DeleteUser/",
+                        data: { "id": trid },
+                        success: function (data) {
+
+                            if (data == "Yes") {
+
+                                table1.row(parent1).remove().draw(false);
+                                alert("User deleted successfullly!");
+                            }
+                            else {
+                                alert("There are some refernce associated with this user so this user could not be deleted!");
+                            }
+                        },
+                        error: function (xhr, ajaxOptions, thrownError) {
+                            alert("Invalid user to delete!");
+                        }
+                    });
+                }
+
+            });
+        });
+    </script>
+}

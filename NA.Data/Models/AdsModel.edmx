@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdsDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AdsMailLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailId" Type="int" Nullable="false" />
+          <Property Name="AdsRecordId" Type="int" Nullable="false" />
+          <Property Name="SendDateUtc" Type="datetime" Nullable="false" />
+          <Property Name="IsSuccessfulSet" Type="bit" Nullable="false" />
+          <Property Name="EmailAccountId" Type="int" />
+        </EntityType>
+        <EntityType Name="AdsRecord">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Width" Type="int" />
+          <Property Name="Height" Type="int" />
+          <Property Name="IsHorizantal" Type="bit" />
+          <Property Name="IsCodeAvailable" Type="bit" />
+          <Property Name="Link" Type="nvarchar" MaxLength="1000" />
+          <Property Name="HTMLCode" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="DisplayOrder" Type="int" />
+          <Property Name="IsSquare" Type="bit" />
+          <Property Name="Publisher" Type="nvarchar" MaxLength="250" />
+          <Property Name="MailSubject" Type="nvarchar" MaxLength="1000" />
+          <Property Name="IsMailable" Type="bit" />
+        </EntityType>
+        <EntityType Name="Email">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmailId" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="MailSendStatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="EmailAccount">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="255" />
+          <Property Name="Host" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Port" Type="int" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="EnableSsl" Type="bit" Nullable="false" />
+          <Property Name="UseDefaultCredentials" Type="bit" Nullable="false" />
+          <Property Name="AddedBy" Type="int" />
+          <Property Name="IsDefault" Type="bit" />
+        </EntityType>
+        <Association Name="FK_AdsMailLog_AdsRecord">
+          <End Role="AdsRecord" Type="Self.AdsRecord" Multiplicity="1" />
+          <End Role="AdsMailLog" Type="Self.AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AdsRecord">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="AdsRecordId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AdsMailLog_Email">
+          <End Role="Email" Type="Self.Email" Multiplicity="1" />
+          <End Role="AdsMailLog" Type="Self.AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="EmailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AdsMailLog_EmailAccount">
+          <End Role="EmailAccount" Type="Self.EmailAccount" Multiplicity="0..1" />
+          <End Role="AdsMailLog" Type="Self.AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmailAccount">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="EmailAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AdsDBModelStoreContainer">
+          <EntitySet Name="AdsMailLog" EntityType="Self.AdsMailLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AdsRecord" EntityType="Self.AdsRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Email" EntityType="Self.Email" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmailAccount" EntityType="Self.EmailAccount" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AdsMailLog_AdsRecord" Association="Self.FK_AdsMailLog_AdsRecord">
+            <End Role="AdsRecord" EntitySet="AdsRecord" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AdsMailLog_Email" Association="Self.FK_AdsMailLog_Email">
+            <End Role="Email" EntitySet="Email" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AdsMailLog_EmailAccount" Association="Self.FK_AdsMailLog_EmailAccount">
+            <End Role="EmailAccount" EntitySet="EmailAccount" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLog" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdsDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AdsRecord">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Width" Type="Int32" />
+          <Property Name="Height" Type="Int32" />
+          <Property Name="IsHorizantal" Type="Boolean" />
+          <Property Name="IsCodeAvailable" Type="Boolean" />
+          <Property Name="Link" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="HTMLCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <Property Name="IsSquare" Type="Boolean" />
+          <Property Name="Publisher" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MailSubject" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="IsMailable" Type="Boolean" />
+          <NavigationProperty Name="AdsMailLogs" Relationship="AdsDBModel.FK_AdsMailLog_AdsRecord" FromRole="AdsRecord" ToRole="AdsMailLog" />
+        </EntityType>
+        <EntityContainer Name="AdsDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AdsRecords" EntityType="Self.AdsRecord" />
+          <EntitySet Name="Emails" EntityType="AdsDBModel.Email" />
+          <EntitySet Name="EmailAccounts" EntityType="AdsDBModel.EmailAccount" />
+          <EntitySet Name="AdsMailLogs" EntityType="AdsDBModel.AdsMailLog" />
+          <AssociationSet Name="FK_AdsMailLog_AdsRecord" Association="AdsDBModel.FK_AdsMailLog_AdsRecord">
+            <End Role="AdsRecord" EntitySet="AdsRecords" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AdsMailLog_Email" Association="AdsDBModel.FK_AdsMailLog_Email">
+            <End Role="Email" EntitySet="Emails" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AdsMailLog_EmailAccount" Association="AdsDBModel.FK_AdsMailLog_EmailAccount">
+            <End Role="EmailAccount" EntitySet="EmailAccounts" />
+            <End Role="AdsMailLog" EntitySet="AdsMailLogs" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Email">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailId" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MailSendStatus" Type="Boolean" />
+          <NavigationProperty Name="AdsMailLogs" Relationship="AdsDBModel.FK_AdsMailLog_Email" FromRole="Email" ToRole="AdsMailLog" />
+        </EntityType>
+        <EntityType Name="EmailAccount">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Host" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Port" Type="Int32" Nullable="false" />
+          <Property Name="Username" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="EnableSsl" Type="Boolean" Nullable="false" />
+          <Property Name="UseDefaultCredentials" Type="Boolean" Nullable="false" />
+          <Property Name="AddedBy" Type="Int32" />
+          <Property Name="IsDefault" Type="Boolean" />
+          <NavigationProperty Name="AdsMailLogs" Relationship="AdsDBModel.FK_AdsMailLog_EmailAccount" FromRole="EmailAccount" ToRole="AdsMailLog" />
+        </EntityType>
+        <EntityType Name="AdsMailLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmailId" Type="Int32" Nullable="false" />
+          <Property Name="AdsRecordId" Type="Int32" Nullable="false" />
+          <Property Name="SendDateUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsSuccessfulSet" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AdsRecord" Relationship="AdsDBModel.FK_AdsMailLog_AdsRecord" FromRole="AdsMailLog" ToRole="AdsRecord" />
+          <NavigationProperty Name="Email" Relationship="AdsDBModel.FK_AdsMailLog_Email" FromRole="AdsMailLog" ToRole="Email" />
+          <Property Name="EmailAccountId" Type="Int32" />
+          <NavigationProperty Name="EmailAccount" Relationship="AdsDBModel.FK_AdsMailLog_EmailAccount" FromRole="AdsMailLog" ToRole="EmailAccount" />
+        </EntityType>
+        <Association Name="FK_AdsMailLog_AdsRecord">
+          <End Type="AdsDBModel.AdsRecord" Role="AdsRecord" Multiplicity="1" />
+          <End Type="AdsDBModel.AdsMailLog" Role="AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AdsRecord">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="AdsRecordId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AdsMailLog_Email">
+          <End Type="AdsDBModel.Email" Role="Email" Multiplicity="1" />
+          <End Type="AdsDBModel.AdsMailLog" Role="AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="EmailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AdsMailLog_EmailAccount">
+          <End Type="AdsDBModel.EmailAccount" Role="EmailAccount" Multiplicity="0..1" />
+          <End Type="AdsDBModel.AdsMailLog" Role="AdsMailLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmailAccount">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AdsMailLog">
+              <PropertyRef Name="EmailAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdsDBModelStoreContainer" CdmEntityContainer="AdsDBEntities">
+          <EntitySetMapping Name="AdsRecords">
+            <EntityTypeMapping TypeName="AdsDBModel.AdsRecord">
+              <MappingFragment StoreEntitySet="AdsRecord">
+                <ScalarProperty Name="IsMailable" ColumnName="IsMailable" />
+                <ScalarProperty Name="MailSubject" ColumnName="MailSubject" />
+                <ScalarProperty Name="Publisher" ColumnName="Publisher" />
+                <ScalarProperty Name="IsSquare" ColumnName="IsSquare" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Width" ColumnName="Width" />
+                <ScalarProperty Name="Height" ColumnName="Height" />
+                <ScalarProperty Name="IsHorizantal" ColumnName="IsHorizantal" />
+                <ScalarProperty Name="IsCodeAvailable" ColumnName="IsCodeAvailable" />
+                <ScalarProperty Name="Link" ColumnName="Link" />
+                <ScalarProperty Name="HTMLCode" ColumnName="HTMLCode" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Emails">
+            <EntityTypeMapping TypeName="AdsDBModel.Email">
+              <MappingFragment StoreEntitySet="Email">
+                <ScalarProperty Name="MailSendStatus" ColumnName="MailSendStatus" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmailAccounts">
+            <EntityTypeMapping TypeName="AdsDBModel.EmailAccount">
+              <MappingFragment StoreEntitySet="EmailAccount">
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="UseDefaultCredentials" ColumnName="UseDefaultCredentials" />
+                <ScalarProperty Name="EnableSsl" ColumnName="EnableSsl" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Port" ColumnName="Port" />
+                <ScalarProperty Name="Host" ColumnName="Host" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AdsMailLogs">
+            <EntityTypeMapping TypeName="AdsDBModel.AdsMailLog">
+              <MappingFragment StoreEntitySet="AdsMailLog">
+                <ScalarProperty Name="EmailAccountId" ColumnName="EmailAccountId" />
+                <ScalarProperty Name="IsSuccessfulSet" ColumnName="IsSuccessfulSet" />
+                <ScalarProperty Name="SendDateUtc" ColumnName="SendDateUtc" />
+                <ScalarProperty Name="AdsRecordId" ColumnName="AdsRecordId" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

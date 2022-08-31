@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b32c84c01e1a4bb4bf026ad99592f81e" Name="Diagram1" ZoomLevel="98">
+        <EntityTypeShape EntityType="NewAppDBModel.Question" Width="1.5" PointX="8.5" PointY="0.875" />
+        <EntityTypeShape EntityType="NewAppDBModel.QuestionChoice" Width="1.5" PointX="12" PointY="6.875" />
+        <EntityTypeShape EntityType="NewAppDBModel.QuestionsAnswer" Width="1.5" PointX="14.25" PointY="9.5" />
+        <EntityTypeShape EntityType="NewAppDBModel.Subject" Width="1.5" PointX="5.25" PointY="11.375" />
+        <EntityTypeShape EntityType="NewAppDBModel.TestGroup" Width="1.5" PointX="9.75" PointY="12.375" />
+        <EntityTypeShape EntityType="NewAppDBModel.TestLanguage" Width="1.5" PointX="5.25" PointY="14" />
+        <AssociationConnector Association="NewAppDBModel.FK_Question_TestGroup" />
+        <AssociationConnector Association="NewAppDBModel.FK_QuestionChoice_Question" />
+        <AssociationConnector Association="NewAppDBModel.FK_QuestionsAnswer_Question" />
+        <AssociationConnector Association="NewAppDBModel.FK_QuestionsAnswer_QuestionChoice" />
+        <AssociationConnector Association="NewAppDBModel.FK_QuestionsAnswer_TestGroup" />
+        <EntityTypeShape EntityType="NewAppDBModel.DifficultType" Width="1.5" PointX="0.75" PointY="0.875" />
+        <EntityTypeShape EntityType="NewAppDBModel.Course" Width="1.5" PointX="3.5" PointY="6.375" />
+        <EntityTypeShape EntityType="NewAppDBModel.JobPost" Width="1.5" PointX="10.5" PointY="18" />
+        <AssociationConnector Association="NewAppDBModel.FK_Question_Course" />
+        <EntityTypeShape EntityType="NewAppDBModel.Examination" Width="1.5" PointX="4.25" PointY="2.375" />
+        <EntityTypeShape EntityType="NewAppDBModel.ChapterContent" Width="1.5" PointX="13.75" PointY="11.5" />
+        <EntityTypeShape EntityType="NewAppDBModel.Content" Width="1.5" PointX="0.75" PointY="4.75" />
+        <EntityTypeShape EntityType="NewAppDBModel.ContentType" Width="1.5" PointX="1.5" PointY="13.875" />
+        <EntityTypeShape EntityType="NewAppDBModel.JobOppening" Width="1.5" PointX="13.25" PointY="1.125" />
+        <EntityTypeShape EntityType="NewAppDBModel.Test" Width="1.5" PointX="3" PointY="4.625" />
+        <EntityTypeShape EntityType="NewAppDBModel.TestResult" Width="1.5" PointX="10.5" PointY="7" />
+        <AssociationConnector Association="NewAppDBModel.FK_ChapterContent_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_Content_ContentType" />
+        <AssociationConnector Association="NewAppDBModel.FK_Course_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_Examination_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_Examination_Content1" />
+        <AssociationConnector Association="NewAppDBModel.FK_JobOppening_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_JobOppening_Content1" />
+        <AssociationConnector Association="NewAppDBModel.FK_Question_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_Content" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_Course" />
+        <AssociationConnector Association="NewAppDBModel.FK_TestResult_Course" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_DifficultType" />
+        <AssociationConnector Association="NewAppDBModel.FK_JobOppening_Examination" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_Examination" />
+        <AssociationConnector Association="NewAppDBModel.FK_JobPost_JobOppening" />
+        <AssociationConnector Association="NewAppDBModel.FK_Question_Test" />
+        <AssociationConnector Association="NewAppDBModel.FK_QuestionsAnswer_TestResult" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_Subject" />
+        <AssociationConnector Association="NewAppDBModel.FK_dbo_TestGroup_dbo_Test_TestId" />
+        <AssociationConnector Association="NewAppDBModel.FK_Test_TestLanguage" />
+        <AssociationConnector Association="NewAppDBModel.FK_TestResult_Test" />
+        <EntityTypeShape EntityType="NewAppDBModel.Chapter" Width="1.5" PointX="5.75" PointY="16.625" />
+        <AssociationConnector Association="NewAppDBModel.FK_Chapter_Chapter" />
+        <AssociationConnector Association="NewAppDBModel.FK_Chapter_Course" />
+        <AssociationConnector Association="NewAppDBModel.FK_ChapterContent_Chapter" />
+        <AssociationConnector Association="NewAppDBModel.FK_Question_ParentQuestionId" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

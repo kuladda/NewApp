@@ -1,0 +1,433 @@
+﻿@model NewApp.Models.Student.StudentViewModel
+@{
+    ViewBag.Title = "NewStudent";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            New Student - @Model.Organization.Name
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Student", new { id = Model.Organization.Id })">Students</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Student
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+           
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @*@Html.ValidationSummary(true)*@
+                    if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <h6>
+                                <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                                <strong>Validation Errors</strong><br />
+                                @Html.ValidationSummary()
+                            </h6>
+                        </div>
+                    }
+                    
+                    
+                   
+                    <div class="row form-group">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Academic Year <span class="required">*</span></label>
+                            <div class="row">
+                                <div class="col-6">@Html.TextBoxFor(m => m.AcademicYear, new { @class = "form-control", placeholder = "From Academic Year", required = "required" })</div>
+                                <div class="col-6">@Html.TextBoxFor(m => m.ToAcademicYear, new { @class = "form-control", placeholder = "To Academic Year", required = "required" })</div>
+                            </div>  
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Class <span class="required">*</span></label>
+                            @Html.DropDownListFor(m => m.ClassId, Model.ClassList, new { @class = "form-control" })
+                        </div> 
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Section </label>
+                            @Html.DropDownListFor(m => m.SectionId, Model.SectionList, new { @class = "form-control" })
+                        </div>                         
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Roll No</label>
+                            @Html.TextBoxFor(m => m.RollNo, new { @class = "form-control", placeholder = "Roll No" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Registration No </label>
+                            @Html.TextBoxFor(m => m.RegistrationNo, new { @class = "form-control", placeholder = "Registration No" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Student Code <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.StudentCode, new { @class = "form-control", placeholder = "Student Code", required = "required" })
+                        </div>
+                    </div>
+                    <div class="row form-group">                        
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">First Name <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", placeholder = "First Name", required = "required" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Middle Name</label>
+                            @Html.TextBoxFor(m => m.MiddleName, new { @class = "form-control", placeholder = "Middle Name" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Last Name <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", placeholder = "Last Name", required = "required" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Gender <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.Gender, Model.GenderList, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row form-group">                        
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Date Of Birth <font color="red">*</font></label>
+                            <div class="row">
+                                <div class="col-4">
+                                    @Html.DropDownListFor(m => m.DayBirth, Model.DayBirthList, new { @class = "form-control" })
+                                </div>
+                                <div class="col-4">
+                                    @Html.DropDownListFor(m => m.MonthBirth, Model.MonthBirthList, new { @class = "form-control" })
+                                </div>
+                                <div class="col-4">
+                                    @Html.DropDownListFor(m => m.YearBirth, Model.YearBirthList, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>                        
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Joining Date (MM/DD/YYYY)</label>
+                            @Html.TextBoxFor(m => m.DateOfJoining,"{0:MM/dd/yyyy}", new { @class = "form-control", placeholder = "Joining Date" })
+                        </div>                       
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Category <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Caste </label>
+                            @Html.TextBoxFor(m => m.Caste, new { @class = "form-control", placeholder = "Caste" })
+                        </div>
+                        
+                    </div>
+                    <div class="alert alert-secondary">
+                        <div class="col-lg-12 col-md-12 col-sm-12 text-center">
+                            <h5>Parent's Details</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Father Name <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.FatherName, new { @class = "form-control", placeholder = "Father Name", required = "required" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Father Qualification</label>
+                            @Html.TextBoxFor(m => m.FatherQualification, new { @class = "form-control", placeholder = "Father Qualification" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Father Occupation</label>
+                            @Html.TextBoxFor(m => m.FatherOccupation, new { @class = "form-control", placeholder = "Father Occupation" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Father Mobile No <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.FatherMobile, new { @class = "form-control", placeholder = "Father Mobile No", required = "required" })
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Father Email Id</label>
+                            @Html.TextBoxFor(m => m.FatherEmail, new { @class = "form-control", placeholder = "Father Email Id" })
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Mother Name <span class="required">*</span></label>
+                            @Html.TextBoxFor(m => m.MotherName, new { @class = "form-control", placeholder = "Mother Name", required = "required" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Mother Qualification</label>
+                            @Html.TextBoxFor(m => m.MotherQualification, new { @class = "form-control", placeholder = "Mother Qualification" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Mother Occupation</label>
+                            @Html.TextBoxFor(m => m.MotherOccupation, new { @class = "form-control", placeholder = "Mother Occupation" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Mother Mobile No</label>
+                            @Html.TextBoxFor(m => m.MotherMobile, new { @class = "form-control", placeholder = "Mother Mobile No" })
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Mother Email Id</label>
+                            @Html.TextBoxFor(m => m.MotherEmail, new { @class = "form-control", placeholder = "Mother Email Id" })
+                        </div>
+                    </div>
+                    <div class="alert alert-secondary">
+                        <div class="col-lg-12 col-md-12 col-sm-12 text-center">
+                            <h5>Contact Details</h5>
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <h6>Parmanent Address</h6>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address Line 1 <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.ParmanentAddress.Address1, new { @class = "form-control", placeholder = "Address Line 1" })
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address Line 2</label>
+                            @Html.TextBoxFor(m => m.ParmanentAddress.Address2, new { @class = "form-control", placeholder = "Address Line 2" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select Country <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.ParmanentAddress.CountryId, Model.ParmanentAddress.CountryList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select State <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.ParmanentAddress.StateId, Model.ParmanentAddress.StateList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select District <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.ParmanentAddress.DistrictId, Model.ParmanentAddress.DistrictList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">City</label>
+                            @Html.TextBoxFor(m => m.ParmanentAddress.City, new { @class = "form-control", placeholder = "City" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Pincode</label>
+                            @Html.TextBoxFor(m => m.ParmanentAddress.Pincode, new { @class = "form-control", placeholder = "Pincode" })
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <h6>Postal Address</h6>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address Line 1 <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.PostalAddress.Address1, new { @class = "form-control", placeholder = "Address Line 1" })
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address Line 2</label>
+                            @Html.TextBoxFor(m => m.PostalAddress.Address2, new { @class = "form-control", placeholder = "Address Line 2" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select Country <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.PostalAddress.CountryId, Model.PostalAddress.CountryList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select State <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.PostalAddress.StateId, Model.PostalAddress.StateList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select District <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.PostalAddress.DistrictId, Model.PostalAddress.DistrictList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">City</label>
+                            @Html.TextBoxFor(m => m.PostalAddress.City, new { @class = "form-control", placeholder = "City" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Pincode</label>
+                            @Html.TextBoxFor(m => m.PostalAddress.Pincode, new { @class = "form-control", placeholder = "Pincode" })
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-secondary">
+                        <div class="col-lg-12 col-md-12 col-sm-12 text-center">
+                            <h5>Medical & Other Details</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Blood Group </label>
+                            @Html.DropDownListFor(m => m.BloodGroupId, Model.BloodGroupList, new { @class = "form-control" })
+                        </div>  
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Height </label>
+                            @Html.DropDownListFor(m => m.HeightId, Model.HeightList, new { @class = "form-control" })
+                        </div>  
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Weight (in KG)</label>
+                            @Html.TextBoxFor(m => m.Weight, new { @class = "form-control", placeholder = "Weight" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="author">Identification Mark </label>
+                            @Html.TextBoxFor(m => m.IdentificationMark, new { @class = "form-control", placeholder = "Identification Mark" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="author">Other Information </label>
+                            @Html.TextBoxFor(m => m.OtherInformation, new { @class = "form-control", placeholder = "Other Information" })
+                        </div>
+                    </div>
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+
+                     <button type="submit" class="btn btn-sm btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-save fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Save
+                    </button>
+
+                    @Html.ActionLink("Cancel", "Index", new { id = Model.Organization.Id }, new { @class = "btn btn-info", @type = "button" })
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts{
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @Scripts.Render("~/bundles/jqueryui")
+
+    <script type="text/javascript">
+
+        $(function () {
+            $("#ParmanentAddress_CountryId").change(function () {
+                var selectedItem = $(this).val();
+
+                var ddlStates = $("#ParmanentAddress_StateId");
+                ddlStates.html('');
+                ddlStates.append($('<option></option>').val("Please Wait....").html("Please Wait...."));
+
+                $.ajax({
+                    cache: false,
+                    type: "GET",
+                    url: "/Common/GetStateList/",
+                    data: { "id": selectedItem },
+                    success: function (data) {
+                        ddlStates.html('');
+                        $.each(data, function (id, option) {
+                            ddlStates.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('Failed to retrieve states.');
+                        ddlStates.html('');
+                        ddlStates.append($('<option></option>').val("0").html("Select District"));
+                    }
+                });
+            });
+
+
+            $("#ParmanentAddress_StateId").change(function () {
+                var selectedItem = $(this).val();
+                var ddlDistrict = $("#ParmanentAddress_DistrictId");
+                ddlDistrict.html('');
+                ddlDistrict.append($('<option></option>').val("Please Wait....").html("Please Wait...."));
+
+                $.ajax({
+                    cache: false,
+                    type: "GET",
+                    url: "/Common/GetDistrictList/",
+                    data: { "id": selectedItem },
+                    success: function (data) {
+                        ddlDistrict.html('');
+                        $.each(data, function (id, option) {
+                            ddlDistrict.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('Failed to retrieve states.');
+                        ddlDistrict.html('');
+                        ddlDistrict.append($('<option></option>').val("0").html("Select District"));
+                    }
+                });
+            });
+
+            $("#PostalAddress_CountryId").change(function () {
+                var selectedItem = $(this).val();
+
+                var ddlStates = $("#PostalAddress_StateId");
+                ddlStates.html('');
+                ddlStates.append($('<option></option>').val("Please Wait....").html("Please Wait...."));
+
+                $.ajax({
+                    cache: false,
+                    type: "GET",
+                    url: "/Common/GetStateList/",
+                    data: { "id": selectedItem },
+                    success: function (data) {
+                        ddlStates.html('');
+                        $.each(data, function (id, option) {
+                            ddlStates.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('Failed to retrieve states.');
+                        ddlStates.html('');
+                        ddlStates.append($('<option></option>').val("0").html("Select District"));
+                    }
+                });
+            });
+
+
+            $("#PostalAddress_StateId").change(function () {
+                var selectedItem = $(this).val();
+                var ddlDistrict = $("#PostalAddress_DistrictId");
+                ddlDistrict.html('');
+                ddlDistrict.append($('<option></option>').val("Please Wait....").html("Please Wait...."));
+
+                $.ajax({
+                    cache: false,
+                    type: "GET",
+                    url: "/Common/GetDistrictList/",
+                    data: { "id": selectedItem },
+                    success: function (data) {
+                        ddlDistrict.html('');
+                        $.each(data, function (id, option) {
+                            ddlDistrict.append($('<option></option>').val(option.Value).html(option.Text));
+                        });
+
+                    },
+                    error: function (xhr, ajaxOptions, thrownError) {
+                        alert('Failed to retrieve states.');
+                        ddlDistrict.html('');
+                        ddlDistrict.append($('<option></option>').val("0").html("Select District"));
+                    }
+                });
+            });
+
+            $("#DateOfJoining").datepicker({
+                changeMonth: true,
+                changeYear: true
+            });
+
+        });
+    </script>
+}
+
+
+
+

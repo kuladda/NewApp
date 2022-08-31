@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="mt-4 mb-3">Welcome to Dashboard</h2>
+<div class="row admin_content">
+
+    <div class="col-lg-3 col-md-4 mb-3">
+        <div class="card h-100  text-center">
+            <a href="~/TestSettings/AttemptedTests">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-check fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h5>Attempeted Test</h5>
+                    <p>Total Test Attempted: @Model.TotalAttempetedTest</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-4 mb-3">
+        <div class="card  h-100 text-center">
+            <a href="~/Account/Logout">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-sign-out fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h5>Log Out</h5>
+                    <p>Click Here to Log Out</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

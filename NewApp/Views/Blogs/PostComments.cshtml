@@ -1,0 +1,63 @@
+﻿@model NewApp.Models.Blogs.PostCommentViewModel
+@using NewApp.Extensions
+@{
+    Layout = null;
+}
+<div class="well">
+    <h4>Leave a Comment:</h4>
+    @using (Html.BeginForm("SubmitPostComments", "Blogs", FormMethod.Post))
+    {
+        <div class="form-group">
+            @Html.TextBoxFor(m=>m.Name, new { @class = "form-control", placeholder = "Name", required = "required" } )
+               
+        </div>
+        <div class="form-group">
+            
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email", required = "required" })
+             
+        </div>
+        <div class="form-group">
+           @Html.LabelFor(m => m.Comment)
+            @Html.TextAreaFor(m => m.Comment, new { @class = "form-control", rows = "3", required = "required" })            
+        </div>
+
+    <div class="row form-group">
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                @Html.LabelFor(m => m.ValidationCode)
+                @Html.TextBoxFor(m => m.ValidationCode, new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.ValidationCode)
+                @Html.HiddenFor(m => m.Code)
+                @Html.HiddenFor(m => m.Blog_PostId)
+            </div>
+            <div class="col-lg-9 col-md-9 col-sm-9">
+                <br />
+                <label style="color:red">@Model.Code</label>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    }
+</div>
+
+<hr>
+@foreach (var item in Model.CommentList)
+{
+    <div class="media">
+        <a class="pull-left" href="#">
+            <img class="media-object" src="~/Content/Images/imgcomment.jpg" alt="">
+        </a>
+        <div class="media-body">
+            <h4 class="media-heading">
+                @item.Blog_User.Name
+                <small>@item.CommentedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</small>
+            </h4>
+            @item.Comment
+        </div>
+    </div>
+}
+
+@if(Model.CommentList.Count>0)
+{ 
+<hr/>
+}

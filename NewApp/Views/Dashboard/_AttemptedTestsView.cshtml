@@ -1,0 +1,84 @@
+﻿@model List<NA.Data.Models.TestResult>
+@using NewApp.Extensions
+<div class="card">
+    <div class="card-header card-headerBG">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 p-2 text-left">
+                <h6>Attempted Sets</h6>
+            </div>
+            <div class="col-lg-6 col-md-6 p-2 text-right">
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Test</th>
+                        <th>StartedOn</th>
+                        <th>Attempeted</th>
+                        <th>Is Completed</th>
+                        <th>CompletedOn</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+
+                        string str = "odd gradeX";
+                        if (item.Id % 2 == 0)
+                        {
+                            str = "even gradeC";
+                        }
+
+                        <tr class="@str">
+                            @if (item.IsTestCompleted == true)
+                            {
+                                <td>                                    
+                                    <a href='@Url.Action("TestSummary", "Test1", new { @id = item.Id })' title='Show Summary'>
+                                        <span class="fa-stack fa-1x fa-fw">
+                                            <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                                            <i class="fa fa-list-alt fa-stack-1x fa-inverse"></i>
+                                        </span>
+                                    </a>
+                                </td>
+                                
+                            }
+                            else
+                            {
+                                <td>
+                                    
+                                    <a href='@Url.Action("TestBoard", "Test1", new { @id = @item.Test.TestCode })' title='Start Now'>
+                                        <span class="fa-stack fa-1x fa-fw">
+                                            <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                                            <i class="fa fa-play-circle fa-stack-1x fa-inverse"></i>
+                                        </span>
+                                    </a>
+                                </td>
+                            }
+                                                       
+                            <td>@item.Test.Title</td>
+                            <td>@item.TestAssignOn.Value.ConvertToLocalUserDateTime()</td>
+                            <td>@item.QuestionsAnswers.Count</td>
+                            <td>@item.IsTestCompleted</td>
+                            @if (item.TestCompletedOn == null)
+                            {
+                                <td></td>
+                            }
+                            else
+                            {
+                                <td>@item.TestCompletedOn.Value.ConvertToLocalUserDateTime()</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+

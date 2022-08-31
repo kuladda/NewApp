@@ -1,0 +1,71 @@
+﻿@model NewApp.Models.Dashboard.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutRegistered.cshtml";
+    <link href="~/Content/font-awesome/css/font-awesome.min.css" rel="stylesheet" media="screen">
+    <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<p></p>
+<div class="card">
+    <div class="card-header card-headerBG">
+        <div class="row">
+            <div class="col-lg-4 col-md-4">
+                <h6> Welcome to Kul Adda</h6>
+            </div>
+            <div class="col-lg-4 col-md-4 text-center">
+                Date: @Model.CurrentDateTime
+            </div>
+            <div class="col-lg-4 col-md-4 text-center">
+                @using (Html.BeginForm())
+                {
+                    @Html.DropDownListFor(k => k.SelectedDays, Model.ListOfDays, new { @class = "form-control", onchange = @"form.submit();" })
+                }
+            </div>
+        </div>
+        
+    </div>
+    <div class="card-body">
+        <div class="row">
+            @if (string.IsNullOrEmpty(Model.UserProfile.FirstName))
+            {
+                <div class="col-lg-12 col-md-12 p-2">
+                    Please complete your profile details @Html.ActionLink("Click Here", "ProfileDetails", "Dashboard")
+                </div>
+            }
+
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>TestAttempted Sets</b>: @Model.TestResults.Count()
+            </div>
+
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>Completed Sets</b>: @Model.TestResults.Count(k => k.IsTestCompleted == true)
+            </div>
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>Incompleted Sets</b>: @Model.TestResults.Count(k => k.IsTestCompleted == false)
+            </div>
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>Questions Attempted</b>: @Model.TestResults.Sum(k => k.QuestionsAnswers.Count)
+            </div>
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>Correct Questions Attempted</b>: @Model.TestResults.Sum(k => k.QuestionsAnswers.Count(n => n.QuestionChoice.IsCorrect == true))
+            </div>
+            <div class="col-lg-4 col-md-4 p-2">
+                <b>Incorrect Questions Attempted</b>: @Model.TestResults.Sum(k => k.QuestionsAnswers.Count(n => n.QuestionChoice.IsCorrect == null || n.QuestionChoice.IsCorrect == false))
+            </div>
+        </div>
+    </div>
+</div>
+<p></p>
+@Html.Partial("_AttemptedTestsView", Model.TestResults)
+<p></p>
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').DataTable({ "lengthMenu": [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]] });
+        });
+    </script>
+}

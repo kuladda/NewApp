@@ -1,0 +1,142 @@
+﻿@model List<NA.Data.Models.Blog_Post>
+@using NewApp.Extensions
+@{
+    ViewBag.Title = "Blog Posts";
+    
+        Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+   
+    <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="border border-success border-top-0 border-left-0 border-right-0 border-3">
+            Bloggers' Posts
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Admin")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("BlogAuthors", "Blogs")">Bloggers</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Manage Posts
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-4">
+        <a href="@Url.Action("NewPost", "Blogs", new { id = ViewBag.AuthorId })" class="btn btn-sm btn-primary">
+            <span class="fa-stack fa-1x fa-fw">
+                <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+            </span>
+            New Post
+        </a>
+        @* @Html.ActionLink("Add New User", "AddUser", "Account", null, new { @class = "btn btn-primary" })
+            @Html.CheckBoxFor(k => k.IsActive, new { onchange = @"form.submit();" }) Active*@
+    </div>
+   
+</div>
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+           
+            <div class="card-body">
+                <div class="table-responsive">
+
+                    <table class="table table-bordered" id="dataTables-example">
+                        <thead style="display:none;">
+                            <tr>
+                                <th></th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+
+                                <tr>
+
+                                    <td>
+                                        <!-- First Blog Post -->
+                                        <h2>
+                                            <a href="#">@Html.Raw(item.Title)</a>
+                                        </h2>
+                                        <p class="lead">
+                                            by <a href="index.php">@item.Blog_Author.DisplayName</a>
+                                        </p>
+                                        @if (item.IsPublished == true)
+                                        {
+                                            <p><i class="fa fa-clock-o"></i> Posted on @item.PublishedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                                        }
+                                        else
+                                        {
+                                            <p><i class="fa fa-clock-o"></i> Created on @item.CreatedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                                        }
+                                        <hr>
+                                        @if (item.BannerImagePath != null)
+                                        {
+                                            <a href="blog-post.html">
+                                                <img class="img-responsive img-hover" src="~/Content/Images/Blogs/@item.BannerImagePath" alt="">
+                                            </a>
+                                            <hr>
+                                        }
+                                        <p>@item.Article.HtmlToPlainText().Substring(0,200) .....</p>
+
+                                        @Html.ActionLink("Read More", "BlogPost", "Blogs", new { id = item.Id }, new { @class = "btn btn-info" })
+
+                                        @if(ViewBag.IsAdminAccess==true)
+                                        { 
+                                            if(item.IsPublished==false)
+                                            { 
+                                                @Html.ActionLink("Published", "PublishedPost", "Blogs", new { id = item.Id }, new { @class = "btn btn-info" })
+                                            }
+                                            if(item.IsEnable==true)
+                                            { 
+                                                @Html.ActionLink("Disable", "EnableDisabledPost", "Blogs", new { id = item.Id }, new { @class = "btn btn-info" })
+                                            }
+                                            else
+                                            {
+                                                @Html.ActionLink("Enable", "EnableDisabledPost", "Blogs", new { id = item.Id }, new { @class = "btn btn-info" })
+                                            }
+                                        }                                       
+                                        @Html.Raw("<a data-modal='' href='/Blogs/TagsPost/" + item.Id + "' title='PostTags' class = 'btn btn-info'>Post Tags</a>")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- modal placeholder-->
+<div id='myModal' class='modal fade in'>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    @Scripts.Render("~/scripts/appjs/satsjs.js")
+   <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').dataTable({
+                "info": false,
+                "lengthChange": false,
+                "ordering": false
+            });
+        });
+    </script>
+}

@@ -1,0 +1,46 @@
+﻿@model NA.Data.Models.Test
+@using NewApp.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><center><h4>Welcome to Start Test</h4></center></div>
+                </div>
+            </div>
+            <div class="card-body" style="min-height:300px;">
+                
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Test Code : @Model.TestCode</label>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <center><label>@DateTime.Now</label></center>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4" style="text-align:right;">
+                        <label>Total Question : @Model.TotalQuestion Questions</label>
+                    </div>
+                </div>
+                <hr/>
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <p class="text-center">@Model.Title</p>
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <p class="text-center">@Model.Description</p>
+                        </div>
+                    </div>                    
+                    <hr />                  
+                   <center> @Html.EncodedActionLink("Start Test", "Test","Test1", new { id = Model.Id }, new { @class = "btn btn-lg btn-success", @type = "button" }) @*@Html.ActionLink("Start Test", "Test", new { id = Model.Id }, new { @class = "btn btn-lg btn-success", @type = "button" })*@</center>
+              
+            </div>
+        </div>
+    </div>
+</div>
+

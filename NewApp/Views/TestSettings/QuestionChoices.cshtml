@@ -1,0 +1,150 @@
+﻿@model NewApp.Models.Test.QuestionChoiceViewModel
+@{
+    ViewBag.Title = "QuestionChoices";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+   <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Manage Choices of Question - @Model.Question.QuestionCode @Model.Question.Clean_QuestionText
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "TestSettings", new { id = 0 })">Practice Sets</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("TestQuestions", "TestSettings", new { id = Model.Question.Test.Id, @groupid =0 })">Questions</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Question Choices
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+            
+            <div class="card-body">
+                @if (Model.Question.Content!=null)
+                { 
+                    <div class="row"> 
+                        <div class="col-lg-12 col-md-12 col-sm-12"><center><img class="img-responsive img-hover" width="100" src="~/Content/Images/Questions/@Model.Question.Content.ContentPath" alt=""></center></div>
+                    </div>                    
+                }
+              
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)                    
+                    <div class="form-group row">
+                        
+                           
+                                <div class="col-lg-4 col-md-4 col-sm-4">
+                                    @Html.LabelFor(m => m.ChoiceCode)
+                                    @Html.TextBoxFor(m => m.ChoiceCode, new { @class = "form-control", placeholder = "Choice Code", required = "required" })
+                                    @Html.ValidationMessageFor(m => m.ChoiceCode, "", new { @class = "field-validation-error" })
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4">
+                                    @Html.LabelFor(m => m.DisplayOrder)
+                                    @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", placeholder = "Display Order", required = "required" })
+                                    @Html.ValidationMessageFor(m => m.DisplayOrder, "", new { @class = "field-validation-error" })
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4">
+                                    @Html.LabelFor(m => m.Score)
+                                    @Html.TextBoxFor(m => m.Score, new { @class = "form-control", placeholder = "Choice Score"})
+                                    @Html.ValidationMessageFor(m => m.Score, "", new { @class = "field-validation-error" })
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    @Html.LabelFor(m => m.DisplayText)
+                                    @Html.TextBoxFor(m => m.DisplayText, new { @class = "form-control", placeholder = "Display Text", required = "required" })
+                                    @Html.ValidationMessageFor(m => m.DisplayText, "", new { @class = "field-validation-error" })
+                                </div>                               
+                                <div class="col-lg-4 col-md-4 col-sm-4">
+                                    <br />
+                                    @Html.CheckBoxFor(m => m.IsCorrectChoice)
+                                    @Html.LabelFor(m => m.IsCorrectChoice)
+                                </div>
+                               
+                        
+                       
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-sm btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Add Choice
+                    </button>
+                   
+
+                    @Html.ActionLink("Back", "TestQuestions", new { @id = Model.Question.Test.Id, @groupid = Model.Question.TestGroup==null?0:(int)Model.Question.TestGroupId }, new { @class = "btn btn-primary", @type = "button" })
+
+                }
+                <hr />
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Display Order</th>
+                                <th>Code</th>
+                                <th>Display Text</th>
+                                <th>Score</th>
+                                <th>Is Correct</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.QuestionChoiceList)
+                            {
+                                string str = "odd gradeX";
+                                if (item.Id % 2 == 0)
+                                {
+                                    str = "even gradeC";
+                                }
+
+                                <tr class="@str">
+                                    <td>@Html.ActionLink("Delete", "DeleteQuestionChoices", new { @id = item.Id }, new { onclick = "return confirm('Are you sure you want to delete choice?')" })</td>
+                                    <td>@item.DisplayOrder</td>
+                                    <td>@item.Code</td>
+                                    <td>@item.DisplayText</td>
+                                    <td>@item.Score</td>
+                                    <td>@item.IsCorrect</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').dataTable();
+        });
+    </script>
+}
+
+
+
+

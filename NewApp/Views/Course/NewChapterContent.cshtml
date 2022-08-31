@@ -1,0 +1,156 @@
+﻿@model NewApp.Models.Course.ChapterContentViewModel
+@{
+    ViewBag.Title = "NewChapterContent";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    <link href="~/Scripts/summernote/summernote.css" rel="stylesheet" media="screen">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Chapter Content of - @Model.Chapter.Name
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Course")">Courses</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Chapters", "Course", new { id = Model.Chapter.CourseId })">Chapters</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("ChapterContent", "Course", new { id = Model.Chapter.Id })">Chapter's Content</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Chapter Content
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><h4></h4></div>
+                </div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("NewChapterContent", "Course", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    
+                    
+                     <div class="row form-group">                        
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="SelectedTestGroup">Select Type of Content</label>
+                            @Html.DropDownListFor(m => m.ContentTypeId, Model.ContentTypeList, new { @class = "form-control" })
+                        </div>                       
+                         <div class="col-lg-8 col-md-8 col-sm-8" id="youtublink">
+                             @Html.LabelFor(m => m.YoutubeLink)
+                             @Html.TextBoxFor(m => m.YoutubeLink, new { @class = "form-control", placeholder = "Youtube Link" })
+                             @Html.ValidationMessageFor(m => m.YoutubeLink, "", new { @class = "field-validation-error" })
+                         </div>
+                    </div>
+                    
+                    <div class="row form-group">
+                        <div class="col-md-12">
+                            <label for="author">Browse Photo</label>
+                            @Html.TextBoxFor(m => m.PictureFile, new { type = "File" })
+                            @Html.ValidationMessageFor(m => m.PictureFile)
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="author">Title <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="author">Description</label>
+                            @Html.TextAreaFor(m => m.Description, new { @class = "summernote" })
+                        </div>
+                    </div>
+                    
+                     <div class="row form-group">
+                        
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.ChapterDuration)
+                            @Html.TextBoxFor(m => m.ChapterDuration, new { @class = "form-control", placeholder = "Chapter Duration" })
+                            @Html.ValidationMessageFor(m => m.ChapterDuration, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.DisplayOrder)
+                            @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", placeholder = "Display Order" })
+                            @Html.ValidationMessageFor(m => m.DisplayOrder, "", new { @class = "field-validation-error" })
+                        </div>
+                         <div class="col-lg-4 col-md-4 col-sm-4">
+                             
+                         </div>
+
+                    </div>
+
+                    <hr />
+                    <div id="success"></div>
+                            <!-- For success/fail messages -->
+
+    <button type="submit" class="btn btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">Save</button>
+                    @Html.ActionLink("Cancel", "ChapterContent", new { @id = Model.Chapter.Id }, new { @class = "btn btn-info", @type = "button" })
+
+                }
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@section scripts{
+  <script type="text/javascript" src="@Url.Content("~/Scripts/summernote/summernote.js")"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('.summernote').summernote({
+                height: 150
+            });
+        });
+
+    $(function () {
+        if ($("#ContentTypeId").val() == "5") {
+            $("#youtublink").show();
+        }
+        else {
+            $("#youtublink").hide();
+        }
+
+        $("#ContentTypeId").change(function () {
+            var selectedItem = $(this).val();
+
+            if (selectedItem == "5") {
+                $("#youtublink").show();
+            }
+            else {
+
+                $("#youtublink").hide();
+
+            }
+        });
+
+
+    });
+
+
+    </script>
+}
+
+
+
+

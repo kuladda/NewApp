@@ -1,0 +1,42 @@
+﻿@model NewApp.Models.Account.ProfileImageViewModel
+@{
+    ViewBag.Title = "ProfileImage";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><h4>Upload Profile Photo</h4></div>
+                </div>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm("ProfileImage", "Account", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true, "", new { @class = "validation-summary-errors" })
+                        </div>
+                    </div>
+
+
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <label for="author">Browse Photo</label>
+                            @Html.TextBoxFor(m => m.file, new { type = "File" })
+                            @Html.ValidationMessageFor(m => m.file)
+                        </div>
+                    </div>
+                    <div id="success"></div>
+                                                <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

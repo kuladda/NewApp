@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Settings
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Home</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Setting
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="card admin_content" ng-app="SettingAppModule" ng-controller="SettingAppController">
+    <div class="card-header">
+        <h2>{{Title}}</h2>
+    </div>
+    <div class="card-body">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link {{AdsCls}}" ng-click="OnAdsClick()" href="#!/AdsList">Ads</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{EmailAccountCls}}" ng-click="OnEmailAccountClick()" href="#!/EmailAccounts">Email Accounts</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{EmailLogCls}}" ng-click="OnEmailLogClick()" href="#!/EmailLogs">Mailed Logs</a>
+            </li>           
+            <li class="nav-item">
+                <a class="nav-link {{SubjectCls}}" ng-click="OnSubjectClick()" href="#!/SubjectList">Subject</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{LevelCls}}" ng-click="OnLevelClick()" href="#!/DifficultyLevelList">Difficulty Level</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ContentCls}}" ng-click="OnContentClick()" href="#!/ContentTypeList">Content Type</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{CountriesCls}}" ng-click="OnCountriesClick()" href="#!/CountryList">Countries</a>
+            </li>
+
+        </ul>
+        <div class="card">
+            <div ng-view class="col-lg-12 col-md-12 col-sm-12"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-route.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-sanitize.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/appjs/settingsapp.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/SettingsApp/Controllers/AdsListController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/SettingsApp/Services/AdsService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/SettingsApp/Controllers/EmailAccountController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/SettingsApp/Services/eAccountService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/SettingsApp/Controllers/SubjectListController.js")"></script>
+   
+}
+

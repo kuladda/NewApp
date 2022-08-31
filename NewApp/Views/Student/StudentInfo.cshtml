@@ -1,0 +1,270 @@
+﻿@model NewApp.Models.Student.StudentInfoViewModel
+@{
+    ViewBag.Title = "StudentInfo";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    <style>
+        .pimg {
+            border-radius: 50%;
+            width:100px;
+        }
+    </style>
+}
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Student Information
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Student", new { id = Model.Student.OrgId })">Students</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Student Info
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<div class="row admin_content">
+    <div class="col-lg-3 col-md-3">
+        <p></p>
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-4">
+                        <a class="user-link" data-toggle="tooltip" data-placement="top" title="Update Photo...." href="@Url.Action("StudentPhoto", "Student", new { id = Model.Student.Id })">
+                            @if (string.IsNullOrEmpty(Model.Student.PhotoPath))
+                            {
+                                <img class="pimg" src="@Url.Content("~/Content/Images/nophoto.jpg")" alt="Avatar">
+                            }
+                            else
+                            {
+                                <img class="pimg" src="@Url.Content("~/Content/Images/ProfileImages/"+Model.Student.PhotoPath)" alt="Avatar">
+                            }
+                        </a>
+                    </div>
+                    <div class="col-8">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><b>Code </b>: @Model.Student.StudentCode</li>
+                            <li class="list-group-item"><b>Name </b>: @Model.Student.FirstName @Model.Student.LastName</li>
+                            <li class="list-group-item"><b>Status </b>: @Model.Student.IsActive</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <ul class="list-group list-group-flush">
+                @if(Model.Student.AppUser==null)
+                {
+                    <li class="list-group-item">
+                        <a href="@Url.Action("AddStudentAccount","Account",new{id=Model.Student.Id})">
+                            <span class="fa-stack fa-1x fa-fw">
+                                <i class="fa fa-circle fa-stack-2x text-info"></i>
+                                <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+                            </span>
+                            Add User Account
+                        </a>
+                       
+                    </li>
+                }
+                else
+                {
+                    <li class="list-group-item">@Html.ActionLink("Reset Password","AddStudentAccount",new{id=Model.Student.Id})</li>
+                    <li class="list-group-item">@Html.ActionLink("Edit Profile","AddStudentAccount",new{id=Model.Student.Id})</li>
+                    <li class="list-group-item">@Html.ActionLink("Delete Profile","AddStudentAccount",new{id=Model.Student.Id})</li>
+                }
+                
+                <li class="list-group-item">
+                    <a href="@Url.Action("UpdateStudent", "Student", new { id = Model.Student.Id })">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-circle fa-stack-2x text-info"></i>
+                            <i class="fa fa-edit fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Update Student Details
+                    </a>
+
+                </li>
+                <li class="list-group-item">
+                    <a href="@Url.Action("UpdateStudent", "Student", new { id = Model.Student.Id })">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-circle fa-stack-2x text-info"></i>
+                            <i class="fa fa-remove fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Delete Student
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <p></p>
+    </div>
+    <div class="col-lg-9 col-md-9">
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                
+                <div class="row">
+                    <div class="col-12 d-flex no-block align-items-center">
+                        <h5>Academic Year Information</h5>
+                        <div class="ml-auto text-right">
+                            <span class="fa-stack fa-1x fa-fw">
+                                <i class="fa fa-circle fa-stack-2x text-info"></i>
+                                <i class="fa fa-dropbox fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @foreach (var item in Model.Student.AcademicYears)
+                {
+                    <div class="row">
+                        <div class="col-lg-3 col-md-3">
+                            Academic Year: @item.AcadmicYear - @item.ToAcadmicYear
+                        </div>
+                        @if (item.tbl_Class == null)
+                        {
+                            <div class="col-lg-3 col-md-3">
+                                Class: NA
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-lg-3 col-md-3">
+                                Class: @item.tbl_Class.Name
+                            </div>
+                        }
+
+                        <div class="col-lg-3 col-md-3">
+                            Roll No: @item.RollNo
+                        </div>
+                        
+                        @if(item.IsCurrentYear==true)
+                        { 
+                            <div class="col-lg-3 col-md-3">
+                                Current Academic Year
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-lg-3 col-md-3">
+                                Previous Academic Year
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                <h5>Student Details</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Student.StudentFees.Count > 0)
+                {
+
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            Fee information not found!!
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                <h5>Parent's Details</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Student.StudentFees.Count > 0)
+                {
+
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            Fee information not found!!
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                <h5>Contact Details</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Student.StudentFees.Count > 0)
+                {
+
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            Fee information not found!!
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                <h5>Medical & Other Details</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Student.StudentFees.Count > 0)
+                {
+
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            Fee information not found!!
+                        </div>
+
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+        <div class="card">
+            <div class="card-header">
+                <h5>Fee Information</h5>
+            </div>
+            <div class="card-body">
+                @if(Model.Student.StudentFees.Count>0)
+                {
+                    
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12">
+                            Fee information not found!!
+                        </div>
+                        
+                    </div>
+                }
+            </div>
+        </div>
+        <p></p>
+    </div>
+</div>

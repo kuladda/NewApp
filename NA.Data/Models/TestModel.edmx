@@ -1,0 +1,1879 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="NewAppDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Chapter">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CourseId" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Duration" Type="int" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="ParentChapter" Type="int" />
+        </EntityType>
+        <EntityType Name="ChapterContent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ChapterId" Type="int" Nullable="false" />
+          <Property Name="ContentId" Type="int" Nullable="false" />
+          <Property Name="Duration" Type="int" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="Tags" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Content">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="250" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="ContentPath" Type="nvarchar(max)" />
+          <Property Name="ContentTypeId" Type="int" />
+          <Property Name="UploadedOn" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ContentType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Course">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsShowOnHomePage" Type="bit" />
+          <Property Name="TemplatePhotoId" Type="int" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="MetaData" Type="nvarchar(max)" />
+          <Property Name="IsTutorial" Type="bit" />
+        </EntityType>
+        <EntityType Name="DifficultType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Examination">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="250" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="HeaderImageId" Type="int" />
+          <Property Name="HeaderThumbnailId" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="IsDisplayOnHome" Type="bit" />
+          <Property Name="OfficialWebsite" Type="nvarchar" MaxLength="250" />
+          <Property Name="MetaTag" Type="nvarchar" MaxLength="500" />
+          <Property Name="PlainDescription" Type="nvarchar(max)" />
+          <Property Name="FaFont" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="JobOppening">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ExaminationId" Type="int" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="250" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="IsOnlineApplication" Type="bit" />
+          <Property Name="ApplicationStartDate" Type="datetime" />
+          <Property Name="ApplicationEndDate" Type="date" />
+          <Property Name="Website" Type="nvarchar" MaxLength="250" />
+          <Property Name="ExaminationDate" Type="datetime" />
+          <Property Name="Fee" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="HeaderImageId" Type="int" />
+          <Property Name="HeaderThumbnailImageId" Type="int" />
+          <Property Name="MetaTags" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="JobPost">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ExaminationId" Type="int" />
+          <Property Name="JobOppeningId" Type="int" />
+          <Property Name="PostTitle" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="AgeMinLimit" Type="int" />
+          <Property Name="AgeMaxLimit" Type="int" />
+          <Property Name="Fee" Type="numeric" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="Question">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuestionText" Type="nvarchar(max)" />
+          <Property Name="QuestionPatternId" Type="int" />
+          <Property Name="QuestionDescription" Type="nvarchar(max)" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="TestId" Type="int" Nullable="false" />
+          <Property Name="TestGroupId" Type="int" />
+          <Property Name="QuestionContentId" Type="int" />
+          <Property Name="MaxTimeInMinutes" Type="int" />
+          <Property Name="QuestionTypeId" Type="int" />
+          <Property Name="Score" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DisplayOrder" Type="int" />
+          <Property Name="QuestionCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="IsTimeLimit" Type="bit" />
+          <Property Name="AnswerDescription" Type="nvarchar(max)" />
+          <Property Name="Clean_QuestionText" Type="nvarchar(max)" />
+          <Property Name="ParentQuestionId" Type="int" />
+          <Property Name="IsParent" Type="bit" />
+        </EntityType>
+        <EntityType Name="QuestionChoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuestionId" Type="int" Nullable="false" />
+          <Property Name="DisplayText" Type="nvarchar(max)" />
+          <Property Name="ChoicePictureId" Type="int" />
+          <Property Name="IsCorrect" Type="bit" />
+          <Property Name="Score" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="DisplayOrder" Type="int" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="QuestionsAnswer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TestResultId" Type="int" Nullable="false" />
+          <Property Name="TestGroupId" Type="int" />
+          <Property Name="QuestionId" Type="int" Nullable="false" />
+          <Property Name="QuestionChoiceId" Type="int" />
+          <Property Name="AnswerText" Type="nvarchar(max)" />
+          <Property Name="SubmittedOnUtc" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Subject">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="Test">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="TestCode" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Title" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsPaid" Type="bit" />
+          <Property Name="IsTimeLimit" Type="bit" />
+          <Property Name="MaxTimeInMinutes" Type="int" />
+          <Property Name="IsNegativeMarking" Type="bit" />
+          <Property Name="NegativeMaringInPercentage" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="TotalQuestion" Type="int" />
+          <Property Name="DifficultTypeId" Type="int" />
+          <Property Name="SubjectId" Type="int" />
+          <Property Name="TestFee" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="int" />
+          <Property Name="CreatedOn" Type="datetime" />
+          <Property Name="TestPictureId" Type="int" />
+          <Property Name="IsShowRandomSequence" Type="bit" />
+          <Property Name="IsPublished" Type="bit" />
+          <Property Name="PublishedOn" Type="datetime" />
+          <Property Name="IsForRegistedUser" Type="bit" />
+          <Property Name="MetaData" Type="nvarchar(max)" />
+          <Property Name="TestLanguageId" Type="int" />
+          <Property Name="ChapterId" Type="int" />
+          <Property Name="ExaminationId" Type="int" />
+          <Property Name="IsShowAnswer" Type="bit" />
+        </EntityType>
+        <EntityType Name="TestGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TestId" Type="int" />
+          <Property Name="GroupCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="Title" Type="nvarchar" MaxLength="2000" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="IsTimeLimit" Type="bit" Nullable="false" />
+          <Property Name="TimeInMinutes" Type="int" />
+          <Property Name="GroupImagePath" Type="nvarchar" MaxLength="1000" />
+          <Property Name="GroupVideoPath" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TotalNoOfQuestions" Type="int" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="IsShowRandomSequence" Type="bit" />
+        </EntityType>
+        <EntityType Name="TestLanguage">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TestResult">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="CourseId" Type="int" />
+          <Property Name="TestId" Type="int" />
+          <Property Name="TestAssignOn" Type="datetime" />
+          <Property Name="TestCompletedOn" Type="datetime" />
+          <Property Name="IsTestCompleted" Type="bit" />
+          <Property Name="IPAddressFromConducted" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <Association Name="FK_Chapter_Chapter">
+          <End Role="Chapter" Type="Self.Chapter" Multiplicity="0..1" />
+          <End Role="Chapter1" Type="Self.Chapter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Chapter">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Chapter1">
+              <PropertyRef Name="ParentChapter" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Chapter_Course">
+          <End Role="Course" Type="Self.Course" Multiplicity="1" />
+          <End Role="Chapter" Type="Self.Chapter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Chapter">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChapterContent_Chapter">
+          <End Role="Chapter" Type="Self.Chapter" Multiplicity="1" />
+          <End Role="ChapterContent" Type="Self.ChapterContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Chapter">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChapterContent">
+              <PropertyRef Name="ChapterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChapterContent_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="1" />
+          <End Role="ChapterContent" Type="Self.ChapterContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChapterContent">
+              <PropertyRef Name="ContentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Content_ContentType">
+          <End Role="ContentType" Type="Self.ContentType" Multiplicity="0..1" />
+          <End Role="Content" Type="Self.Content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContentType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Content">
+              <PropertyRef Name="ContentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Course_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="Course" Type="Self.Course" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Course">
+              <PropertyRef Name="TemplatePhotoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_TestGroup_dbo_Test_TestId">
+          <End Role="Test" Type="Self.Test" Multiplicity="0..1" />
+          <End Role="TestGroup" Type="Self.TestGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestGroup">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Examination_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="Examination" Type="Self.Examination" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Examination">
+              <PropertyRef Name="HeaderImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Examination_Content1">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="Examination" Type="Self.Examination" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Examination">
+              <PropertyRef Name="HeaderThumbnailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="JobOppening" Type="Self.JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="HeaderImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Content1">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="JobOppening" Type="Self.JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="HeaderThumbnailImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Examination">
+          <End Role="Examination" Type="Self.Examination" Multiplicity="1" />
+          <End Role="JobOppening" Type="Self.JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Examination">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="ExaminationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobPost_JobOppening">
+          <End Role="JobOppening" Type="Self.JobOppening" Multiplicity="0..1" />
+          <End Role="JobPost" Type="Self.JobPost" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JobOppening">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobPost">
+              <PropertyRef Name="JobOppeningId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="Question" Type="Self.Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="QuestionContentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_Course">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="Question" Type="Self.Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_ParentQuestionId">
+          <End Role="Question" Type="Self.Question" Multiplicity="0..1" />
+          <End Role="Question1" Type="Self.Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question1">
+              <PropertyRef Name="ParentQuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_Test">
+          <End Role="Test" Type="Self.Test" Multiplicity="1" />
+          <End Role="Question" Type="Self.Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_TestGroup">
+          <End Role="TestGroup" Type="Self.TestGroup" Multiplicity="0..1" />
+          <End Role="Question" Type="Self.Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="TestGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionChoice_Question">
+          <End Role="Question" Type="Self.Question" Multiplicity="1" />
+          <End Role="QuestionChoice" Type="Self.QuestionChoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionChoice">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_Question">
+          <End Role="Question" Type="Self.Question" Multiplicity="1" />
+          <End Role="QuestionsAnswer" Type="Self.QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_QuestionChoice">
+          <End Role="QuestionChoice" Type="Self.QuestionChoice" Multiplicity="0..1" />
+          <End Role="QuestionsAnswer" Type="Self.QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QuestionChoice">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="QuestionChoiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_TestGroup">
+          <End Role="TestGroup" Type="Self.TestGroup" Multiplicity="0..1" />
+          <End Role="QuestionsAnswer" Type="Self.QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="TestGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_TestResult">
+          <End Role="TestResult" Type="Self.TestResult" Multiplicity="1" />
+          <End Role="QuestionsAnswer" Type="Self.QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestResult">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="TestResultId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Content">
+          <End Role="Content" Type="Self.Content" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="TestPictureId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Course">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_DifficultType">
+          <End Role="DifficultType" Type="Self.DifficultType" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DifficultType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="DifficultTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Examination">
+          <End Role="Examination" Type="Self.Examination" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Examination">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="ExaminationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Subject">
+          <End Role="Subject" Type="Self.Subject" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Subject">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="SubjectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_TestLanguage">
+          <End Role="TestLanguage" Type="Self.TestLanguage" Multiplicity="0..1" />
+          <End Role="Test" Type="Self.Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestLanguage">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="TestLanguageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestResult_Course">
+          <End Role="Course" Type="Self.Course" Multiplicity="0..1" />
+          <End Role="TestResult" Type="Self.TestResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestResult">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestResult_Test">
+          <End Role="Test" Type="Self.Test" Multiplicity="0..1" />
+          <End Role="TestResult" Type="Self.TestResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestResult">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NewAppDBModelStoreContainer">
+          <EntitySet Name="Chapter" EntityType="Self.Chapter" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChapterContent" EntityType="Self.ChapterContent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Content" EntityType="Self.Content" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContentType" EntityType="Self.ContentType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Course" EntityType="Self.Course" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DifficultType" EntityType="Self.DifficultType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Examination" EntityType="Self.Examination" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JobOppening" EntityType="Self.JobOppening" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JobPost" EntityType="Self.JobPost" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Question" EntityType="Self.Question" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QuestionChoice" EntityType="Self.QuestionChoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QuestionsAnswer" EntityType="Self.QuestionsAnswer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Subject" EntityType="Self.Subject" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Test" EntityType="Self.Test" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TestGroup" EntityType="Self.TestGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TestLanguage" EntityType="Self.TestLanguage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TestResult" EntityType="Self.TestResult" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Chapter_Chapter" Association="Self.FK_Chapter_Chapter">
+            <End Role="Chapter" EntitySet="Chapter" />
+            <End Role="Chapter1" EntitySet="Chapter" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Chapter_Course" Association="Self.FK_Chapter_Course">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="Chapter" EntitySet="Chapter" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChapterContent_Chapter" Association="Self.FK_ChapterContent_Chapter">
+            <End Role="Chapter" EntitySet="Chapter" />
+            <End Role="ChapterContent" EntitySet="ChapterContent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChapterContent_Content" Association="Self.FK_ChapterContent_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="ChapterContent" EntitySet="ChapterContent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Content_ContentType" Association="Self.FK_Content_ContentType">
+            <End Role="ContentType" EntitySet="ContentType" />
+            <End Role="Content" EntitySet="Content" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Course_Content" Association="Self.FK_Course_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="Course" EntitySet="Course" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_TestGroup_dbo_Test_TestId" Association="Self.FK_dbo_TestGroup_dbo_Test_TestId">
+            <End Role="Test" EntitySet="Test" />
+            <End Role="TestGroup" EntitySet="TestGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Examination_Content" Association="Self.FK_Examination_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="Examination" EntitySet="Examination" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Examination_Content1" Association="Self.FK_Examination_Content1">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="Examination" EntitySet="Examination" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Content" Association="Self.FK_JobOppening_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="JobOppening" EntitySet="JobOppening" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Content1" Association="Self.FK_JobOppening_Content1">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="JobOppening" EntitySet="JobOppening" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Examination" Association="Self.FK_JobOppening_Examination">
+            <End Role="Examination" EntitySet="Examination" />
+            <End Role="JobOppening" EntitySet="JobOppening" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobPost_JobOppening" Association="Self.FK_JobPost_JobOppening">
+            <End Role="JobOppening" EntitySet="JobOppening" />
+            <End Role="JobPost" EntitySet="JobPost" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_Content" Association="Self.FK_Question_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="Question" EntitySet="Question" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_Course" Association="Self.FK_Question_Course">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="Question" EntitySet="Question" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_ParentQuestionId" Association="Self.FK_Question_ParentQuestionId">
+            <End Role="Question" EntitySet="Question" />
+            <End Role="Question1" EntitySet="Question" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_Test" Association="Self.FK_Question_Test">
+            <End Role="Test" EntitySet="Test" />
+            <End Role="Question" EntitySet="Question" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_TestGroup" Association="Self.FK_Question_TestGroup">
+            <End Role="TestGroup" EntitySet="TestGroup" />
+            <End Role="Question" EntitySet="Question" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionChoice_Question" Association="Self.FK_QuestionChoice_Question">
+            <End Role="Question" EntitySet="Question" />
+            <End Role="QuestionChoice" EntitySet="QuestionChoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_Question" Association="Self.FK_QuestionsAnswer_Question">
+            <End Role="Question" EntitySet="Question" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_QuestionChoice" Association="Self.FK_QuestionsAnswer_QuestionChoice">
+            <End Role="QuestionChoice" EntitySet="QuestionChoice" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_TestGroup" Association="Self.FK_QuestionsAnswer_TestGroup">
+            <End Role="TestGroup" EntitySet="TestGroup" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_TestResult" Association="Self.FK_QuestionsAnswer_TestResult">
+            <End Role="TestResult" EntitySet="TestResult" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Content" Association="Self.FK_Test_Content">
+            <End Role="Content" EntitySet="Content" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Course" Association="Self.FK_Test_Course">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_DifficultType" Association="Self.FK_Test_DifficultType">
+            <End Role="DifficultType" EntitySet="DifficultType" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Examination" Association="Self.FK_Test_Examination">
+            <End Role="Examination" EntitySet="Examination" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Subject" Association="Self.FK_Test_Subject">
+            <End Role="Subject" EntitySet="Subject" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_TestLanguage" Association="Self.FK_Test_TestLanguage">
+            <End Role="TestLanguage" EntitySet="TestLanguage" />
+            <End Role="Test" EntitySet="Test" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestResult_Course" Association="Self.FK_TestResult_Course">
+            <End Role="Course" EntitySet="Course" />
+            <End Role="TestResult" EntitySet="TestResult" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestResult_Test" Association="Self.FK_TestResult_Test">
+            <End Role="Test" EntitySet="Test" />
+            <End Role="TestResult" EntitySet="TestResult" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NewAppDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="TestDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Questions" EntityType="NewAppDBModel.Question" />
+          <EntitySet Name="QuestionChoices" EntityType="NewAppDBModel.QuestionChoice" />
+          <EntitySet Name="QuestionsAnswers" EntityType="NewAppDBModel.QuestionsAnswer" />
+          <EntitySet Name="Subjects" EntityType="NewAppDBModel.Subject" />
+          <EntitySet Name="TestGroups" EntityType="NewAppDBModel.TestGroup" />
+          <EntitySet Name="TestLanguages" EntityType="NewAppDBModel.TestLanguage" />
+          <AssociationSet Name="FK_Question_TestGroup" Association="NewAppDBModel.FK_Question_TestGroup">
+            <End Role="TestGroup" EntitySet="TestGroups" />
+            <End Role="Question" EntitySet="Questions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionChoice_Question" Association="NewAppDBModel.FK_QuestionChoice_Question">
+            <End Role="Question" EntitySet="Questions" />
+            <End Role="QuestionChoice" EntitySet="QuestionChoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_Question" Association="NewAppDBModel.FK_QuestionsAnswer_Question">
+            <End Role="Question" EntitySet="Questions" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_QuestionChoice" Association="NewAppDBModel.FK_QuestionsAnswer_QuestionChoice">
+            <End Role="QuestionChoice" EntitySet="QuestionChoices" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_TestGroup" Association="NewAppDBModel.FK_QuestionsAnswer_TestGroup">
+            <End Role="TestGroup" EntitySet="TestGroups" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswers" />
+          </AssociationSet>
+          <EntitySet Name="DifficultTypes" EntityType="NewAppDBModel.DifficultType" />
+          <EntitySet Name="Courses" EntityType="NewAppDBModel.Course" />
+          <EntitySet Name="JobPosts" EntityType="NewAppDBModel.JobPost" />
+          <AssociationSet Name="FK_Question_Course" Association="NewAppDBModel.FK_Question_Course">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="Question" EntitySet="Questions" />
+          </AssociationSet>
+          <EntitySet Name="Examinations" EntityType="NewAppDBModel.Examination" />
+          <EntitySet Name="ChapterContents" EntityType="NewAppDBModel.ChapterContent" />
+          <EntitySet Name="Contents" EntityType="NewAppDBModel.Content" />
+          <EntitySet Name="ContentTypes" EntityType="NewAppDBModel.ContentType" />
+          <EntitySet Name="JobOppenings" EntityType="NewAppDBModel.JobOppening" />
+          <EntitySet Name="Tests" EntityType="NewAppDBModel.Test" />
+          <EntitySet Name="TestResults" EntityType="NewAppDBModel.TestResult" />
+          <AssociationSet Name="FK_ChapterContent_Content" Association="NewAppDBModel.FK_ChapterContent_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="ChapterContent" EntitySet="ChapterContents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Content_ContentType" Association="NewAppDBModel.FK_Content_ContentType">
+            <End Role="ContentType" EntitySet="ContentTypes" />
+            <End Role="Content" EntitySet="Contents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Course_Content" Association="NewAppDBModel.FK_Course_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="Course" EntitySet="Courses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Examination_Content" Association="NewAppDBModel.FK_Examination_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="Examination" EntitySet="Examinations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Examination_Content1" Association="NewAppDBModel.FK_Examination_Content1">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="Examination" EntitySet="Examinations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Content" Association="NewAppDBModel.FK_JobOppening_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="JobOppening" EntitySet="JobOppenings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Content1" Association="NewAppDBModel.FK_JobOppening_Content1">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="JobOppening" EntitySet="JobOppenings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_Content" Association="NewAppDBModel.FK_Question_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="Question" EntitySet="Questions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Content" Association="NewAppDBModel.FK_Test_Content">
+            <End Role="Content" EntitySet="Contents" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Course" Association="NewAppDBModel.FK_Test_Course">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestResult_Course" Association="NewAppDBModel.FK_TestResult_Course">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="TestResult" EntitySet="TestResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_DifficultType" Association="NewAppDBModel.FK_Test_DifficultType">
+            <End Role="DifficultType" EntitySet="DifficultTypes" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobOppening_Examination" Association="NewAppDBModel.FK_JobOppening_Examination">
+            <End Role="Examination" EntitySet="Examinations" />
+            <End Role="JobOppening" EntitySet="JobOppenings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Examination" Association="NewAppDBModel.FK_Test_Examination">
+            <End Role="Examination" EntitySet="Examinations" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_JobPost_JobOppening" Association="NewAppDBModel.FK_JobPost_JobOppening">
+            <End Role="JobOppening" EntitySet="JobOppenings" />
+            <End Role="JobPost" EntitySet="JobPosts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_Test" Association="NewAppDBModel.FK_Question_Test">
+            <End Role="Test" EntitySet="Tests" />
+            <End Role="Question" EntitySet="Questions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_QuestionsAnswer_TestResult" Association="NewAppDBModel.FK_QuestionsAnswer_TestResult">
+            <End Role="TestResult" EntitySet="TestResults" />
+            <End Role="QuestionsAnswer" EntitySet="QuestionsAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_Subject" Association="NewAppDBModel.FK_Test_Subject">
+            <End Role="Subject" EntitySet="Subjects" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_TestGroup_dbo_Test_TestId" Association="NewAppDBModel.FK_dbo_TestGroup_dbo_Test_TestId">
+            <End Role="Test" EntitySet="Tests" />
+            <End Role="TestGroup" EntitySet="TestGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Test_TestLanguage" Association="NewAppDBModel.FK_Test_TestLanguage">
+            <End Role="TestLanguage" EntitySet="TestLanguages" />
+            <End Role="Test" EntitySet="Tests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TestResult_Test" Association="NewAppDBModel.FK_TestResult_Test">
+            <End Role="Test" EntitySet="Tests" />
+            <End Role="TestResult" EntitySet="TestResults" />
+          </AssociationSet>
+          <EntitySet Name="Chapters" EntityType="NewAppDBModel.Chapter" />
+          <AssociationSet Name="FK_Chapter_Chapter" Association="NewAppDBModel.FK_Chapter_Chapter">
+            <End Role="Chapter" EntitySet="Chapters" />
+            <End Role="Chapter1" EntitySet="Chapters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Chapter_Course" Association="NewAppDBModel.FK_Chapter_Course">
+            <End Role="Course" EntitySet="Courses" />
+            <End Role="Chapter" EntitySet="Chapters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ChapterContent_Chapter" Association="NewAppDBModel.FK_ChapterContent_Chapter">
+            <End Role="Chapter" EntitySet="Chapters" />
+            <End Role="ChapterContent" EntitySet="ChapterContents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Question_ParentQuestionId" Association="NewAppDBModel.FK_Question_ParentQuestionId">
+            <End Role="Question" EntitySet="Questions" />
+            <End Role="Question1" EntitySet="Questions" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Question">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QuestionText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="QuestionPatternId" Type="Int32" />
+          <Property Name="QuestionDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="TestId" Type="Int32" Nullable="false" />
+          <Property Name="TestGroupId" Type="Int32" />
+          <Property Name="QuestionContentId" Type="Int32" />
+          <Property Name="MaxTimeInMinutes" Type="Int32" />
+          <Property Name="QuestionTypeId" Type="Int32" />
+          <Property Name="Score" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <Property Name="QuestionCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="IsTimeLimit" Type="Boolean" />
+          <Property Name="AnswerDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Clean_QuestionText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TestGroup" Relationship="NewAppDBModel.FK_Question_TestGroup" FromRole="Question" ToRole="TestGroup" />
+          <NavigationProperty Name="QuestionChoices" Relationship="NewAppDBModel.FK_QuestionChoice_Question" FromRole="Question" ToRole="QuestionChoice" />
+          <NavigationProperty Name="QuestionsAnswers" Relationship="NewAppDBModel.FK_QuestionsAnswer_Question" FromRole="Question" ToRole="QuestionsAnswer" />
+          <NavigationProperty Name="Course" Relationship="NewAppDBModel.FK_Question_Course" FromRole="Question" ToRole="Course" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_Question_Content" FromRole="Question" ToRole="Content" />
+          <NavigationProperty Name="Test" Relationship="NewAppDBModel.FK_Question_Test" FromRole="Question" ToRole="Test" />
+          <Property Name="ParentQuestionId" Type="Int32" />
+          <NavigationProperty Name="Question1" Relationship="NewAppDBModel.FK_Question_ParentQuestionId" FromRole="Question" ToRole="Question1" />
+          <NavigationProperty Name="Question2" Relationship="NewAppDBModel.FK_Question_ParentQuestionId" FromRole="Question1" ToRole="Question" />
+          <Property Name="IsParent" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="QuestionChoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QuestionId" Type="Int32" Nullable="false" />
+          <Property Name="DisplayText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ChoicePictureId" Type="Int32" />
+          <Property Name="IsCorrect" Type="Boolean" />
+          <Property Name="Score" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Question" Relationship="NewAppDBModel.FK_QuestionChoice_Question" FromRole="QuestionChoice" ToRole="Question" />
+          <NavigationProperty Name="QuestionsAnswers" Relationship="NewAppDBModel.FK_QuestionsAnswer_QuestionChoice" FromRole="QuestionChoice" ToRole="QuestionsAnswer" />
+        </EntityType>
+        <EntityType Name="QuestionsAnswer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TestResultId" Type="Int32" Nullable="false" />
+          <Property Name="TestGroupId" Type="Int32" />
+          <Property Name="QuestionId" Type="Int32" Nullable="false" />
+          <Property Name="QuestionChoiceId" Type="Int32" />
+          <Property Name="AnswerText" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Question" Relationship="NewAppDBModel.FK_QuestionsAnswer_Question" FromRole="QuestionsAnswer" ToRole="Question" />
+          <NavigationProperty Name="QuestionChoice" Relationship="NewAppDBModel.FK_QuestionsAnswer_QuestionChoice" FromRole="QuestionsAnswer" ToRole="QuestionChoice" />
+          <NavigationProperty Name="TestGroup" Relationship="NewAppDBModel.FK_QuestionsAnswer_TestGroup" FromRole="QuestionsAnswer" ToRole="TestGroup" />
+          <NavigationProperty Name="TestResult" Relationship="NewAppDBModel.FK_QuestionsAnswer_TestResult" FromRole="QuestionsAnswer" ToRole="TestResult" />
+          <Property Name="SubmittedOnUtc" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Subject">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_Subject" FromRole="Subject" ToRole="Test" />
+        </EntityType>
+        <EntityType Name="TestGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TestId" Type="Int32" />
+          <Property Name="GroupCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsTimeLimit" Type="Boolean" Nullable="false" />
+          <Property Name="TimeInMinutes" Type="Int32" />
+          <Property Name="GroupImagePath" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="GroupVideoPath" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TotalNoOfQuestions" Type="Int32" Nullable="false" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="IsShowRandomSequence" Type="Boolean" />
+          <NavigationProperty Name="Questions" Relationship="NewAppDBModel.FK_Question_TestGroup" FromRole="TestGroup" ToRole="Question" />
+          <NavigationProperty Name="QuestionsAnswers" Relationship="NewAppDBModel.FK_QuestionsAnswer_TestGroup" FromRole="TestGroup" ToRole="QuestionsAnswer" />
+          <NavigationProperty Name="Test" Relationship="NewAppDBModel.FK_dbo_TestGroup_dbo_Test_TestId" FromRole="TestGroup" ToRole="Test" />
+        </EntityType>
+        <EntityType Name="TestLanguage">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_TestLanguage" FromRole="TestLanguage" ToRole="Test" />
+        </EntityType>
+        <Association Name="FK_Question_TestGroup">
+          <End Type="NewAppDBModel.TestGroup" Role="TestGroup" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="TestGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionChoice_Question">
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="1" />
+          <End Type="NewAppDBModel.QuestionChoice" Role="QuestionChoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionChoice">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_Question">
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="1" />
+          <End Type="NewAppDBModel.QuestionsAnswer" Role="QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_QuestionChoice">
+          <End Type="NewAppDBModel.QuestionChoice" Role="QuestionChoice" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.QuestionsAnswer" Role="QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QuestionChoice">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="QuestionChoiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_TestGroup">
+          <End Type="NewAppDBModel.TestGroup" Role="TestGroup" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.QuestionsAnswer" Role="QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="TestGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DifficultType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_DifficultType" FromRole="DifficultType" ToRole="Test" />
+        </EntityType>
+        <EntityType Name="Course">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="IsShowOnHomePage" Type="Boolean" />
+          <Property Name="TemplatePhotoId" Type="Int32" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="MetaData" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Questions" Relationship="NewAppDBModel.FK_Question_Course" FromRole="Course" ToRole="Question" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_Course_Content" FromRole="Course" ToRole="Content" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_Course" FromRole="Course" ToRole="Test" />
+          <NavigationProperty Name="TestResults" Relationship="NewAppDBModel.FK_TestResult_Course" FromRole="Course" ToRole="TestResult" />
+          <NavigationProperty Name="Chapters" Relationship="NewAppDBModel.FK_Chapter_Course" FromRole="Course" ToRole="Chapter" />
+          <Property Name="IsTutorial" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="JobPost">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ExaminationId" Type="Int32" />
+          <Property Name="JobOppeningId" Type="Int32" />
+          <Property Name="PostTitle" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AgeMinLimit" Type="Int32" />
+          <Property Name="AgeMaxLimit" Type="Int32" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="JobOppening" Relationship="NewAppDBModel.FK_JobPost_JobOppening" FromRole="JobPost" ToRole="JobOppening" />
+        </EntityType>
+        <Association Name="FK_Question_Course">
+          <End Type="NewAppDBModel.Course" Role="Course" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Examination">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HeaderImageId" Type="Int32" />
+          <Property Name="HeaderThumbnailId" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="IsDisplayOnHome" Type="Boolean" />
+          <Property Name="OfficialWebsite" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MetaTag" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PlainDescription" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_Examination_Content" FromRole="Examination" ToRole="Content" />
+          <NavigationProperty Name="Content1" Relationship="NewAppDBModel.FK_Examination_Content1" FromRole="Examination" ToRole="Content" />
+          <NavigationProperty Name="JobOppenings" Relationship="NewAppDBModel.FK_JobOppening_Examination" FromRole="Examination" ToRole="JobOppening" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_Examination" FromRole="Examination" ToRole="Test" />
+          <Property Name="FaFont" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ChapterContent">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ChapterId" Type="Int32" Nullable="false" />
+          <Property Name="ContentId" Type="Int32" Nullable="false" />
+          <Property Name="Duration" Type="Int32" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_ChapterContent_Content" FromRole="ChapterContent" ToRole="Content" />
+          <NavigationProperty Name="Chapter" Relationship="NewAppDBModel.FK_ChapterContent_Chapter" FromRole="ChapterContent" ToRole="Chapter" />
+          <Property Name="Tags" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Content">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContentPath" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContentTypeId" Type="Int32" />
+          <Property Name="UploadedOn" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ChapterContents" Relationship="NewAppDBModel.FK_ChapterContent_Content" FromRole="Content" ToRole="ChapterContent" />
+          <NavigationProperty Name="ContentType" Relationship="NewAppDBModel.FK_Content_ContentType" FromRole="Content" ToRole="ContentType" />
+          <NavigationProperty Name="Courses" Relationship="NewAppDBModel.FK_Course_Content" FromRole="Content" ToRole="Course" />
+          <NavigationProperty Name="Examinations" Relationship="NewAppDBModel.FK_Examination_Content" FromRole="Content" ToRole="Examination" />
+          <NavigationProperty Name="Examinations1" Relationship="NewAppDBModel.FK_Examination_Content1" FromRole="Content" ToRole="Examination" />
+          <NavigationProperty Name="JobOppenings" Relationship="NewAppDBModel.FK_JobOppening_Content" FromRole="Content" ToRole="JobOppening" />
+          <NavigationProperty Name="JobOppenings1" Relationship="NewAppDBModel.FK_JobOppening_Content1" FromRole="Content" ToRole="JobOppening" />
+          <NavigationProperty Name="Questions" Relationship="NewAppDBModel.FK_Question_Content" FromRole="Content" ToRole="Question" />
+          <NavigationProperty Name="Tests" Relationship="NewAppDBModel.FK_Test_Content" FromRole="Content" ToRole="Test" />
+        </EntityType>
+        <EntityType Name="ContentType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contents" Relationship="NewAppDBModel.FK_Content_ContentType" FromRole="ContentType" ToRole="Content" />
+        </EntityType>
+        <EntityType Name="JobOppening">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ExaminationId" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsOnlineApplication" Type="Boolean" />
+          <Property Name="ApplicationStartDate" Type="DateTime" Precision="3" />
+          <Property Name="ApplicationEndDate" Type="DateTime" Precision="0" />
+          <Property Name="Website" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ExaminationDate" Type="DateTime" Precision="3" />
+          <Property Name="Fee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="HeaderImageId" Type="Int32" />
+          <Property Name="HeaderThumbnailImageId" Type="Int32" />
+          <Property Name="MetaTags" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_JobOppening_Content" FromRole="JobOppening" ToRole="Content" />
+          <NavigationProperty Name="Content1" Relationship="NewAppDBModel.FK_JobOppening_Content1" FromRole="JobOppening" ToRole="Content" />
+          <NavigationProperty Name="Examination" Relationship="NewAppDBModel.FK_JobOppening_Examination" FromRole="JobOppening" ToRole="Examination" />
+          <NavigationProperty Name="JobPosts" Relationship="NewAppDBModel.FK_JobPost_JobOppening" FromRole="JobOppening" ToRole="JobPost" />
+        </EntityType>
+        <EntityType Name="Test">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="TestCode" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="IsPaid" Type="Boolean" />
+          <Property Name="IsTimeLimit" Type="Boolean" />
+          <Property Name="MaxTimeInMinutes" Type="Int32" />
+          <Property Name="IsNegativeMarking" Type="Boolean" />
+          <Property Name="NegativeMaringInPercentage" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TotalQuestion" Type="Int32" />
+          <Property Name="DifficultTypeId" Type="Int32" />
+          <Property Name="SubjectId" Type="Int32" />
+          <Property Name="TestFee" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="TestPictureId" Type="Int32" />
+          <Property Name="IsShowRandomSequence" Type="Boolean" />
+          <Property Name="IsPublished" Type="Boolean" />
+          <Property Name="PublishedOn" Type="DateTime" Precision="3" />
+          <Property Name="IsForRegistedUser" Type="Boolean" />
+          <Property Name="MetaData" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TestLanguageId" Type="Int32" />
+          <Property Name="ChapterId" Type="Int32" />
+          <Property Name="ExaminationId" Type="Int32" />
+          <Property Name="IsShowAnswer" Type="Boolean" />
+          <NavigationProperty Name="Content" Relationship="NewAppDBModel.FK_Test_Content" FromRole="Test" ToRole="Content" />
+          <NavigationProperty Name="Course" Relationship="NewAppDBModel.FK_Test_Course" FromRole="Test" ToRole="Course" />
+          <NavigationProperty Name="DifficultType" Relationship="NewAppDBModel.FK_Test_DifficultType" FromRole="Test" ToRole="DifficultType" />
+          <NavigationProperty Name="Examination" Relationship="NewAppDBModel.FK_Test_Examination" FromRole="Test" ToRole="Examination" />
+          <NavigationProperty Name="Questions" Relationship="NewAppDBModel.FK_Question_Test" FromRole="Test" ToRole="Question" />
+          <NavigationProperty Name="Subject" Relationship="NewAppDBModel.FK_Test_Subject" FromRole="Test" ToRole="Subject" />
+          <NavigationProperty Name="TestGroups" Relationship="NewAppDBModel.FK_dbo_TestGroup_dbo_Test_TestId" FromRole="Test" ToRole="TestGroup" />
+          <NavigationProperty Name="TestLanguage" Relationship="NewAppDBModel.FK_Test_TestLanguage" FromRole="Test" ToRole="TestLanguage" />
+          <NavigationProperty Name="TestResults" Relationship="NewAppDBModel.FK_TestResult_Test" FromRole="Test" ToRole="TestResult" />
+        </EntityType>
+        <EntityType Name="TestResult">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="CourseId" Type="Int32" />
+          <Property Name="TestId" Type="Int32" />
+          <Property Name="TestAssignOn" Type="DateTime" Precision="3" />
+          <Property Name="TestCompletedOn" Type="DateTime" Precision="3" />
+          <Property Name="IsTestCompleted" Type="Boolean" />
+          <Property Name="IPAddressFromConducted" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Course" Relationship="NewAppDBModel.FK_TestResult_Course" FromRole="TestResult" ToRole="Course" />
+          <NavigationProperty Name="QuestionsAnswers" Relationship="NewAppDBModel.FK_QuestionsAnswer_TestResult" FromRole="TestResult" ToRole="QuestionsAnswer" />
+          <NavigationProperty Name="Test" Relationship="NewAppDBModel.FK_TestResult_Test" FromRole="TestResult" ToRole="Test" />
+        </EntityType>
+        <Association Name="FK_ChapterContent_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="1" />
+          <End Type="NewAppDBModel.ChapterContent" Role="ChapterContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChapterContent">
+              <PropertyRef Name="ContentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Content_ContentType">
+          <End Type="NewAppDBModel.ContentType" Role="ContentType" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContentType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Content">
+              <PropertyRef Name="ContentTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Course_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Course" Role="Course" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Course">
+              <PropertyRef Name="TemplatePhotoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Examination_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Examination" Role="Examination" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Examination">
+              <PropertyRef Name="HeaderImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Examination_Content1">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Examination" Role="Examination" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Examination">
+              <PropertyRef Name="HeaderThumbnailId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.JobOppening" Role="JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="HeaderImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Content1">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.JobOppening" Role="JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="HeaderThumbnailImageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="QuestionContentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Content">
+          <End Type="NewAppDBModel.Content" Role="Content" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Content">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="TestPictureId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Course">
+          <End Type="NewAppDBModel.Course" Role="Course" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestResult_Course">
+          <End Type="NewAppDBModel.Course" Role="Course" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.TestResult" Role="TestResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestResult">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_DifficultType">
+          <End Type="NewAppDBModel.DifficultType" Role="DifficultType" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DifficultType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="DifficultTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobOppening_Examination">
+          <End Type="NewAppDBModel.Examination" Role="Examination" Multiplicity="1" />
+          <End Type="NewAppDBModel.JobOppening" Role="JobOppening" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Examination">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobOppening">
+              <PropertyRef Name="ExaminationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Examination">
+          <End Type="NewAppDBModel.Examination" Role="Examination" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Examination">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="ExaminationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_JobPost_JobOppening">
+          <End Type="NewAppDBModel.JobOppening" Role="JobOppening" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.JobPost" Role="JobPost" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JobOppening">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="JobPost">
+              <PropertyRef Name="JobOppeningId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_Test">
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="1" />
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_QuestionsAnswer_TestResult">
+          <End Type="NewAppDBModel.TestResult" Role="TestResult" Multiplicity="1" />
+          <End Type="NewAppDBModel.QuestionsAnswer" Role="QuestionsAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestResult">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="QuestionsAnswer">
+              <PropertyRef Name="TestResultId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_Subject">
+          <End Type="NewAppDBModel.Subject" Role="Subject" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Subject">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="SubjectId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_TestGroup_dbo_Test_TestId">
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.TestGroup" Role="TestGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestGroup">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Test_TestLanguage">
+          <End Type="NewAppDBModel.TestLanguage" Role="TestLanguage" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TestLanguage">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Test">
+              <PropertyRef Name="TestLanguageId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TestResult_Test">
+          <End Type="NewAppDBModel.Test" Role="Test" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.TestResult" Role="TestResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Test">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TestResult">
+              <PropertyRef Name="TestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Chapter">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CourseId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Duration" Type="Int32" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="ParentChapter" Type="Int32" />
+          <NavigationProperty Name="Chapter1" Relationship="NewAppDBModel.FK_Chapter_Chapter" FromRole="Chapter" ToRole="Chapter1" />
+          <NavigationProperty Name="Chapter2" Relationship="NewAppDBModel.FK_Chapter_Chapter" FromRole="Chapter1" ToRole="Chapter" />
+          <NavigationProperty Name="Course" Relationship="NewAppDBModel.FK_Chapter_Course" FromRole="Chapter" ToRole="Course" />
+          <NavigationProperty Name="ChapterContents" Relationship="NewAppDBModel.FK_ChapterContent_Chapter" FromRole="Chapter" ToRole="ChapterContent" />
+        </EntityType>
+        <Association Name="FK_Chapter_Chapter">
+          <End Type="NewAppDBModel.Chapter" Role="Chapter" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Chapter" Role="Chapter1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Chapter">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Chapter1">
+              <PropertyRef Name="ParentChapter" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Chapter_Course">
+          <End Type="NewAppDBModel.Course" Role="Course" Multiplicity="1" />
+          <End Type="NewAppDBModel.Chapter" Role="Chapter" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Course">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Chapter">
+              <PropertyRef Name="CourseId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ChapterContent_Chapter">
+          <End Type="NewAppDBModel.Chapter" Role="Chapter" Multiplicity="1" />
+          <End Type="NewAppDBModel.ChapterContent" Role="ChapterContent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Chapter">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ChapterContent">
+              <PropertyRef Name="ChapterId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Question_ParentQuestionId">
+          <End Type="NewAppDBModel.Question" Role="Question" Multiplicity="0..1" />
+          <End Type="NewAppDBModel.Question" Role="Question1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Question">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Question1">
+              <PropertyRef Name="ParentQuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NewAppDBModelStoreContainer" CdmEntityContainer="TestDBEntities">
+          <EntitySetMapping Name="Questions">
+            <EntityTypeMapping TypeName="NewAppDBModel.Question">
+              <MappingFragment StoreEntitySet="Question">
+                <ScalarProperty Name="IsParent" ColumnName="IsParent" />
+                <ScalarProperty Name="ParentQuestionId" ColumnName="ParentQuestionId" />
+                <ScalarProperty Name="Clean_QuestionText" ColumnName="Clean_QuestionText" />
+                <ScalarProperty Name="AnswerDescription" ColumnName="AnswerDescription" />
+                <ScalarProperty Name="IsTimeLimit" ColumnName="IsTimeLimit" />
+                <ScalarProperty Name="QuestionCode" ColumnName="QuestionCode" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="QuestionTypeId" ColumnName="QuestionTypeId" />
+                <ScalarProperty Name="MaxTimeInMinutes" ColumnName="MaxTimeInMinutes" />
+                <ScalarProperty Name="QuestionContentId" ColumnName="QuestionContentId" />
+                <ScalarProperty Name="TestGroupId" ColumnName="TestGroupId" />
+                <ScalarProperty Name="TestId" ColumnName="TestId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="QuestionDescription" ColumnName="QuestionDescription" />
+                <ScalarProperty Name="QuestionPatternId" ColumnName="QuestionPatternId" />
+                <ScalarProperty Name="QuestionText" ColumnName="QuestionText" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QuestionChoices">
+            <EntityTypeMapping TypeName="NewAppDBModel.QuestionChoice">
+              <MappingFragment StoreEntitySet="QuestionChoice">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="IsCorrect" ColumnName="IsCorrect" />
+                <ScalarProperty Name="ChoicePictureId" ColumnName="ChoicePictureId" />
+                <ScalarProperty Name="DisplayText" ColumnName="DisplayText" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QuestionsAnswers">
+            <EntityTypeMapping TypeName="NewAppDBModel.QuestionsAnswer">
+              <MappingFragment StoreEntitySet="QuestionsAnswer">
+                <ScalarProperty Name="SubmittedOnUtc" ColumnName="SubmittedOnUtc" />
+                <ScalarProperty Name="AnswerText" ColumnName="AnswerText" />
+                <ScalarProperty Name="QuestionChoiceId" ColumnName="QuestionChoiceId" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="TestGroupId" ColumnName="TestGroupId" />
+                <ScalarProperty Name="TestResultId" ColumnName="TestResultId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Subjects">
+            <EntityTypeMapping TypeName="NewAppDBModel.Subject">
+              <MappingFragment StoreEntitySet="Subject">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TestGroups">
+            <EntityTypeMapping TypeName="NewAppDBModel.TestGroup">
+              <MappingFragment StoreEntitySet="TestGroup">
+                <ScalarProperty Name="IsShowRandomSequence" ColumnName="IsShowRandomSequence" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="TotalNoOfQuestions" ColumnName="TotalNoOfQuestions" />
+                <ScalarProperty Name="GroupVideoPath" ColumnName="GroupVideoPath" />
+                <ScalarProperty Name="GroupImagePath" ColumnName="GroupImagePath" />
+                <ScalarProperty Name="TimeInMinutes" ColumnName="TimeInMinutes" />
+                <ScalarProperty Name="IsTimeLimit" ColumnName="IsTimeLimit" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="GroupCode" ColumnName="GroupCode" />
+                <ScalarProperty Name="TestId" ColumnName="TestId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TestLanguages">
+            <EntityTypeMapping TypeName="NewAppDBModel.TestLanguage">
+              <MappingFragment StoreEntitySet="TestLanguage">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DifficultTypes">
+            <EntityTypeMapping TypeName="NewAppDBModel.DifficultType">
+              <MappingFragment StoreEntitySet="DifficultType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Courses">
+            <EntityTypeMapping TypeName="NewAppDBModel.Course">
+              <MappingFragment StoreEntitySet="Course">
+                <ScalarProperty Name="IsTutorial" ColumnName="IsTutorial" />
+                <ScalarProperty Name="MetaData" ColumnName="MetaData" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="TemplatePhotoId" ColumnName="TemplatePhotoId" />
+                <ScalarProperty Name="IsShowOnHomePage" ColumnName="IsShowOnHomePage" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JobPosts">
+            <EntityTypeMapping TypeName="NewAppDBModel.JobPost">
+              <MappingFragment StoreEntitySet="JobPost">
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="AgeMaxLimit" ColumnName="AgeMaxLimit" />
+                <ScalarProperty Name="AgeMinLimit" ColumnName="AgeMinLimit" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="PostTitle" ColumnName="PostTitle" />
+                <ScalarProperty Name="JobOppeningId" ColumnName="JobOppeningId" />
+                <ScalarProperty Name="ExaminationId" ColumnName="ExaminationId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Examinations">
+            <EntityTypeMapping TypeName="NewAppDBModel.Examination">
+              <MappingFragment StoreEntitySet="Examination">
+                <ScalarProperty Name="FaFont" ColumnName="FaFont" />
+                <ScalarProperty Name="PlainDescription" ColumnName="PlainDescription" />
+                <ScalarProperty Name="MetaTag" ColumnName="MetaTag" />
+                <ScalarProperty Name="OfficialWebsite" ColumnName="OfficialWebsite" />
+                <ScalarProperty Name="IsDisplayOnHome" ColumnName="IsDisplayOnHome" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="HeaderThumbnailId" ColumnName="HeaderThumbnailId" />
+                <ScalarProperty Name="HeaderImageId" ColumnName="HeaderImageId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChapterContents">
+            <EntityTypeMapping TypeName="NewAppDBModel.ChapterContent">
+              <MappingFragment StoreEntitySet="ChapterContent">
+                <ScalarProperty Name="Tags" ColumnName="Tags" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Duration" ColumnName="Duration" />
+                <ScalarProperty Name="ContentId" ColumnName="ContentId" />
+                <ScalarProperty Name="ChapterId" ColumnName="ChapterId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Contents">
+            <EntityTypeMapping TypeName="NewAppDBModel.Content">
+              <MappingFragment StoreEntitySet="Content">
+                <ScalarProperty Name="UploadedOn" ColumnName="UploadedOn" />
+                <ScalarProperty Name="ContentTypeId" ColumnName="ContentTypeId" />
+                <ScalarProperty Name="ContentPath" ColumnName="ContentPath" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContentTypes">
+            <EntityTypeMapping TypeName="NewAppDBModel.ContentType">
+              <MappingFragment StoreEntitySet="ContentType">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JobOppenings">
+            <EntityTypeMapping TypeName="NewAppDBModel.JobOppening">
+              <MappingFragment StoreEntitySet="JobOppening">
+                <ScalarProperty Name="MetaTags" ColumnName="MetaTags" />
+                <ScalarProperty Name="HeaderThumbnailImageId" ColumnName="HeaderThumbnailImageId" />
+                <ScalarProperty Name="HeaderImageId" ColumnName="HeaderImageId" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Fee" ColumnName="Fee" />
+                <ScalarProperty Name="ExaminationDate" ColumnName="ExaminationDate" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="ApplicationEndDate" ColumnName="ApplicationEndDate" />
+                <ScalarProperty Name="ApplicationStartDate" ColumnName="ApplicationStartDate" />
+                <ScalarProperty Name="IsOnlineApplication" ColumnName="IsOnlineApplication" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="ExaminationId" ColumnName="ExaminationId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tests">
+            <EntityTypeMapping TypeName="NewAppDBModel.Test">
+              <MappingFragment StoreEntitySet="Test">
+                <ScalarProperty Name="IsShowAnswer" ColumnName="IsShowAnswer" />
+                <ScalarProperty Name="ExaminationId" ColumnName="ExaminationId" />
+                <ScalarProperty Name="ChapterId" ColumnName="ChapterId" />
+                <ScalarProperty Name="TestLanguageId" ColumnName="TestLanguageId" />
+                <ScalarProperty Name="MetaData" ColumnName="MetaData" />
+                <ScalarProperty Name="IsForRegistedUser" ColumnName="IsForRegistedUser" />
+                <ScalarProperty Name="PublishedOn" ColumnName="PublishedOn" />
+                <ScalarProperty Name="IsPublished" ColumnName="IsPublished" />
+                <ScalarProperty Name="IsShowRandomSequence" ColumnName="IsShowRandomSequence" />
+                <ScalarProperty Name="TestPictureId" ColumnName="TestPictureId" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="TestFee" ColumnName="TestFee" />
+                <ScalarProperty Name="SubjectId" ColumnName="SubjectId" />
+                <ScalarProperty Name="DifficultTypeId" ColumnName="DifficultTypeId" />
+                <ScalarProperty Name="TotalQuestion" ColumnName="TotalQuestion" />
+                <ScalarProperty Name="NegativeMaringInPercentage" ColumnName="NegativeMaringInPercentage" />
+                <ScalarProperty Name="IsNegativeMarking" ColumnName="IsNegativeMarking" />
+                <ScalarProperty Name="MaxTimeInMinutes" ColumnName="MaxTimeInMinutes" />
+                <ScalarProperty Name="IsTimeLimit" ColumnName="IsTimeLimit" />
+                <ScalarProperty Name="IsPaid" ColumnName="IsPaid" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="TestCode" ColumnName="TestCode" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TestResults">
+            <EntityTypeMapping TypeName="NewAppDBModel.TestResult">
+              <MappingFragment StoreEntitySet="TestResult">
+                <ScalarProperty Name="IPAddressFromConducted" ColumnName="IPAddressFromConducted" />
+                <ScalarProperty Name="IsTestCompleted" ColumnName="IsTestCompleted" />
+                <ScalarProperty Name="TestCompletedOn" ColumnName="TestCompletedOn" />
+                <ScalarProperty Name="TestAssignOn" ColumnName="TestAssignOn" />
+                <ScalarProperty Name="TestId" ColumnName="TestId" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Chapters">
+            <EntityTypeMapping TypeName="NewAppDBModel.Chapter">
+              <MappingFragment StoreEntitySet="Chapter">
+                <ScalarProperty Name="ParentChapter" ColumnName="ParentChapter" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Duration" ColumnName="Duration" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CourseId" ColumnName="CourseId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

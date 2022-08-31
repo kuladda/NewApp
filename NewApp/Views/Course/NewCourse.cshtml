@@ -1,0 +1,91 @@
+﻿@model NewApp.Models.Course.CourseViewModel
+@{
+    ViewBag.Title = "NewCourse";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    <link href="~/Scripts/summernote/summernote.css" rel="stylesheet" media="screen">
+}
+
+   <!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Add New Course
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Course")">Courses</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Course
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">           
+            <div class="card-body">
+               @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Title)
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Course Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-8 col-md-8 col-sm-8">
+                            @Html.LabelFor(m => m.MetaData)
+                            @Html.TextBoxFor(m => m.MetaData, new { @class = "form-control", placeholder = "Meta Data" })
+                            @Html.ValidationMessageFor(m => m.MetaData, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsShowOnHomePage)
+                            @Html.LabelFor(m => m.IsShowOnHomePage)
+                            <label class="label">@Html.CheckBoxFor(m=>m.IsTutorial) Is Tutorial</label>
+                        </div>
+                       
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                   <hr/>
+                <button type="submit" class="btn btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">Save</button>
+
+                    @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-info", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/summernote/summernote.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.summernote').summernote({
+                height: 150
+            });
+        });
+
+    </script>
+}
+

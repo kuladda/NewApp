@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122093751-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'UA-122093751-1');
+    </script>
+
+    <title>@ViewBag.Title - Welcome :: Kul Adda</title>
+    <link rel="shortcut icon" href="~/Content/Images/favicon.ico" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" media="screen">
+</head>
+<body style="background: #f3f4f3;">
+    <!-- Navigation -->
+    <nav id="navbar-darkgreen" class="navbar navbar-expand-md navbar-dark fixed-top" style="background-color: #036928;">
+        <div class="container-fluid">
+            <a id="sidebarCollapse" class="navbar-brand" href="#">
+                <span class="navbar-toggler-icon"></span>
+            </a>
+            @Html.ActionLink("Kul Adda", "Index", "Home", null, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active">@Html.ActionLink("Home", "Index", "Home",null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Videos", "Videos", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "nav-link" })</li>
+                    @Html.Partial("_PartialMenu")
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+   
+    <div class="container-fluid" style="padding-top:10px;">
+        <div id="sidebar">
+            <div id="dismiss">
+                <i class="fa fa-remove"></i>
+            </div>
+            <div class="sidebar-header">
+                <h3>Kul Adda</h3>
+            </div>
+            @*@Html.Action("ProfilePhoto", "Common")*@
+            @Html.Action("VerticalMenus", "Common")
+        </div>
+
+        @Html.Partial("PartialNotification")
+        @RenderBody()
+    </div>
+
+    <footer class="py-1 bg-dark">
+        <div class="container">
+            <p><center><font color="white"> Kul Adda &copy; @System.DateTime.Now.Year All Right Reserved.</font></center></p>
+        </div>
+        <!-- /.container -->
+    </footer>
+        <!-- End footer -->
+        @Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dismiss, .overlay').on('click', function () {
+                $('#sidebar').removeClass('active');
+                //$('.overlay').removeClass('active');
+            });
+            $('#sidebarCollapse').on('click', function () {
+                $('#sidebar').addClass('active');
+                //$('.overlay').addClass('active');
+                $('.collapse.in').toggleClass('in');
+                $('a[aria-expanded=true]').attr('aria-expanded', 'false');
+            });
+        });
+    </script>
+
+        @RenderSection("scripts", required: false)
+</body>
+</html>

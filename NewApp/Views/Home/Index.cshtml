@@ -1,0 +1,159 @@
+﻿@model NewApp.Models.Home.HomeViewModel
+@using NewApp.Extensions
+@{
+    ViewBag.Title = "Home Page";
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" media="screen">
+   
+}
+
+<div class="jumbotron" style="background-image: url('../Content/Images/hrbg.jpg');">
+    <center>
+        <h1 style="color:green;">Start Preparation for all Types of Competitive Examinations</h1>
+        <h3 style="color:purple;">with us</h3>
+        <p><a href="#Examinations" class="btn btn-primary btn-large">Explores Examinations &raquo;</a></p>
+
+        @using (Html.BeginForm())
+        {
+            <div class="input-group w-50 rounded-circle">
+                @*<select class="form-control col-2" id="exampleFormControlSelect1">
+                        <option>Looking For</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                    </select>*@
+                <input type="text" class="form-control text-center" placeholder="Search Practice Sets / Examinations / Courses / Teachers / Schools / Institutes etc." aria-label="Recipient's username" aria-describedby="basic-addon2">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary" type="button">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+
+        }
+    </center>
+</div>
+
+<div class="container-fluid" style="margin-top: -35px; font-size:small;font-weight:bold;">
+    <div class="row">
+        <div style="width:100px;" class="badge-success">What's New ></div>  
+    </div>
+</div>
+
+<div class="container-fluid" style="background-color: #faefe1;">   
+   @Html.Partial("_ExaminationCard",Model.Examinations)
+</div>
+<div class="container-fluid" style="background-color: #f8f1fc; ">
+    @Html.Partial("_CourseCard", Model.Courses)
+</div>
+<div class="container-fluid" style="background-color: #f1f3de;">
+    @Html.Partial("_PracticSetCard", Model.Tests)
+</div>
+ <div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-4 col-md-4 col-sm-4 p-4">
+            <center><h2>@Model.Tests.Count</h2></center>
+            <p class="text-center">Set of Tests</p>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 p-4">
+            <center><h2>@Model.TestAttempted</h2></center>
+            <p class="text-center">Test Attempted</p>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 p-4">
+            <center><h2>@Model.QuestionAttempted</h2></center>
+            <p class="text-center">Question Attempted</p>
+        </div>
+
+    </div>
+</div>  
+<hr/>
+
+
+@section Scripts
+{
+    <script type="text/javascript">
+    var current_page = 1;
+    var records_per_page = 8;
+    var totalitem = 0;
+    $(document).ready(function () {
+        $(".prevPage").click(function () {
+
+            PrePage();
+        });
+
+        $(".nextPage").click(function () {
+            NextPage();
+        });
+
+        LoadItems(current_page);
+    });
+
+    function PrePage() {
+        if (current_page > 1) {
+            current_page--;
+            LoadItems(current_page);
+        }
+
+    }
+
+    function NextPage() {
+
+        if (current_page < numPages()) {
+            current_page++;
+            LoadItems(current_page);
+        }
+
+    }
+
+
+    function LoadItems(page) {
+
+        // alert(numPages());
+
+
+        if (page < 1) page = 1;
+        if (page > numPages()) page = numPages();
+
+        var iCount = 0;
+        var lastItem = 0;
+        var firstItem = ((page - 1) * records_per_page);
+
+        //$(".page").empty();
+        $("#Tests").children().each(function () {
+            var $currentElement = $(this);
+
+            if (iCount >= firstItem) {
+                if (iCount < (page * records_per_page) && iCount < totalitem) {
+                    $currentElement.show();
+                    lastItem = iCount;
+                }
+                else {
+                    $currentElement.hide();
+                }
+
+
+            }
+            else {
+                $currentElement.hide();
+            }
+
+
+            iCount++;
+
+        });
+
+        firstItem++;
+        lastItem++;
+
+        $(".page").html("Showing " + firstItem + " to " + lastItem + " of " + (totalitem) + " Practice Sets");
+    }
+
+    function numPages() {
+        totalitem = 0;
+        $("#Tests").children().each(function () {
+            totalitem++;
+        });
+        return Math.ceil(totalitem / records_per_page);
+    }
+</script>
+}

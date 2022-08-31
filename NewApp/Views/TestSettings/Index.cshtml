@@ -1,0 +1,124 @@
+﻿@model NewApp.Models.Test.TestListViewModel
+@{
+    ViewBag.Title = "Practice Sets";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+   <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Manage Practice Sets
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>         
+            <li class="breadcrumb-item active">
+                Practice Sets
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<!-- Page Heading/Breadcrumbs -->
+@using (Html.BeginForm())
+{
+    <div class="form-group row">
+        <div class="col-lg-4">
+            <a href="@Url.Action("NewTest", "TestSettings", new { id = 0 })" class="btn btn-sm btn-primary">
+                <span class="fa-stack fa-1x fa-fw">
+                    <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+                </span>
+                Add New Test
+            </a>
+            @* @Html.ActionLink("Add New User", "AddUser", "Account", null, new { @class = "btn btn-primary" })
+                @Html.CheckBoxFor(k => k.IsActive, new { onchange = @"form.submit();" }) Active*@
+        </div>
+        <div class="col-4">
+        </div>
+        <div class="col-lg-4">
+            @Html.DropDownListFor(k => k.SelectedCourse, Model.CourseList, new { @class = "form-control", onchange = @"form.submit();" })
+        </div>
+
+
+    </div>
+}
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        
+        <div class="card">
+            
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Published</th>
+                                <th>Code</th>
+                                <th>Title</th>
+                                <th>Discription</th>
+                                <th>Is Active</th>
+                                <th>Subject</th>
+                                <th>Test Type</th>
+                                <th>Test Groups</th>
+                                <th>Total Questions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.TestList)
+                            {
+
+                                string str = "odd gradeX";
+                                if (item.Id % 2 == 0)
+                                {
+                                    str = "even gradeC";
+                                }
+                               
+                                <tr class="@str">
+                                    <td>@Html.ActionLink("Details", "UpdateTest", new { @id = item.Id })</td>
+                                    @if(item.IsPublished==true)
+                                    { 
+                                        <td>@Html.ActionLink("Start Now", "TestBoard", "Test1", new { @id = @item.TestCode }, null)</td>
+                                    }
+                                    else
+                                    {
+                                        <td>@Html.ActionLink("Publish", "PublishedTest", new { @id = item.Id })</td>
+                                    }
+                                    <td>@item.TestCode</td>
+                                    <td>@item.Title</td>
+                                    <td>@item.Description</td>
+                                    <td>@item.IsActive</td>
+                                    <td>@item.Subject.Title</td>
+                                    <td>@item.DifficultType.Name</td>
+                                    <td>@Html.ActionLink(item.TestGroups.Count.ToString()+" Groups", "TestGroups", new { @id = item.Id})</td>
+                                    <td>@Html.ActionLink(item.Questions.Count(k=>k.IsParent==false || k.IsParent==null).ToString()+" Questions", "TestQuestions", new { @id = item.Id, @groupid = 0 })</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+@section Scripts
+{
+   <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').DataTable({ "lengthMenu": [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]] });
+        });
+    </script>
+}

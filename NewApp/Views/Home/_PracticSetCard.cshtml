@@ -1,0 +1,78 @@
+﻿@model List<NA.Data.Models.Test>
+
+<div class="container">
+    @if (Model.Count > 0)
+    {
+        <div class="row" id="TestsGellary">
+            <div class="col-12 page-title"><h4>Practice Sets</h4></div>
+        </div>
+        <div class="row">
+            <div class="col-8 p-2 text-left"><span class="page" style="font-size:small;"></span></div>
+            <div class="col-4 p-2 text-right"><a href="#TestsGellary" class="btn btn-sm btn-info prevPage"><</a> <a href="#TestsGellary" class="btn btn-sm btn-info nextPage">></a></div>
+        </div>
+        <div class="row" id="Tests">
+            @foreach (var item in Model)
+        {
+            string str = "fa fa-child";
+            if (item.DifficultTypeId == 2)
+            {
+                str = "fa fa-medium";
+            }
+            else if (item.DifficultTypeId == 1)
+            {
+                str = "fa fa-diamond";
+            }
+        <div class="col-lg-3 col-md-4 mb-3">
+            <div class="card home-card h-100">
+                @if (item.PublishedOn.HasValue && (DateTime.Now - item.PublishedOn.Value).TotalDays <= 30)
+                    {
+                    <span class="notify-badge">NEW SET</span>
+                    }
+                <div class="card-img-top text-center">
+                    <a href="~/Test1/TestBoard/@item.TestCode">
+                        <span class="fa-stack fa-4x">
+                            <i class="fa fa-circle fa-stack-2x text-info"></i>
+                            <i class="@str fa-stack-1x fa-inverse"></i>
+                        </span>
+                    </a>
+                </div>
+                <div class="card-body text-center">
+
+                    <h5>
+                        <font color="black">@item.Title</font>
+                    </h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <div class="row testpro">
+                                <div class="col-6 text-left">Questions</div>
+                                <div class="col-6" style="font-size:small;"><b> @item.TotalQuestion</b></div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            <div class="row testpro">
+                                <div class="col-6 text-left">Attempted</div>
+                                <div class="col-6"><b> @item.TestResults.Count</b></div>
+                            </div>
+                        </li>
+                        <li class="list-group-item">
+                            @*@Html.EncodedActionLink("Start Now", "Index", "Test1", new { @id = @item.Id }, new { @class = "btn btn-success" })*@
+                            @Html.ActionLink("Start Now", "TestBoard", "Test1", new { @id = @item.TestCode }, new { @class = "btn btn-success" })
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+        }
+
+        </div>
+
+        <div class="row " style="padding-bottom:10px;">
+            <div class="col-8"><span class="page" style="font-size:small;"></span></div>
+            <div class="col-4 text-right"><a href="#TestsGellary" class="btn btn-sm btn-info prevPage"><</a> <a href="#TestsGellary" class="btn btn-sm btn-info nextPage">></a></div>
+        </div>
+        <hr />
+    }
+</div>
+
+

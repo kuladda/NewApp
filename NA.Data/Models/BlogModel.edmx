@@ -1,0 +1,515 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BlogDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Blog_Author">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="IsPaid" Type="bit" />
+          <Property Name="AddedOn" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="Blog_Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="Enable" Type="bit" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Blog_Comment">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PostId" Type="int" Nullable="false" />
+          <Property Name="Comment" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="CommentedOnUtc" Type="datetime" />
+          <Property Name="Enabled" Type="bit" />
+          <Property Name="Blog_UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="Blog_Post">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Article" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="BannerImagePath" Type="nvarchar" MaxLength="250" />
+          <Property Name="IsPublished" Type="bit" />
+          <Property Name="IsEnable" Type="bit" />
+          <Property Name="PublishedOnUtc" Type="datetime" />
+          <Property Name="CommentEnabled" Type="bit" />
+          <Property Name="ViewCount" Type="int" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="Authorid" Type="int" />
+          <Property Name="Title_Clean" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Blog_Post_Category">
+          <Key>
+            <PropertyRef Name="BlogCategoryId" />
+            <PropertyRef Name="BlogPostId" />
+          </Key>
+          <Property Name="BlogCategoryId" Type="int" Nullable="false" />
+          <Property Name="BlogPostId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Blog_Related">
+          <Key>
+            <PropertyRef Name="PostId" />
+            <PropertyRef Name="RelatedPostId" />
+          </Key>
+          <Property Name="PostId" Type="int" Nullable="false" />
+          <Property Name="RelatedPostId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Blog_Tag">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Tag" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="PostId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Blog_User">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Blog_Comment_Blog_Post">
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="1" />
+          <End Role="Blog_Comment" Type="Self.Blog_Comment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Comment">
+              <PropertyRef Name="PostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Comment_Blog_User">
+          <End Role="Blog_User" Type="Self.Blog_User" Multiplicity="0..1" />
+          <End Role="Blog_Comment" Type="Self.Blog_Comment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_User">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Comment">
+              <PropertyRef Name="Blog_UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Post_Blog_Author">
+          <End Role="Blog_Author" Type="Self.Blog_Author" Multiplicity="0..1" />
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Author">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Post">
+              <PropertyRef Name="Authorid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Post_Category_Blog_Category">
+          <End Role="Blog_Category" Type="Self.Blog_Category" Multiplicity="1" />
+          <End Role="Blog_Post_Category" Type="Self.Blog_Post_Category" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Category">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Post_Category">
+              <PropertyRef Name="BlogCategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Post_Category_Blog_Post">
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="1" />
+          <End Role="Blog_Post_Category" Type="Self.Blog_Post_Category" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Post_Category">
+              <PropertyRef Name="BlogPostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Related_Blog_Post">
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="1" />
+          <End Role="Blog_Related" Type="Self.Blog_Related" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Related">
+              <PropertyRef Name="PostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Related_Blog_Post1">
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="1" />
+          <End Role="Blog_Related" Type="Self.Blog_Related" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Related">
+              <PropertyRef Name="RelatedPostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Tag_Blog_Post">
+          <End Role="Blog_Post" Type="Self.Blog_Post" Multiplicity="1" />
+          <End Role="Blog_Tag" Type="Self.Blog_Tag" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Tag">
+              <PropertyRef Name="PostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BlogDBModelStoreContainer">
+          <EntitySet Name="Blog_Author" EntityType="Self.Blog_Author" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Category" EntityType="Self.Blog_Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Comment" EntityType="Self.Blog_Comment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Post" EntityType="Self.Blog_Post" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Post_Category" EntityType="Self.Blog_Post_Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Related" EntityType="Self.Blog_Related" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_Tag" EntityType="Self.Blog_Tag" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Blog_User" EntityType="Self.Blog_User" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Blog_Comment_Blog_Post" Association="Self.FK_Blog_Comment_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Comment" EntitySet="Blog_Comment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Comment_Blog_User" Association="Self.FK_Blog_Comment_Blog_User">
+            <End Role="Blog_User" EntitySet="Blog_User" />
+            <End Role="Blog_Comment" EntitySet="Blog_Comment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Post_Blog_Author" Association="Self.FK_Blog_Post_Blog_Author">
+            <End Role="Blog_Author" EntitySet="Blog_Author" />
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Post_Category_Blog_Category" Association="Self.FK_Blog_Post_Category_Blog_Category">
+            <End Role="Blog_Category" EntitySet="Blog_Category" />
+            <End Role="Blog_Post_Category" EntitySet="Blog_Post_Category" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Post_Category_Blog_Post" Association="Self.FK_Blog_Post_Category_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Post_Category" EntitySet="Blog_Post_Category" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Related_Blog_Post" Association="Self.FK_Blog_Related_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Related" EntitySet="Blog_Related" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Related_Blog_Post1" Association="Self.FK_Blog_Related_Blog_Post1">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Related" EntitySet="Blog_Related" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Tag_Blog_Post" Association="Self.FK_Blog_Tag_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Tag" EntitySet="Blog_Tag" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BlogDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BlogDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Blog_Author" EntityType="BlogDBModel.Blog_Author" />
+          <EntitySet Name="Blog_Category" EntityType="BlogDBModel.Blog_Category" />
+          <EntitySet Name="Blog_Post" EntityType="BlogDBModel.Blog_Post" />
+          <EntitySet Name="Blog_Tag" EntityType="BlogDBModel.Blog_Tag" />
+          <EntitySet Name="Blog_User" EntityType="BlogDBModel.Blog_User" />
+          <AssociationSet Name="FK_Blog_Post_Blog_Author" Association="BlogDBModel.FK_Blog_Post_Blog_Author">
+            <End Role="Blog_Author" EntitySet="Blog_Author" />
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Tag_Blog_Post" Association="BlogDBModel.FK_Blog_Tag_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Tag" EntitySet="Blog_Tag" />
+          </AssociationSet>
+          <AssociationSet Name="Blog_Post_Category" Association="BlogDBModel.Blog_Post_Category">
+            <End Role="Blog_Category" EntitySet="Blog_Category" />
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+          </AssociationSet>
+          <AssociationSet Name="Blog_Related" Association="BlogDBModel.Blog_Related">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Post1" EntitySet="Blog_Post" />
+          </AssociationSet>
+          <EntitySet Name="Blog_Comment" EntityType="BlogDBModel.Blog_Comment" />
+          <AssociationSet Name="FK_Blog_Comment_Blog_Post" Association="BlogDBModel.FK_Blog_Comment_Blog_Post">
+            <End Role="Blog_Post" EntitySet="Blog_Post" />
+            <End Role="Blog_Comment" EntitySet="Blog_Comment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Blog_Comment_Blog_User" Association="BlogDBModel.FK_Blog_Comment_Blog_User">
+            <End Role="Blog_User" EntitySet="Blog_User" />
+            <End Role="Blog_Comment" EntitySet="Blog_Comment" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Blog_Author">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DisplayName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="IsPaid" Type="Boolean" />
+          <Property Name="AddedOn" Type="DateTime" Precision="3" />
+          <Property Name="UserId" Type="Int32" />
+          <NavigationProperty Name="Blog_Post" Relationship="BlogDBModel.FK_Blog_Post_Blog_Author" FromRole="Blog_Author" ToRole="Blog_Post" />
+        </EntityType>
+        <EntityType Name="Blog_Category">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="Enable" Type="Boolean" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Blog_Post" Relationship="BlogDBModel.Blog_Post_Category" FromRole="Blog_Category" ToRole="Blog_Post" />
+        </EntityType>
+        <EntityType Name="Blog_Post">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Article" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="BannerImagePath" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IsPublished" Type="Boolean" />
+          <Property Name="IsEnable" Type="Boolean" />
+          <Property Name="PublishedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CommentEnabled" Type="Boolean" />
+          <Property Name="ViewCount" Type="Int32" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="Authorid" Type="Int32" />
+          <Property Name="Title_Clean" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Blog_Author" Relationship="BlogDBModel.FK_Blog_Post_Blog_Author" FromRole="Blog_Post" ToRole="Blog_Author" />
+          <NavigationProperty Name="Blog_Tag" Relationship="BlogDBModel.FK_Blog_Tag_Blog_Post" FromRole="Blog_Post" ToRole="Blog_Tag" />
+          <NavigationProperty Name="Blog_Category" Relationship="BlogDBModel.Blog_Post_Category" FromRole="Blog_Post" ToRole="Blog_Category" />
+          <NavigationProperty Name="Blog_Post1" Relationship="BlogDBModel.Blog_Related" FromRole="Blog_Post" ToRole="Blog_Post1" />
+          <NavigationProperty Name="Blog_Post2" Relationship="BlogDBModel.Blog_Related" FromRole="Blog_Post1" ToRole="Blog_Post" />
+          <NavigationProperty Name="Blog_Comment" Relationship="BlogDBModel.FK_Blog_Comment_Blog_Post" FromRole="Blog_Post" ToRole="Blog_Comment" />
+        </EntityType>
+        <EntityType Name="Blog_Tag">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Tag" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="PostId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Blog_Post" Relationship="BlogDBModel.FK_Blog_Tag_Blog_Post" FromRole="Blog_Tag" ToRole="Blog_Post" />
+        </EntityType>
+        <EntityType Name="Blog_User">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Blog_Comment" Relationship="BlogDBModel.FK_Blog_Comment_Blog_User" FromRole="Blog_User" ToRole="Blog_Comment" />
+        </EntityType>
+        <Association Name="FK_Blog_Post_Blog_Author">
+          <End Type="BlogDBModel.Blog_Author" Role="Blog_Author" Multiplicity="0..1" />
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Author">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Post">
+              <PropertyRef Name="Authorid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Tag_Blog_Post">
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post" Multiplicity="1" />
+          <End Type="BlogDBModel.Blog_Tag" Role="Blog_Tag" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Tag">
+              <PropertyRef Name="PostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Blog_Post_Category">
+          <End Type="BlogDBModel.Blog_Category" Role="Blog_Category" Multiplicity="*" />
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post" Multiplicity="*" />
+        </Association>
+        <Association Name="Blog_Related">
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post" Multiplicity="*" />
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post1" Multiplicity="*" />
+        </Association>
+        <EntityType Name="Blog_Comment">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PostId" Type="Int32" Nullable="false" />
+          <Property Name="Comment" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CommentedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="Enabled" Type="Boolean" />
+          <Property Name="Blog_UserId" Type="Int32" />
+          <NavigationProperty Name="Blog_Post" Relationship="BlogDBModel.FK_Blog_Comment_Blog_Post" FromRole="Blog_Comment" ToRole="Blog_Post" />
+          <NavigationProperty Name="Blog_User" Relationship="BlogDBModel.FK_Blog_Comment_Blog_User" FromRole="Blog_Comment" ToRole="Blog_User" />
+        </EntityType>
+        <Association Name="FK_Blog_Comment_Blog_Post">
+          <End Type="BlogDBModel.Blog_Post" Role="Blog_Post" Multiplicity="1" />
+          <End Type="BlogDBModel.Blog_Comment" Role="Blog_Comment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_Post">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Comment">
+              <PropertyRef Name="PostId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Blog_Comment_Blog_User">
+          <End Type="BlogDBModel.Blog_User" Role="Blog_User" Multiplicity="0..1" />
+          <End Type="BlogDBModel.Blog_Comment" Role="Blog_Comment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Blog_User">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Blog_Comment">
+              <PropertyRef Name="Blog_UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BlogDBModelStoreContainer" CdmEntityContainer="BlogDBEntities">
+          <EntitySetMapping Name="Blog_Author">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_Author">
+              <MappingFragment StoreEntitySet="Blog_Author">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="AddedOn" ColumnName="AddedOn" />
+                <ScalarProperty Name="IsPaid" ColumnName="IsPaid" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Blog_Category">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_Category">
+              <MappingFragment StoreEntitySet="Blog_Category">
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="Enable" ColumnName="Enable" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Blog_Post">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_Post">
+              <MappingFragment StoreEntitySet="Blog_Post">
+                <ScalarProperty Name="Title_Clean" ColumnName="Title_Clean" />
+                <ScalarProperty Name="Authorid" ColumnName="Authorid" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="ViewCount" ColumnName="ViewCount" />
+                <ScalarProperty Name="CommentEnabled" ColumnName="CommentEnabled" />
+                <ScalarProperty Name="PublishedOnUtc" ColumnName="PublishedOnUtc" />
+                <ScalarProperty Name="IsEnable" ColumnName="IsEnable" />
+                <ScalarProperty Name="IsPublished" ColumnName="IsPublished" />
+                <ScalarProperty Name="BannerImagePath" ColumnName="BannerImagePath" />
+                <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Blog_Tag">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_Tag">
+              <MappingFragment StoreEntitySet="Blog_Tag">
+                <ScalarProperty Name="PostId" ColumnName="PostId" />
+                <ScalarProperty Name="Tag" ColumnName="Tag" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Blog_User">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_User">
+              <MappingFragment StoreEntitySet="Blog_User">
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Blog_Post_Category" TypeName="BlogDBModel.Blog_Post_Category" StoreEntitySet="Blog_Post_Category">
+            <EndProperty Name="Blog_Post">
+              <ScalarProperty Name="Id" ColumnName="BlogPostId" />
+            </EndProperty>
+            <EndProperty Name="Blog_Category">
+              <ScalarProperty Name="Id" ColumnName="BlogCategoryId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Blog_Related" TypeName="BlogDBModel.Blog_Related" StoreEntitySet="Blog_Related">
+            <EndProperty Name="Blog_Post1">
+              <ScalarProperty Name="Id" ColumnName="RelatedPostId" />
+            </EndProperty>
+            <EndProperty Name="Blog_Post">
+              <ScalarProperty Name="Id" ColumnName="PostId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="Blog_Comment">
+            <EntityTypeMapping TypeName="BlogDBModel.Blog_Comment">
+              <MappingFragment StoreEntitySet="Blog_Comment">
+                <ScalarProperty Name="Blog_UserId" ColumnName="Blog_UserId" />
+                <ScalarProperty Name="Enabled" ColumnName="Enabled" />
+                <ScalarProperty Name="CommentedOnUtc" ColumnName="CommentedOnUtc" />
+                <ScalarProperty Name="Comment" ColumnName="Comment" />
+                <ScalarProperty Name="PostId" ColumnName="PostId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

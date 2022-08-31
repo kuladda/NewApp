@@ -1,0 +1,84 @@
+﻿@model NewApp.Models.Course.ChapterViewModel
+@{
+    ViewBag.Title = "NewChapter";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";   
+}
+
+ <!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Add New Chapter of @Model.Course.Title
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Course")">Courses</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Chapters", "Course", new { id = Model.Course.Id })">Chapters</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Chapter
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+           
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Name)
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Chapter Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Name, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "5", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="SelectedTestGroup">Select Parent Chapter</label>
+                            @Html.DropDownListFor(m => m.ParentChapterId, Model.ParentList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.ChapterDuration)
+                            @Html.TextBoxFor(m => m.ChapterDuration, new { @class = "form-control", placeholder = "Chapter Duration" })
+                            @Html.ValidationMessageFor(m => m.ChapterDuration, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.DisplayOrder)
+                            @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", placeholder = "Display Order" })
+                            @Html.ValidationMessageFor(m => m.DisplayOrder, "", new { @class = "field-validation-error" })
+                        </div>
+                        
+
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+    <button type="submit" class="btn btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">Save</button>
+
+                    @Html.ActionLink("Cancel", "Chapters", new { @id=Model.Course.Id}, new { @class = "btn btn-info", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+
+
+
+</div>

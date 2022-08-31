@@ -1,0 +1,54 @@
+﻿@model List<NA.Data.Models.Blog_Category>
+@{
+    Layout = null;
+}
+<div class="card my-4">
+    <h5 class="card-header">Categories</h5>
+    @{int cCount = 0;}
+    <div class="card-body">
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <ul class="list-unstyled">
+                    @foreach (var item in Model)
+                    {
+                        <li>
+                            <a href="~/Blogs/Index/@item.Id">@item.Name (@item.Blog_Post.Count(k => k.IsPublished == true))</a>
+                        </li>
+
+                        cCount++;
+
+                        if (cCount == 4)
+                        {
+                            cCount = 0;
+                            break;
+
+                        }
+                    }
+
+                </ul>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6">
+                <ul class="list-unstyled">
+                    @foreach (var item in Model)
+                    {
+                        if (cCount > 3)
+                        {
+                            <li>
+                                <a href="~/Blogs/Index/@item.Id">@item.Name (@item.Blog_Post.Count(k => k.IsPublished == true))</a>
+                            </li>
+                        }
+                        cCount++;
+
+                        if (cCount == 8)
+                        {
+                            break;
+                        }
+                    }
+                </ul>
+            </div>
+        </div>
+        <!-- /.row -->
+    </div>
+   
+</div>
+

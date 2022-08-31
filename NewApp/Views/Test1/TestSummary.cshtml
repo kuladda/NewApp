@@ -1,0 +1,102 @@
+﻿@model NewApp.Models.Test.TestSummaryViewModel
+@{
+    ViewBag.Title = "TestSummary";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+}
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12"><center><h4>Test completed successfully</h4></center></div>
+                </div>
+            </div>
+            <div class="card-body" style="min-height:300px;">
+
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <label>Test : @Model.TestResult.Test.TestCode @Model.TestResult.Test.Title</label>
+                    </div>                    
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Total Questions : @Model.TestResult.Test.TotalQuestion</label>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Total Correct Questions : @Model.TotalCorrectQuestions</label>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Total Incorrect Questions : @Model.TotalWorngQuestions</label>
+                    </div>
+                </div>
+                <hr />
+                <center> @Html.ActionLink("Go To Home Page", "Index","Home", null, new { @class = "btn btn-lg btn-primary", @type = "button" })</center>
+                <hr />
+                @if(Model.TestResult.Test.IsShowAnswer==true)
+                { 
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                           <details>
+                               <summary>Test Summary</summary>
+                               @foreach (var item in Model.TestResult.QuestionsAnswers)
+                               {
+                                   <p class="text-left"> 
+                                       @if(item.QuestionChoice.IsCorrect==true)
+                                       {
+                                           <span class="fa-stack fa-1x">
+                                                <i class="fa fa-circle fa-stack-2x text-success"></i>
+                                               <i class="fa fa-check fa-stack-1x fa-inverse"></i>
+                                            </span>     
+                                       }
+                                       else
+                                       {
+                                           <span class="fa-stack fa-1x">
+                                                <i class="fa fa-circle fa-stack-2x text-danger"></i>
+                                               <i class="fa fa-close fa-stack-1x fa-inverse"></i>
+                                            </span>
+                                       }
+                                        @item.Question.QuestionCode @Html.Raw(item.Question.QuestionText)
+                                       @if (item.Question.Content != null)
+                                       {
+                                             if (item.Question.Content.ContentType.Name == "Image")
+                                               {
+                                                 <br/>
+                                                  <img class="img-responsive img-portfolio img-hover" width="200" src="~/Content/Images/Questions/@item.Question.Content.ContentPath" alt="">
+                                               }
+                                       }
+                                   </p>
+                                   foreach (var itemchoice in item.Question.QuestionChoices.OrderBy(k => k.DisplayOrder))
+                                   {
+                                       if(item.QuestionChoiceId==itemchoice.Id && itemchoice.IsCorrect==true)
+                                       {
+                                           <p class="text-success" style="padding-left:20px;">@itemchoice.Code @itemchoice.DisplayText</p>
+                                       }
+                                       else if (item.QuestionChoiceId == itemchoice.Id && itemchoice.IsCorrect != true)
+                                       {
+                                           <p class="text-danger" style="padding-left:20px;">@itemchoice.Code @itemchoice.DisplayText</p>
+                                       }
+                                       else  if(itemchoice.IsCorrect==true)
+                                       {
+                                           <p class="text-success" style="padding-left:20px;">@itemchoice.Code @itemchoice.DisplayText</p>
+                                       }
+                                       else
+                                       {
+                                           <p style="padding-left:20px;">@itemchoice.Code @itemchoice.DisplayText</p>
+                                       }
+                                   }
+                               
+
+                               }
+                            </details>
+                        </div>
+                   
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

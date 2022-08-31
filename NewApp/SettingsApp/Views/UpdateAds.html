@@ -1,0 +1,82 @@
+﻿<form class="form-horizontal" name="insertAdsForm" ng-init="getAds()">
+    <fieldset>
+        <legend style="padding-top:10px;">Update Ads</legend>
+        <hr />
+        <!--<div class="alert alert-danger" role="alert">
+            <p ng-show="insertAdsForm.Publisher.$error.required">
+                Please enter the Publisher Name!!
+            </p>
+            <p ng-show="insertAdsForm.link.$error.required">
+                Please enter the direct link of the publisher!!
+            </p>
+        </div>-->
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="Publisher" class="control-label">Publisher Name <font style="color:red;">*</font></label>
+                    <input type="text" name="Publisher" required class="form-control" ng-model="ExistingAds.Publisher" placeholder="Publisher Name">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="Publisher" class="control-label">Subject To Mail :</label>
+                    <input type="text" name="Subject" class="form-control" ng-model="ExistingAds.Subject" placeholder="Subject to Mail">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="Link" class="control-label">Link <font style="color:red;">*</font></label>
+                    <input type="text" name="link" required class="form-control" ng-model="ExistingAds.Link" placeholder="Direct link">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="HtmlCode" class="control-label">Html Code</label>
+                    <textarea ng-model="ExistingAds.HtmlCode" class="form-control" placeholder="Html Code"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="Height" class="control-label">Height <font style="color:red;">*</font></label>
+                    <input type="text" required class="form-control" ng-model="ExistingAds.Height" placeholder="Height">
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="Width" class="control-label">Width <font style="color:red;">*</font></label>
+                    <input type="text" required class="form-control" ng-model="ExistingAds.Width" placeholder="Width">
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="DisplayOrder" class="control-label">Display Order <font style="color:red;">*</font></label>
+                    <input type="text" required class="form-control" ng-model="ExistingAds.DisplayOrder" placeholder="Display Order">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label><input type="checkbox" ng-model="ExistingAds.IsHorizontal" ng-checked="ExistingAds.IsHorizontal"> Is Horizontal  </label><br />
+                    <label><input type="checkbox" ng-model="ExistingAds.IsCodeAvailable" ng-checked="ExistingAds.IsCodeAvailable"> Is Code Available  </label><br />
+                    <label><input type="checkbox" ng-model="ExistingAds.IsActive" ng-checked="ExistingAds.IsActive"> Is Active  </label><br />                    
+                    <label><input type="checkbox" ng-model="ExistingAds.IsSquare" ng-checked="ExistingAds.IsSquare"> Is Square  </label><br />
+                    <label><input type="checkbox" ng-model="ExistingAds.IsMailable" ng-checked="ExistingAds.IsMailable"> Is Mailable </label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-lg-10 col-lg-offset-2">
+
+                <button type="button" ng-disabled="!insertAdsForm.$valid" ng-click="UpdateAds(ExistingAds)" class="btn btn-primary">Update Ads</button>
+
+                <a href="#!/AdsList" class="btn btn-info">Cancel</a>
+            </div>
+
+        </div>
+    </fieldset>
+</form>

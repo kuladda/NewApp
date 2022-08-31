@@ -1,0 +1,168 @@
+﻿@model NewApp.Models.Test.TestViewModel
+@{
+    ViewBag.Title = "UpdateTest";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Update New Practice Set
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "TestSettings", new { id = 0 })">Practice Sets</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Update Practice Set
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+           
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            @Html.LabelFor(m => m.TestCode)
+                            @Html.TextBoxFor(m => m.TestCode, new { @class = "form-control", placeholder = "Test Code", required = "required" })
+                            @Html.ValidationMessageFor(m => m.TestCode, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="SelectedLanguage">Select Language<span class="required">*</span></label>
+                            @Html.DropDownListFor(m => m.SelectedLanguage, Model.TestLanguageList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SelectedLanguage, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="SelectedLanguage">Select Course</label>
+                            @Html.DropDownListFor(m => m.CourseId, Model.CourseList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-sm-3">
+                            <label for="SelectedLanguage">Select Examination</label>
+                            @Html.DropDownListFor(m => m.ExaminationId, Model.ExaminationList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Title)
+                            @Html.TextBoxFor(m => m.Title, new { @class = "form-control", placeholder = "Test Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "field-validation-error" })
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+
+                        <div class="col-lg-4 col-md-12 col-sm-4">
+                            <label for="author">Select Test Subject<span class="required">*</span></label>
+                            @Html.DropDownListFor(m => m.SelectedTestSubject, Model.TestSubjectList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SelectedTestSubject, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select Test level<span class="required">*</span></label>
+                            @Html.DropDownListFor(m => m.SelectedTestType, Model.TestTypeList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SelectedTestType, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsPaid)
+                            @Html.LabelFor(m => m.IsPaid)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.TestFee)
+                            @Html.TextBoxFor(m => m.TestFee, new { @class = "form-control", placeholder = "Test Fee" })
+                            @Html.ValidationMessageFor(m => m.TestFee, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsShowRandomSequence)
+                            @Html.LabelFor(m => m.IsShowRandomSequence)
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsTimeLimit)
+                            @Html.LabelFor(m => m.IsTimeLimit)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.TimeLimit)
+                            @Html.TextBoxFor(m => m.TimeLimit, new { @class = "form-control", placeholder = "Max Time Limit" })
+                            @Html.ValidationMessageFor(m => m.TimeLimit, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.TotalQuestion)
+                            @Html.TextBoxFor(m => m.TotalQuestion, new { @class = "form-control", placeholder = "Total no. of question" })
+                            @Html.ValidationMessageFor(m => m.TotalQuestion, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsNegativeMarking)
+                            @Html.LabelFor(m => m.IsNegativeMarking)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.NegativeMarkingPercentage)
+                            @Html.TextBoxFor(m => m.NegativeMarkingPercentage, new { @class = "form-control", placeholder = "Negative marking percentage" })
+                            @Html.ValidationMessageFor(m => m.NegativeMarkingPercentage, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsForRegistedUser)
+                            @Html.LabelFor(m => m.IsForRegistedUser)
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.MetaData)
+                            @Html.TextBoxFor(m => m.MetaData, new { @class = "form-control", placeholder = "Meta Data" })
+                            @Html.ValidationMessageFor(m => m.MetaData, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsActive)
+                            @Html.LabelFor(m => m.IsActive)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsPublished)
+                            @Html.LabelFor(m => m.IsPublished)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsShowAnswer)
+                            @Html.LabelFor(m => m.IsShowAnswer)
+                        </div>
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-sm btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-save fa-stack-1x fa-inverse"></i>
+                        </span>
+                                Update
+                    </button>
+
+                    @Html.ActionLink("Cancel", "Index", new { id = 0 }, new { @class = "btn btn-primary", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

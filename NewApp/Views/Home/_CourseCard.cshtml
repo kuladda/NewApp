@@ -1,0 +1,67 @@
+﻿@model List<NA.Data.Models.Course>
+
+<div class="container">
+    @if (Model.Count > 0)
+    {
+        @*<div class="row">
+            <div class="page-title col-12">
+                <h3>Courses</h3>
+            </div>
+        </div>*@
+        <div class="row" id="Courses">
+
+            @foreach (var item in Model)
+        {
+            string desc = item.Description;
+            if (desc.Length > 100)
+            {
+                desc = desc.Substring(0, 100);
+            }
+
+            bool isNewMark = false;
+            if (item.CreatedOn.HasValue && (DateTime.Now - item.CreatedOn.Value).TotalDays <= 30)
+            {
+                isNewMark = true;
+            }
+
+        <div class="col-lg-3 col-md-3 p-3">
+            <a href="@Url.Action("Index", "StudyBoard", new { id = item.Id })" class="education-card-link">
+                <div class="bg-dark p-3 text-white text-center home-card  h-100">
+                    <h5 class="m-b-0 m-t-5">@item.Title</h5>
+                    <small class="font-light">Practice Sets : @item.Tests.Count(k => k.IsPublished == true)</small>
+                </div>
+            </a>
+            @if (isNewMark == true)
+                {
+                <span class="notify-badge">NEW</span>
+                }
+        </div>
+
+        @*<div class="col-lg-4 col-sm-6 portfolio-item">
+                <div class="card h-100">
+                    <img class="card-img" src="~/Content/Images/bgExam_t.jpg" alt="">
+                    <div class="card-img-overlay text-center text-white">
+                        <h3 class="card-title">@item.Title</h3>
+                    </div>
+                    <div class="card-body">
+
+                        <p class="card-text">@desc</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="row">
+                            <div class="col-lg-6 col-sm-6 ">
+                                <b>Practice Sets:</b> @item.Tests.Count(k => k.IsPublished == true)
+                            </div>
+                            <div class="col-lg-6 col-sm-6 text-right">
+                                <a href="#" class="btn btn-primary">Know More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+        }
+
+        </div>
+       
+    }
+</div>

@@ -1,0 +1,38 @@
+﻿<div class="col-lg-12 col-md-12 col-sm-12">
+
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12"><center><h4>Welcome to Start Test</h4></center></div>
+            </div>
+        </div>
+        <div class="card-body" style="min-height:300px;">
+            <!--<form name="startpractice">-->
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Test Code : {{test.TestCode}}</label>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <center ng-show="test.IsTimeLimit"><label>Limited Time : {{test.TotalTime}} mins</label></center>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4" style="text-align:right;">
+                        <label>Total Question : {{test.TotalQuestion}} Questions</label>
+                    </div>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <p class="text-center">{{test.Title}}</p>
+                    </div>
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <p class="text-center">{{test.Description}}</p>
+                    </div>
+                </div>
+                <hr />
+                <center><a href="#" ng-click="StartPractice(test)" class="btn btn-lg btn-success">Start Test</a></center>
+                <!--<center><a href="#!/Test/{{test.QuestionId}}" class="btn btn-lg btn-success">Start Test</a></center>-->
+                <!--<center> @Html.EncodedActionLink("Start Test", "Test","Test1", new { id = Model.Id }, new { @class = "btn btn-lg btn-success", @type = "button" }) @*@Html.ActionLink("Start Test", "Test", new { id = Model.Id }, new { @class = "btn btn-lg btn-success", @type = "button" })*@</center>-->
+            <!--</form>-->
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+﻿
+@if (Request.IsAuthenticated)
+{
+    <li class="nav-item">@Html.ActionLink("Dashboard", "Index", "Dashboard", null, new { @class = "nav-link" })</li>
+    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">My Account</a>
+                        <div class="dropdown-menu" aria-labelledby="dropdown01">
+                            @Html.ActionLink("Log Out", "Logout", "Account", null, htmlAttributes: new { @class = "dropdown-item", id = "LogoutLink" })
+                        </div>
+                    </li>
+}
+else
+{
+    @*<li class="nav-item">@Html.ActionLink("Register", "Register", "Account", null, new { @class = "nav-link" })</li>*@
+    <li class="nav-item">@Html.ActionLink("Log in", "Login", "Account", null, htmlAttributes: new { @class = "nav-link" })</li>
+}

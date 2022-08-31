@@ -1,0 +1,64 @@
+﻿@model NewApp.Models.Common.ProfilePhotoViewModel
+@{
+    Layout = null;
+    <style>
+        .pimg {
+            border-radius: 50%;
+            width:100px;
+        }
+        .header {
+            width: 100%;
+        }
+        .btn-primary-outline {
+            background-color: transparent;
+            border-color: transparent;
+            box-shadow: none;
+        }
+    </style>
+}
+
+<p></p>
+<div class="card admin_content">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-4">
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <img class="img-fluid pimg" src="@Url.Content(Model.PhotoPath)" alt="Avatar">
+                }                
+            </div>
+            <div class="col-8">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><h5> @Model.ProfileName</h5></li>
+                    <li class="list-group-item"><b>Status </b>: </li>
+                </ul>
+            </div>
+        </div>
+    </div> 
+    <ul class="list-group list-group-flush">        
+        <li class="list-group-item dropdown">
+            <div class="btn-group header">                
+                <button class="btn btn-sm btn-primary-outline header text-left dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <span class="fa-stack fa-1x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-cogs fa-stack-1x fa-inverse"></i>
+                    </span> More Options
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <a class="dropdown-item" href="@Url.Action("Index","Dashboard")"> <i class="fa fa-home fa-fw text-primary" aria-hidden="true"></i>&nbsp; Dashboard</a>
+                    @if(Model.User.AppRoles.Count(k=>k.Name=="Administrator")>0)
+                    {
+                        <a class="dropdown-item" href="@Url.Action("Index","Admin")"> <i class="fa fa-dashboard fa-fw text-primary" aria-hidden="true"></i>&nbsp; Admin Panel</a>
+                    }
+                    <a class="dropdown-item" href="@Url.Action("ChangePassword","Account")"> <i class="fa fa-refresh fa-fw text-primary" aria-hidden="true"></i>&nbsp; Reset Password</a>
+                    <a class="dropdown-item" href="@Url.Action("ProfileInfo","Account")"> <i class="fa fa-user-circle fa-fw text-primary" aria-hidden="true"></i>&nbsp; Profile</a>
+                    <a class="dropdown-item" href="@Url.Action("ProfilePhoto","Dashboard")"> <i class="fa fa-upload fa-fw text-primary" aria-hidden="true"></i>&nbsp; Change Profile Photo</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="~/Account/Logout"><i class="fa fa-outdent fa-fw text-primary" aria-hidden="true"></i>&nbsp; Log Out</a>
+                </div>
+            </div>
+        </li>
+    </ul>
+  
+</div>
+<p></p>

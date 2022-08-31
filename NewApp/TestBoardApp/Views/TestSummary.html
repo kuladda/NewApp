@@ -1,0 +1,94 @@
+﻿<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12"><center><h4>Test completed successfully</h4></center></div>
+        </div>
+    </div>
+    <div class="card-body" style="min-height:300px;">
+
+        <div class="row">
+            <div class="col-lg-8 col-md-8 col-sm-8">
+                <label>Test : {{test1.Title}}</label>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 text-right">
+                <label>Spent Time : {{test1.TimeSpent}}</label>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                <label>Total Questions : {{test1.TotalQuestion}}</label>
+            </div>
+
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                <label>Total Correct Questions : {{test1.TotalCorrectQuestions}}</label>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                <label>Total Incorrect Questions : {{test1.TotalWorngQuestions}}</label>
+            </div>
+            <div class="col-lg-3 col-md-3 col-sm-3">
+                <label>Total Not Appempted : {{test1.NotAttemptTotal}}</label>
+            </div>
+        </div>
+        <hr />
+        <center>
+            <a href="../../Home/" class="btn btn-lg btn-primary">Go to Home</a>
+        </center>
+        <hr />
+       
+        <div ng-show="test1.IsShowAnswer" class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <details>
+                    <summary>Test Summary</summary>
+                   <div class="card">
+                       <div class="card-body" ng-repeat="ques in test1.Questions">
+                           <p class="text-left">
+                               <span ng-show="ques.SeletedChoice.IsCorrect" class="fa-stack fa-1x">
+                                   <i class="fa fa-circle fa-stack-2x text-success"></i>
+                                   <i class="fa fa-check fa-stack-1x fa-inverse"></i>
+                               </span>
+                              
+                               <span ng-show="!ques.SeletedChoice.IsCorrect" class="fa-stack fa-1x">
+                                   <i class="fa fa-circle fa-stack-2x text-danger"></i>
+                                   <i class="fa fa-close fa-stack-1x fa-inverse"></i>
+                               </span>
+
+                               <span ng-show="ques.IsParentQuestion" ng-bind-html="ques.ParentQuestion"></span>
+                               <span ng-show="ques.IsParentContentAvailable" class="text-center">
+                                   <img class="img-responsive img-portfolio img-hover" width="200" ng-src="../../Content/Images/Questions/{{ques.ParentContentPath}}" alt="">
+                               </span>
+                               
+                               {{ques.QuestionCode}}
+                               <span ng-bind-html="ques.QuestionText"></span>
+                               <span ng-show="test1.IsContentAvailable" class="text-center">                                   
+                                   <img class="img-responsive img-portfolio img-hover" width="200" ng-src="../../Content/Images/Questions/{{ques.ContentPath}}" alt="">
+                               </span>                              
+                               <span ng-show="test1.IsShowDescription" ng-bind-html="ques.Description"></span>
+                           </p>
+                           <div ng-repeat="cho in ques.Choices"> 
+                               <div ng-if="ques.SeletedChoice.ChoiceId==cho.ChoiceId">
+                                   <p ng-show="cho.IsCorrect" class="text-success" style="padding-left:20px;">{{cho.ChoiceCode}} {{cho.ChoiceText}}</p>
+                                   <p ng-show="!cho.IsCorrect" class="text-danger" style="padding-left:20px;">{{cho.ChoiceCode}} {{cho.ChoiceText}}</p>
+                               </div> 
+                               
+                               <div ng-if="ques.SeletedChoice.ChoiceId!=cho.ChoiceId && !cho.IsCorrect">
+                                   
+                                   <p class="text-dark" style="padding-left:20px;">{{cho.ChoiceCode}} {{cho.ChoiceText}}</p>
+                                   
+                               </div> 
+                               <div ng-if="ques.SeletedChoice.ChoiceId!=cho.ChoiceId && cho.IsCorrect">
+                                  
+                                   <p class="text-success" style="padding-left:20px;">{{cho.ChoiceCode}} {{cho.ChoiceText}}</p>
+                               </div>                                 
+                               
+                           </div>
+                       </div>
+                   </div>
+
+                </details>
+            </div>
+
+        </div>
+       
+    </div>
+</div>

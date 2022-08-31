@@ -1,0 +1,97 @@
+﻿@model NewApp.Models.Course.PictureViewModel
+@{
+    ViewBag.Title = "UploadCourseTemplate";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h2 class="page-title">
+            Upload Photos for Course
+        </h2>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index","Dashboard")">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Course")">Courses</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Upload Photo
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+  
+    <div class="row">       
+            <div class="col-md-12">
+                <div class="card">
+                    @*<div class="card-header">
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12"><h4></h4></div>
+                        </div>                    
+                    </div>*@
+                    <div class="card-body">
+                        @using (Html.BeginForm("UploadCourseTemplate", "Course", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+                            <div class="row form-group">
+                                <div class="col-md-12">
+                                    <label for="author">Browse Photo</label>
+                                    @Html.TextBoxFor(m => m.PictureFile, new { type = "File" })
+                                    @Html.ValidationMessageFor(m => m.PictureFile)
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <label for="author">Title <font color="red">*</font></label>
+                                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <label for="author">Description</label>
+                                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = "3", cols = "45" })
+                                </div>
+                            </div>
+
+                            <hr/>
+                            <div id="success"></div>
+                            <!-- For success/fail messages -->
+
+    <button type="submit" class="btn btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">Upload</button>
+                            @Html.ActionLink("Cancel", "Index",null, new { @class = "btn btn-info", @type = "button" })
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+           
+
+    </div>
+    <!-- Projects Row -->
+    @*<div class="row">
+        @foreach (var item in Model.Images)
+        {
+            <div class="col-md-4 img-portfolio">
+                <img class="img-responsive img-hover" src="~/Content/images/Workshop/@item.Path" alt="">
+                <h3> @item.Title</h3>
+                @if (item.IsDefault != null && (bool)item.IsDefault)
+                {
+                    <p>Default Image</p>
+                }
+                else
+                {
+                    <p>Display Order @item.DisplayOrder</p>
+                }
+                <p>@item.Description</p>
+            </div>
+        }
+
+    </div>*@
+   
+

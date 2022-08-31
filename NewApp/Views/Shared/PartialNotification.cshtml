@@ -1,0 +1,39 @@
+﻿@if (TempData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Error)] != null)
+{
+
+    <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+            <span class="sr-only">Error:</span>
+            @TempData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Error)]
+    </div>
+}
+
+@if (TempData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Success)] != null)
+{
+     <div class="success alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok-circle" aria-hidden="true"></span>
+            <span class="sr-only">Success:</span>
+            @TempData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Success)]
+     </div>
+}
+
+@if (ViewData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Error)] != null)
+{
+
+    <div class="alert alert-danger" role="alert">
+            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+            <span class="sr-only">Error:</span>
+            @ViewData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Error)]
+    </div>
+}
+
+@if (ViewData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Success)] != null)
+{
+    <div class="success alert-success" role="alert">
+            <span class="glyphicon glyphicon-ok-circle" aria-hidden="true"></span>
+            <span class="sr-only">Success:</span>
+            @ViewData[string.Format("SG.notifications.{0}", NewApp.Libraries.NotifyType.Success)]
+   </div>
+}
+
+

@@ -1,0 +1,75 @@
+﻿@model NewApp.Models.Dashboard.BloggerDashboardViewModel
+@{
+    ViewBag.Title = "Blogger";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="mt-4 mb-3">Welcome to Dashboard</h2>
+<div class="row">
+   
+    <div class="col-lg-2 col-md-2 col-sm-4">
+        <div class="card h-100 text-center">
+            <a href="~/Blogs/BPosts/0">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-users fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h4>Posts</h4>
+                    <p>Blog Posts : @Model.TotalPost</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-2 col-sm-4">
+        <div class="card h-100 text-center">
+            <a href="#">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-book fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h4>Comments</h4>
+                    <p>Total Blogs : @Model.TotalComments</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-2 col-md-2 col-sm-4">
+        <div class="card h-100 text-center">
+            <a href="#">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-calendar-check-o fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h4>Views</h4>
+                    <p>Post Views: @Model.TotalViews</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-2 col-md-2 col-sm-4">
+        <div class="card h-100 text-center">
+            <a href="~/Account/Logout">
+                <div class="card-header">
+                    <span class="fa-stack fa-3x">
+                        <i class="fa fa-circle fa-stack-2x text-primary"></i>
+                        <i class="fa fa-sign-out fa-stack-1x fa-inverse"></i>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h4>Log Out</h4>
+                    <p>Click Here</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

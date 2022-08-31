@@ -1,0 +1,150 @@
+﻿@model NewApp.Models.Test.TestEngineViewModel
+@{
+    ViewBag.Title = "Test";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+}
+
+@{
+    var currentQuestion = Model.Test.Questions.FirstOrDefault(k => k.DisplayOrder == Model.CurrentDisplayOrder);
+}
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        @if (currentQuestion.TestGroup == null)
+                        {
+                            <label>Test Code : @Model.Test.Title</label>
+                        }
+                        else
+                        {
+                            <label>@currentQuestion.TestGroup.GroupCode @currentQuestion.TestGroup.Title</label>
+                        }
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <center><label>@DateTime.Now</label></center>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4" style="text-align:right;">
+                        <label>@Model.CurrentDisplayOrder Of @Model.Test.TotalQuestion Questions</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body" style="min-height:300px;">
+
+                @using (Html.BeginForm())
+                {
+                    <div class="row">
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            <div class="alert alert-info">
+                                <p class="text-left"> @currentQuestion.QuestionCode @Html.Raw(currentQuestion.QuestionText)</p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    if (currentQuestion.Content != null)
+                    {
+                        <hr />
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                @if (currentQuestion.Content.ContentType.Name == "Image")
+                                {
+                                    <center><img class="img-responsive img-portfolio img-hover" width="200" src="~/Content/Images/Questions/@currentQuestion.Content.ContentPath" alt=""></center>
+                                }
+                            </div>
+                        </div>
+                        <hr />
+                    }
+                    else
+                    {
+                        <hr />
+                    }
+
+                    if (currentQuestion.QuestionDescription != null && currentQuestion.QuestionDescription.Length > 5)
+                    {
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-sm-12">
+                                <div class="alert alert-info">
+                                    @Html.Raw(currentQuestion.QuestionDescription)
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                    }
+
+                    <div class="row">
+                        <div class="form-group">
+
+
+                            @if ((NA.Services.Tests.QuestionPattern)currentQuestion.QuestionPatternId == NA.Services.Tests.QuestionPattern.SingleChoice)
+                            {
+                                foreach (var item in currentQuestion.QuestionChoices.OrderBy(k => k.DisplayOrder))
+                                {
+                                    string strText = item.Code + " " + item.DisplayText;
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="radio" name="QuestionChoice" id="QuestionChoice" value="@item.Id" /> @strText
+                                            </label>
+                                        </div>
+                                        @*@Html.RadioButton("QuestionChoice",item.Id) <b>@Html.Label(strText)</b>*@
+                                    </div>
+                                }
+
+                            }
+                            else if ((NA.Services.Tests.QuestionPattern)currentQuestion.QuestionPatternId == NA.Services.Tests.QuestionPattern.MultipleChoice)
+                            {
+                                foreach (var item in currentQuestion.QuestionChoices.OrderBy(k => k.DisplayOrder))
+                                {
+                                    <div class="col-lg-12 col-md-12 col-sm-12">
+                                        @Html.CheckBox("chk_" + item.Id.ToString())
+                                        @Html.Label(item.Code + " " + item.DisplayText)
+                                    </div>
+                                }
+
+                            }
+                            else if ((NA.Services.Tests.QuestionPattern)currentQuestion.QuestionPatternId == NA.Services.Tests.QuestionPattern.Text)
+                            {
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    @Html.Label("Question Answer")
+                                    @Html.TextArea("QuestionAnswer", new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                                </div>
+
+                            }
+
+                        </div>
+                    </div>
+                    @Html.HiddenFor(m => m.CurrentDisplayOrder)
+                    @Html.HiddenFor(m => m.IsTestStarted)
+                    @Html.HiddenFor(m => m.TestResultId)
+                    @Html.HiddenFor(m => m.TestId)
+                    <hr />
+                    <center> <button type="submit" class="btn btn-lg btn-primary">Submit and Next </button></center>
+                }
+            </div>
+        </div>
+        @if (currentQuestion.Test.IsShowAnswer == true)
+        {
+            var ans = currentQuestion.QuestionChoices.FirstOrDefault(k => k.IsCorrect == true);
+
+            if (ans != null)
+            {
+                <div class="row" id="qusans">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <details>
+
+                            <summary>Answer</summary>
+                            <p class="text-success" style="padding-left:20px;">@ans.Code @ans.DisplayText</p>
+                        </details>
+                    </div>
+
+                </div>
+            }
+        }
+
+    </div>
+</div>
+

@@ -1,0 +1,21 @@
+﻿@model NewApp.Models.Common.VerticalForRegisteredViewModel
+@{
+    Layout = null;
+}
+
+<div class="list-group admin_content">
+    <a class="list-group-item" href="@Url.Action("Index","Dashboard")">
+        <i class="fa fa-home fa-fw" aria-hidden="true"></i>&nbsp; Home
+    </a>
+    <a class="list-group-item" href="@Url.Action("ProfileInfo","Account")">
+        <i class="fa fa-user fa-fw" aria-hidden="true"></i>&nbsp; Profile
+    </a>    
+    @if (Model.MenuFor.Equals("Administrator") || Model.MenuFor.Equals("Owner") || Model.MenuFor.Equals("Blogger"))
+    {        
+        <a class="list-group-item" href="~/Admin/Index">
+            <i class="fa fa-dashboard fa-fw" aria-hidden="true"></i>&nbsp; Admin Panel
+        </a>
+    }   
+    <a class="list-group-item" href="#"><i class="fa fa-cog fa-fw" aria-hidden="true"></i>&nbsp; Settings</a>
+    <a class="list-group-item" href="~/Account/Logout"><i class="fa fa-outdent fa-fw" aria-hidden="true"></i>&nbsp; Log Out</a>
+</div>

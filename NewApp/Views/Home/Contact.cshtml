@@ -1,0 +1,101 @@
+﻿@model NewApp.Models.Home.ContactViewModel
+@{
+    ViewBag.Title = "Contact";
+}
+
+<div class="container" style="padding-top:40px;">
+    <div class="row">
+        <!-- Map Column -->
+        @if (Model.Code == Model.ValidationCode)
+    {
+            <div class="col-sm-6">
+               
+                <br /><br />
+                <h4>Thank you for getting in touch!</h4>
+                <p>We appreciate you contacting us. We try to respond as soon as possible</p>
+            </div>
+    }
+    else
+    {
+
+            <div class="col-sm-6" style="border-right:solid;border-bottom-color:gray;border-width:thin">
+                <h3>Contact Us</h3>
+                @using (Html.BeginForm(new { ReturnUrl = ViewBag.ReturnUrl }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Name)
+                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Name)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ContactNo)
+                        @Html.TextBoxFor(m => m.ContactNo, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ContactNo)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email)
+                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.Email)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Message)
+                        @Html.TextAreaFor(m => m.Message, new { @class = "form-control", @rows = "5", @cols = "100", @style = "resize:none" })
+                        @Html.ValidationMessageFor(m => m.Message)
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ValidationCode)
+                        @Html.TextBoxFor(m => m.ValidationCode, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.ValidationCode)
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Code)
+                        <label style="color:red">@Model.Code</label>
+                        @Html.HiddenFor(k => k.Code)
+                    </div>
+                    <div id="success"></div>
+            <!-- For success/fail messages -->
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+            }
+            </div>
+    <!-- Contact Details Column -->
+            <div class="col-sm-6" style="padding-left:20px;">
+                <h3>Contact Details</h3>
+                <p>
+                    Global Education Center<br>6MF / 5/152, B.H. Colony<br>
+                    Near Old Agam Kuan Thana,<br>Patna - 800 026 <br>Bihar<br>
+                </p>
+                <p>
+                    <i class="fa fa-phone"></i>
+                    <abbr title="Phone">P</abbr>: (+91) 8539992572<br /> (+91) 7870405151
+                </p>
+                <p>
+                    <i class="fa fa-envelope-o"></i>
+                    <abbr title="Email">E</abbr>: <a href="mailto:info@kuladda.com">info@kuladda.com</a>
+                </p>
+                <p>
+                    <i class="fa fa-clock-o"></i>
+                    <abbr title="Hours">H</abbr>: Monday - Friday: 9:00 AM to 5:00 PM
+                </p>
+                <ul class="list-unstyled list-inline list-social-icons">
+                    <li>
+                        <a href="#"><i class="fa fa-facebook-square fa-2x"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-linkedin-square fa-2x"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-twitter-square fa-2x"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="fa fa-google-plus-square fa-2x"></i></a>
+                    </li>
+                </ul>
+            </div>
+    }
+        
+    </div>
+    <hr />
+</div>

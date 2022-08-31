@@ -1,0 +1,153 @@
+﻿@model NewApp.Models.Test.TestQuestionListViewModel
+@{
+    ViewBag.Title = "TestQuestions";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Manage Questions of - @Model.Test.TestCode @Model.Test.Title
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "TestSettings", new { id = 0 })">Practice Sets</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Manage Questions
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<!-- Page Heading/Breadcrumbs -->
+@using (Html.BeginForm())
+{
+    <div class="form-group row">
+        <div class="col-lg-4 col-md-4 col-sm-4">
+            <a href="@Url.Action("NewQuestion", "TestSettings", new { @id = Model.Test.Id, @groupid = Model.SelectedTestGroup })" class="btn btn-sm btn-primary">
+                <span class="fa-stack fa-1x fa-fw">
+                    <i class="fa fa-plus fa-stack-1x fa-inverse"></i>
+                </span>
+                Add New Question
+            </a>
+            @* @Html.ActionLink("Add New User", "AddUser", "Account", null, new { @class = "btn btn-primary" })
+                @Html.CheckBoxFor(k => k.IsActive, new { onchange = @"form.submit();" }) Active*@
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+            @{
+            string strParent = "";
+                if (Model.Test.Questions.Count(k => k.IsParent == true)>0)
+                {
+                    strParent = Model.Test.Questions.Count(k => k.IsParent == true) + " Parent Questions and ";
+                }
+            }
+
+            <b>  @strParent@Model.Test.Questions.Count(k => k.IsParent == false || k.IsParent == null) Questions Added of @Model.Test.TotalQuestion</b>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4">
+           @Html.DropDownListFor(k => k.SelectedTestGroup, Model.TestGroupList, new { @class = "form-control", onchange = @"form.submit();" })
+        </div>
+    </div>
+}
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+       
+
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6"><b></b></div>
+                    <div class="col-lg-3 col-md-3 col-sm-3"></div>
+                    <div class="col-lg-3 col-md-3 col-sm-3 text-right"></div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Content</th>
+                                <th>Order</th>
+                                <th>Code</th>
+                                <th>Question</th>
+                                <th>Discription</th>
+                                <th>Pattern</th>
+                                <th>Choices</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.QuestionList)
+                            {
+
+                                string str = "odd gradeX";
+                                if (item.Id % 2 == 0)
+                                {
+                                    str = "even gradeC";
+                                }
+                                
+                                <tr class="@str">
+                                    <td>@Html.ActionLink("Details", "UpdateQuestion", new { @id = item.Id }) || @Html.ActionLink("Delete", "DeleteQuestion", new { @id = item.Id }, new { onclick = "return confirm('Are you sure you want to delete this Question?')" })</td>
+                                    @if (item.Content == null)
+                                    {
+                                        <td>@Html.ActionLink("Upload Content", "UploadQuestionContent", new { @id = item.Id })</td>
+                                    }
+                                    else
+                                    {
+                                        <td><img class="img-responsive img-hover" width="50" src="~/Content/Images/Questions/@item.Content.ContentPath" alt=""></td>
+                                    }
+                                    <td>@item.DisplayOrder</td>
+                                    
+                                    
+                                    
+                                    @if(item.IsParent==true)
+                                    {
+                                        <td></td>
+                                        <td>@item.Clean_QuestionText</td>
+                                         <td>@item.QuestionDescription</td>
+                                         <td>Parent Question</td>
+                                         <td></td>
+                                    }
+                                    else
+                                    {
+                                        string strType = Convert.ToString((NA.Services.Tests.QuestionPattern)item.QuestionPatternId);
+                                        <td>@item.QuestionCode</td>
+                                        <td>@item.Clean_QuestionText</td>
+                                        <td>@item.QuestionDescription</td>
+                                        <td>@strType</td>
+                                        <td>@Html.ActionLink(item.QuestionChoices.Count.ToString() + " Choices", "QuestionChoices", new { @id = item.Id })</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').dataTable();
+        });
+    </script>
+}

@@ -1,0 +1,85 @@
+﻿@model NewApp.Models.Admin.AdminViewModel
+@{
+    ViewBag.Title = "Admin Panel";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Kul Adda Admin Panel
+        </h4>
+        <ol class="breadcrumb  admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Admin Panel
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+<div class="row">
+    <div class="col-lg-12">
+        <div style="text-align: center;" class="bg-white">
+            <a class="quick-btn" href="@Url.Action("ManageUser", "Account")">
+                <i class="fa fa-user-plus fa-2x"></i>
+                <span>Users</span>
+                <span class="label badge-success">@Model.RegisterUsers</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "TestSettings", new { id = 0 })">
+                <i class="fa fa-calendar-check-o fa-2x"></i>
+                <span> Sets</span>
+                <span class="label badge-primary">@Model.TotalTests</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Course")">
+                <i class="fa fa-book fa-2x"></i>
+                <span> Courses</span>
+                <span class="label badge-warning">@Model.TotalCourses</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Examination")">
+                <i class="fa fa-book fa-2x"></i>
+                <span> Examinations</span>
+                <span class="label badge-danger">@Model.ExaminationTotal</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("AttemptedTests", "TestSettings")">
+                <i class="fa fa-check-circle-o fa-2x"></i>
+                <span> Attempeted</span>
+                <span class="label badge-info">@Model.TotalAttempetedTest</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("BlogAuthors", "Blogs")">
+                <i class="fa fa-users fa-2x"></i>
+                <span> Bloggers</span>
+                <span class="label badge-primary">@Model.BloggerTotal</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Org")">
+                <i class="fa fa-building-o fa-2x"></i>
+                <span> Organizations</span>
+                <span class="label badge-warning">@Model.OrgTotal</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Student", new { id = 0 })">
+                <i class="fa fa-users fa-2x"></i>
+                <span> Students</span>
+                <span class="label badge-success">@Model.StudentTotal</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Employee", new { id = 0 })">
+                <i class="fa fa-users fa-2x"></i>
+                <span> Employees</span>
+                <span class="label badge-info">@Model.EmpTotal</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Index", "Settings")">
+                <i class="fa fa-cogs fa-2x"></i>
+                <span> Settings</span>
+            </a>
+            <a class="quick-btn" href="@Url.Action("Logout", "Account")">
+                <i class="fa fa-sign-out fa-2x"></i>
+                <span> Log Out</span>
+                
+            </a>
+        </div>
+    </div>
+    
+   
+</div>

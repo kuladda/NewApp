@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e6bdd78b837747eb8851706c672d2864" Name="Diagram1">
+        <EntityTypeShape EntityType="AdsDBModel.AdsRecord" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdsDBModel.Email" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="AdsDBModel.EmailAccount" Width="1.5" PointX="3.375" PointY="3.75" />
+        <EntityTypeShape EntityType="AdsDBModel.AdsMailLog" Width="1.5" PointX="5.625" PointY="1.375" />
+        <AssociationConnector Association="AdsDBModel.FK_AdsMailLog_AdsRecord" />
+        <AssociationConnector Association="AdsDBModel.FK_AdsMailLog_Email" />
+        <AssociationConnector Association="AdsDBModel.FK_AdsMailLog_EmailAccount" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

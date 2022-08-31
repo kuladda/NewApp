@@ -1,0 +1,2545 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="NewAppAccountDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AcademicYear">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StudentId" Type="int" Nullable="false" />
+          <Property Name="AcadmicYear" Type="int" Nullable="false" />
+          <Property Name="ClassId" Type="int" Nullable="false" />
+          <Property Name="IsCurrentYear" Type="bit" />
+          <Property Name="SectionId" Type="int" />
+          <Property Name="RollNo" Type="int" />
+          <Property Name="ToAcadmicYear" Type="int" />
+        </EntityType>
+        <EntityType Name="Address">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Address1" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Address2" Type="nvarchar" MaxLength="500" />
+          <Property Name="City" Type="nvarchar" MaxLength="150" />
+          <Property Name="DistrictId" Type="int" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="CountryId" Type="int" />
+          <Property Name="PinCode" Type="nvarchar" MaxLength="20" />
+          <Property Name="ContactNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="ContactCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="EmailId" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="AppRole">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="IsSystemRole" Type="bit" Nullable="false" />
+          <Property Name="SystemName" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="AppUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerGuid" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Email" Type="nvarchar" MaxLength="1000" />
+          <Property Name="MobileNo" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Password" Type="nvarchar(max)" />
+          <Property Name="PasswordFormatId" Type="int" Nullable="false" />
+          <Property Name="PasswordSalt" Type="nvarchar(max)" />
+          <Property Name="AdminComment" Type="nvarchar(max)" />
+          <Property Name="Active" Type="bit" Nullable="false" />
+          <Property Name="Deleted" Type="bit" Nullable="false" />
+          <Property Name="IsSystemAccount" Type="bit" Nullable="false" />
+          <Property Name="SystemName" Type="nvarchar(max)" />
+          <Property Name="LastIpAddress" Type="nvarchar(max)" />
+          <Property Name="CreatedOnUtc" Type="datetime" Nullable="false" />
+          <Property Name="LastLoginDateUtc" Type="datetime" />
+          <Property Name="LastActivityDateUtc" Type="datetime" Nullable="false" />
+          <Property Name="AppId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AppUserRole_Mapping">
+          <Key>
+            <PropertyRef Name="AppUserId" />
+            <PropertyRef Name="AppRoleId" />
+          </Key>
+          <Property Name="AppUserId" Type="int" Nullable="false" />
+          <Property Name="AppRoleId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BankAccount">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BankName" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="AccountHolerName" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="AccountNo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Branch" Type="nvarchar" MaxLength="250" />
+          <Property Name="IFSCCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="OtherInfo" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="BloodGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClassFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrgId" Type="int" Nullable="false" />
+          <Property Name="ClassId" Type="int" Nullable="false" />
+          <Property Name="FeeTypeId" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="AcademicYear" Type="int" Nullable="false" />
+          <Property Name="IsDefault" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClassSection">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar(max)" />
+          <Property Name="AllowsBilling" Type="bit" Nullable="false" />
+          <Property Name="AllowsShipping" Type="bit" Nullable="false" />
+          <Property Name="TwoLetterIsoCode" Type="nvarchar(max)" />
+          <Property Name="ThreeLetterIsoCode" Type="nvarchar(max)" />
+          <Property Name="NumericIsoCode" Type="int" Nullable="false" />
+          <Property Name="Published" Type="bit" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Department">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Designation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="DisplayOrder" Type="int" />
+        </EntityType>
+        <EntityType Name="District">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StateId" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Abbreviation" Type="char" MaxLength="5" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrgId" Type="int" Nullable="false" />
+          <Property Name="EmployeeCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Gender" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="DayBirth" Type="int" />
+          <Property Name="MonthBirth" Type="int" />
+          <Property Name="YearBirth" Type="int" />
+          <Property Name="MaritalStatusId" Type="int" />
+          <Property Name="JoinDate" Type="datetime" />
+          <Property Name="ResignDate" Type="datetime" />
+          <Property Name="DepartmentId" Type="int" />
+          <Property Name="PostalAddressId" Type="int" />
+          <Property Name="ParmanentAddressId" Type="int" />
+          <Property Name="DesignationId" Type="int" />
+          <Property Name="EmplyeeTypeId" Type="int" />
+          <Property Name="MobileNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="MobileCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="AlternateMobileNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="AlternateMobileCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="EmailId" Type="nvarchar" MaxLength="100" />
+          <Property Name="PersonalEmailId" Type="nvarchar" MaxLength="100" />
+          <Property Name="BankAccountId" Type="int" />
+          <Property Name="AddedBy" Type="int" />
+          <Property Name="AddedOnUtc" Type="datetime" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="EmplyeeType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Height">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HeightInCM" Type="float" Nullable="false" />
+          <Property Name="HeightDescription" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="HeightInFeet" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MaritalStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Organization">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrganizationCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="AddressId" Type="int" />
+          <Property Name="Website" Type="nvarchar" MaxLength="150" />
+          <Property Name="ContactNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="ContactCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="BannerPath" Type="nvarchar" MaxLength="250" />
+          <Property Name="ThumbnailPath" Type="nvarchar" MaxLength="250" />
+          <Property Name="TypeOfOrganizationId" Type="int" />
+          <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+          <Property Name="OwnerId" Type="int" />
+          <Property Name="ParentId" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="CreatedBy" Type="int" />
+        </EntityType>
+        <EntityType Name="OrganizationType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Picture">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="550" Nullable="false" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="Path" Type="nvarchar(max)" />
+          <Property Name="IsDefault" Type="bit" />
+          <Property Name="DisplayOrder" Type="int" />
+          <Property Name="UserId" Type="int" />
+        </EntityType>
+        <EntityType Name="Profile">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="250" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="250" />
+          <Property Name="MobileNo" Type="nvarchar" MaxLength="150" />
+          <Property Name="Email" Type="nvarchar" MaxLength="150" />
+          <Property Name="Address1" Type="nvarchar(max)" />
+          <Property Name="Address2" Type="nvarchar(max)" />
+          <Property Name="Pincode" Type="nvarchar" MaxLength="20" />
+          <Property Name="DistrictId" Type="int" />
+          <Property Name="StateId" Type="int" />
+          <Property Name="CountryId" Type="int" />
+          <Property Name="CreatedOnUtc" Type="datetime" />
+          <Property Name="CustomAttributes" Type="nvarchar(max)" />
+          <Property Name="IsDefault" Type="bit" />
+          <Property Name="Gender" Type="varchar" MaxLength="10" />
+          <Property Name="DateOfBirth" Type="datetime" />
+          <Property Name="City" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="State">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="Abbreviation" Type="nvarchar" MaxLength="100" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+          <Property Name="CountryId" Type="int" />
+        </EntityType>
+        <EntityType Name="Student">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrgId" Type="int" Nullable="false" />
+          <Property Name="RegistrationNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="MiddleName" Type="nvarchar" MaxLength="150" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="DayBirth" Type="int" />
+          <Property Name="MonthBirth" Type="int" />
+          <Property Name="YearBirth" Type="int" />
+          <Property Name="Gender" Type="char" MaxLength="10" />
+          <Property Name="CategoryId" Type="int" />
+          <Property Name="DateOfJoining" Type="datetime" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="500" />
+          <Property Name="BloodGroupId" Type="int" />
+          <Property Name="PostalAddressId" Type="int" />
+          <Property Name="PermanentAddressId" Type="int" />
+          <Property Name="FatherName" Type="nvarchar" MaxLength="250" />
+          <Property Name="FatherQualification" Type="nvarchar" MaxLength="250" />
+          <Property Name="FatherOccupation" Type="nvarchar" MaxLength="250" />
+          <Property Name="FatherMobileNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="FatherMobileCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="FatherEmailId" Type="nvarchar" MaxLength="150" />
+          <Property Name="MotherName" Type="nvarchar" MaxLength="250" />
+          <Property Name="MotherQulification" Type="nvarchar" MaxLength="250" />
+          <Property Name="MotherOccupation" Type="nvarchar" MaxLength="250" />
+          <Property Name="MotherMobileNo" Type="nvarchar" MaxLength="20" />
+          <Property Name="MotherMobileCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="MotherEmailId" Type="nvarchar" MaxLength="150" />
+          <Property Name="UserId" Type="int" />
+          <Property Name="Caste" Type="nvarchar" MaxLength="50" />
+          <Property Name="StudentCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="IsActive" Type="bit" />
+          <Property Name="HeightId" Type="int" />
+          <Property Name="Weight" Type="numeric" Precision="18" Scale="2" />
+          <Property Name="OtherInformation" Type="nvarchar" MaxLength="250" />
+          <Property Name="IdentificationMarks" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="StudentCategory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StudentFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StudentId" Type="int" Nullable="false" />
+          <Property Name="TypeOfFeeId" Type="int" Nullable="false" />
+          <Property Name="Amount" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="DateOfFeeReceived" Type="datetime" />
+          <Property Name="FeeForMonth" Type="int" />
+          <Property Name="AdjustedFee" Type="numeric" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbl_Class">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TypeOfFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="DisplayOrder" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AcademicYear_ClassSection">
+          <End Role="ClassSection" Type="Self.ClassSection" Multiplicity="0..1" />
+          <End Role="AcademicYear" Type="Self.AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClassSection">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="SectionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AcademicYear_Student">
+          <End Role="Student" Type="Self.Student" Multiplicity="1" />
+          <End Role="AcademicYear" Type="Self.AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AcademicYear_tbl_Class">
+          <End Role="tbl_Class" Type="Self.tbl_Class" Multiplicity="1" />
+          <End Role="AcademicYear" Type="Self.AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Class">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="ClassId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Address_Country">
+          <End Role="Country" Type="Self.Country" Multiplicity="0..1" />
+          <End Role="Address" Type="Self.Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Address_District">
+          <End Role="District" Type="Self.District" Multiplicity="0..1" />
+          <End Role="Address" Type="Self.Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="DistrictId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Address_State">
+          <End Role="State" Type="Self.State" Multiplicity="0..1" />
+          <End Role="Address" Type="Self.Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_Mapping_AppRole">
+          <End Role="AppRole" Type="Self.AppRole" Multiplicity="1" />
+          <End Role="AppUserRole_Mapping" Type="Self.AppUserRole_Mapping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppRole">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AppUserRole_Mapping">
+              <PropertyRef Name="AppRoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AppUserRole_Mapping_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="1" />
+          <End Role="AppUserRole_Mapping" Type="Self.AppUserRole_Mapping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AppUserRole_Mapping">
+              <PropertyRef Name="AppUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_Organization">
+          <End Role="Organization" Type="Self.Organization" Multiplicity="1" />
+          <End Role="ClassFee" Type="Self.ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_tbl_Class">
+          <End Role="tbl_Class" Type="Self.tbl_Class" Multiplicity="1" />
+          <End Role="ClassFee" Type="Self.ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Class">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="ClassId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_TypeOfFee">
+          <End Role="TypeOfFee" Type="Self.TypeOfFee" Multiplicity="1" />
+          <End Role="ClassFee" Type="Self.ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeOfFee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="FeeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_District_State">
+          <End Role="State" Type="Self.State" Multiplicity="1" />
+          <End Role="District" Type="Self.District" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="District">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_BankAccount">
+          <End Role="BankAccount" Type="Self.BankAccount" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="BankAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Department">
+          <End Role="Department" Type="Self.Department" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="DepartmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Designation">
+          <End Role="Designation" Type="Self.Designation" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Designation">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="DesignationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_EmplyeeType">
+          <End Role="EmplyeeType" Type="Self.EmplyeeType" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmplyeeType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="EmplyeeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_MaritalStatus">
+          <End Role="MaritalStatus" Type="Self.MaritalStatus" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaritalStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="MaritalStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Organization">
+          <End Role="Organization" Type="Self.Organization" Multiplicity="1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_PermanentAddress">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="ParmanentAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_PostalAddress">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="PostalAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_Address">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Organization" Type="Self.Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="AddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_Employee">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Organization" Type="Self.Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="OwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_OrganizationType">
+          <End Role="OrganizationType" Type="Self.OrganizationType" Multiplicity="0..1" />
+          <End Role="Organization" Type="Self.Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrganizationType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="TypeOfOrganizationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_ParentOrganization">
+          <End Role="Organization" Type="Self.Organization" Multiplicity="0..1" />
+          <End Role="Organization1" Type="Self.Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization1">
+              <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Picture_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="0..1" />
+          <End Role="Picture" Type="Self.Picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Picture">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="0..1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Country">
+          <End Role="Country" Type="Self.Country" Multiplicity="0..1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_District">
+          <End Role="District" Type="Self.District" Multiplicity="0..1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="DistrictId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_State">
+          <End Role="State" Type="Self.State" Multiplicity="0..1" />
+          <End Role="Profile" Type="Self.Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_State_Country">
+          <End Role="Country" Type="Self.Country" Multiplicity="0..1" />
+          <End Role="State" Type="Self.State" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="State">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_AppUser">
+          <End Role="AppUser" Type="Self.AppUser" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_BloodGroup">
+          <End Role="BloodGroup" Type="Self.BloodGroup" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BloodGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="BloodGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_Height">
+          <End Role="Height" Type="Self.Height" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Height">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="HeightId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_Organization">
+          <End Role="Organization" Type="Self.Organization" Multiplicity="1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_PermanentAddress">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="PermanentAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_PostalAddress">
+          <End Role="Address" Type="Self.Address" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="PostalAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_StudentCategory">
+          <End Role="StudentCategory" Type="Self.StudentCategory" Multiplicity="0..1" />
+          <End Role="Student" Type="Self.Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudentCategory">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudentFee_Student">
+          <End Role="Student" Type="Self.Student" Multiplicity="1" />
+          <End Role="StudentFee" Type="Self.StudentFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudentFee">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudentFee_TypeOfFee">
+          <End Role="TypeOfFee" Type="Self.TypeOfFee" Multiplicity="1" />
+          <End Role="StudentFee" Type="Self.StudentFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeOfFee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudentFee">
+              <PropertyRef Name="TypeOfFeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NewAppAccountDBModelStoreContainer">
+          <EntitySet Name="AcademicYear" EntityType="Self.AcademicYear" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Address" EntityType="Self.Address" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppRole" EntityType="Self.AppRole" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppUser" EntityType="Self.AppUser" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AppUserRole_Mapping" EntityType="Self.AppUserRole_Mapping" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BankAccount" EntityType="Self.BankAccount" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BloodGroup" EntityType="Self.BloodGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClassFee" EntityType="Self.ClassFee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClassSection" EntityType="Self.ClassSection" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Department" EntityType="Self.Department" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Designation" EntityType="Self.Designation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="District" EntityType="Self.District" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmplyeeType" EntityType="Self.EmplyeeType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Height" EntityType="Self.Height" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaritalStatus" EntityType="Self.MaritalStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Organization" EntityType="Self.Organization" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrganizationType" EntityType="Self.OrganizationType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Picture" EntityType="Self.Picture" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Profile" EntityType="Self.Profile" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="State" EntityType="Self.State" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Student" EntityType="Self.Student" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StudentCategory" EntityType="Self.StudentCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StudentFee" EntityType="Self.StudentFee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbl_Class" EntityType="Self.tbl_Class" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypeOfFee" EntityType="Self.TypeOfFee" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AcademicYear_ClassSection" Association="Self.FK_AcademicYear_ClassSection">
+            <End Role="ClassSection" EntitySet="ClassSection" />
+            <End Role="AcademicYear" EntitySet="AcademicYear" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AcademicYear_Student" Association="Self.FK_AcademicYear_Student">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="AcademicYear" EntitySet="AcademicYear" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AcademicYear_tbl_Class" Association="Self.FK_AcademicYear_tbl_Class">
+            <End Role="tbl_Class" EntitySet="tbl_Class" />
+            <End Role="AcademicYear" EntitySet="AcademicYear" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Address_Country" Association="Self.FK_Address_Country">
+            <End Role="Country" EntitySet="Country" />
+            <End Role="Address" EntitySet="Address" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Address_District" Association="Self.FK_Address_District">
+            <End Role="District" EntitySet="District" />
+            <End Role="Address" EntitySet="Address" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Address_State" Association="Self.FK_Address_State">
+            <End Role="State" EntitySet="State" />
+            <End Role="Address" EntitySet="Address" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_Mapping_AppRole" Association="Self.FK_AppUserRole_Mapping_AppRole">
+            <End Role="AppRole" EntitySet="AppRole" />
+            <End Role="AppUserRole_Mapping" EntitySet="AppUserRole_Mapping" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AppUserRole_Mapping_AppUser" Association="Self.FK_AppUserRole_Mapping_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="AppUserRole_Mapping" EntitySet="AppUserRole_Mapping" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_Organization" Association="Self.FK_ClassFee_Organization">
+            <End Role="Organization" EntitySet="Organization" />
+            <End Role="ClassFee" EntitySet="ClassFee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_tbl_Class" Association="Self.FK_ClassFee_tbl_Class">
+            <End Role="tbl_Class" EntitySet="tbl_Class" />
+            <End Role="ClassFee" EntitySet="ClassFee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_TypeOfFee" Association="Self.FK_ClassFee_TypeOfFee">
+            <End Role="TypeOfFee" EntitySet="TypeOfFee" />
+            <End Role="ClassFee" EntitySet="ClassFee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_District_State" Association="Self.FK_District_State">
+            <End Role="State" EntitySet="State" />
+            <End Role="District" EntitySet="District" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_AppUser" Association="Self.FK_Employee_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_BankAccount" Association="Self.FK_Employee_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccount" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Department" Association="Self.FK_Employee_Department">
+            <End Role="Department" EntitySet="Department" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Designation" Association="Self.FK_Employee_Designation">
+            <End Role="Designation" EntitySet="Designation" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_EmplyeeType" Association="Self.FK_Employee_EmplyeeType">
+            <End Role="EmplyeeType" EntitySet="EmplyeeType" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_MaritalStatus" Association="Self.FK_Employee_MaritalStatus">
+            <End Role="MaritalStatus" EntitySet="MaritalStatus" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Organization" Association="Self.FK_Employee_Organization">
+            <End Role="Organization" EntitySet="Organization" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_PermanentAddress" Association="Self.FK_Employee_PermanentAddress">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_PostalAddress" Association="Self.FK_Employee_PostalAddress">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_Address" Association="Self.FK_Organization_Address">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Organization" EntitySet="Organization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_Employee" Association="Self.FK_Organization_Employee">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="Organization" EntitySet="Organization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_OrganizationType" Association="Self.FK_Organization_OrganizationType">
+            <End Role="OrganizationType" EntitySet="OrganizationType" />
+            <End Role="Organization" EntitySet="Organization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_ParentOrganization" Association="Self.FK_Organization_ParentOrganization">
+            <End Role="Organization" EntitySet="Organization" />
+            <End Role="Organization1" EntitySet="Organization" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Picture_AppUser" Association="Self.FK_Picture_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="Picture" EntitySet="Picture" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_AppUser" Association="Self.FK_Profile_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Country" Association="Self.FK_Profile_Country">
+            <End Role="Country" EntitySet="Country" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_District" Association="Self.FK_Profile_District">
+            <End Role="District" EntitySet="District" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_State" Association="Self.FK_Profile_State">
+            <End Role="State" EntitySet="State" />
+            <End Role="Profile" EntitySet="Profile" />
+          </AssociationSet>
+          <AssociationSet Name="FK_State_Country" Association="Self.FK_State_Country">
+            <End Role="Country" EntitySet="Country" />
+            <End Role="State" EntitySet="State" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_AppUser" Association="Self.FK_Student_AppUser">
+            <End Role="AppUser" EntitySet="AppUser" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_BloodGroup" Association="Self.FK_Student_BloodGroup">
+            <End Role="BloodGroup" EntitySet="BloodGroup" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_Height" Association="Self.FK_Student_Height">
+            <End Role="Height" EntitySet="Height" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_Organization" Association="Self.FK_Student_Organization">
+            <End Role="Organization" EntitySet="Organization" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_PermanentAddress" Association="Self.FK_Student_PermanentAddress">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_PostalAddress" Association="Self.FK_Student_PostalAddress">
+            <End Role="Address" EntitySet="Address" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_StudentCategory" Association="Self.FK_Student_StudentCategory">
+            <End Role="StudentCategory" EntitySet="StudentCategory" />
+            <End Role="Student" EntitySet="Student" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudentFee_Student" Association="Self.FK_StudentFee_Student">
+            <End Role="Student" EntitySet="Student" />
+            <End Role="StudentFee" EntitySet="StudentFee" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudentFee_TypeOfFee" Association="Self.FK_StudentFee_TypeOfFee">
+            <End Role="TypeOfFee" EntitySet="TypeOfFee" />
+            <End Role="StudentFee" EntitySet="StudentFee" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="NewAppAccountDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="NewAppAccountDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AppRoles" EntityType="NewAppAccountDBModel.AppRole" />
+          <EntitySet Name="AppUsers" EntityType="NewAppAccountDBModel.AppUser" />
+          <EntitySet Name="Countries" EntityType="NewAppAccountDBModel.Country" />
+          <EntitySet Name="Districts" EntityType="NewAppAccountDBModel.District" />
+          <EntitySet Name="States" EntityType="NewAppAccountDBModel.State" />
+          <AssociationSet Name="FK_State_Country" Association="NewAppAccountDBModel.FK_State_Country">
+            <End Role="Country" EntitySet="Countries" />
+            <End Role="State" EntitySet="States" />
+          </AssociationSet>
+          <AssociationSet Name="FK_District_State" Association="NewAppAccountDBModel.FK_District_State">
+            <End Role="State" EntitySet="States" />
+            <End Role="District" EntitySet="Districts" />
+          </AssociationSet>
+          <AssociationSet Name="AppUserRole_Mapping" Association="NewAppAccountDBModel.AppUserRole_Mapping">
+            <End Role="AppRole" EntitySet="AppRoles" />
+            <End Role="AppUser" EntitySet="AppUsers" />
+          </AssociationSet>
+          <EntitySet Name="Profiles" EntityType="NewAppAccountDBModel.Profile" />
+          <AssociationSet Name="FK_Profile_AppUser" Association="NewAppAccountDBModel.FK_Profile_AppUser">
+            <End Role="AppUser" EntitySet="AppUsers" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_Country" Association="NewAppAccountDBModel.FK_Profile_Country">
+            <End Role="Country" EntitySet="Countries" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_District" Association="NewAppAccountDBModel.FK_Profile_District">
+            <End Role="District" EntitySet="Districts" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Profile_State" Association="NewAppAccountDBModel.FK_Profile_State">
+            <End Role="State" EntitySet="States" />
+            <End Role="Profile" EntitySet="Profiles" />
+          </AssociationSet>
+          <EntitySet Name="Pictures" EntityType="NewAppAccountDBModel.Picture" />
+          <AssociationSet Name="FK_Picture_AppUser" Association="NewAppAccountDBModel.FK_Picture_AppUser">
+            <End Role="AppUser" EntitySet="AppUsers" />
+            <End Role="Picture" EntitySet="Pictures" />
+          </AssociationSet>
+          <EntitySet Name="Addresses" EntityType="NewAppAccountDBModel.Address" />
+          <EntitySet Name="BankAccounts" EntityType="NewAppAccountDBModel.BankAccount" />
+          <EntitySet Name="BloodGroups" EntityType="NewAppAccountDBModel.BloodGroup" />
+          <EntitySet Name="Departments" EntityType="NewAppAccountDBModel.Department" />
+          <EntitySet Name="Designations" EntityType="NewAppAccountDBModel.Designation" />
+          <EntitySet Name="EmplyeeTypes" EntityType="NewAppAccountDBModel.EmplyeeType" />
+          <EntitySet Name="MaritalStatus" EntityType="NewAppAccountDBModel.MaritalStatu" />
+          <EntitySet Name="OrganizationTypes" EntityType="NewAppAccountDBModel.OrganizationType" />
+          <EntitySet Name="StudentCategories" EntityType="NewAppAccountDBModel.StudentCategory" />
+          <AssociationSet Name="FK_Address_Country" Association="NewAppAccountDBModel.FK_Address_Country">
+            <End Role="Country" EntitySet="Countries" />
+            <End Role="Address" EntitySet="Addresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Address_District" Association="NewAppAccountDBModel.FK_Address_District">
+            <End Role="District" EntitySet="Districts" />
+            <End Role="Address" EntitySet="Addresses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Address_State" Association="NewAppAccountDBModel.FK_Address_State">
+            <End Role="State" EntitySet="States" />
+            <End Role="Address" EntitySet="Addresses" />
+          </AssociationSet>
+          <EntitySet Name="Employees" EntityType="NewAppAccountDBModel.Employee" />
+          <EntitySet Name="Organizations" EntityType="NewAppAccountDBModel.Organization" />
+          <AssociationSet Name="FK_Employee_PermanentAddress" Association="NewAppAccountDBModel.FK_Employee_PermanentAddress">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_PostalAddress" Association="NewAppAccountDBModel.FK_Employee_PostalAddress">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_Address" Association="NewAppAccountDBModel.FK_Organization_Address">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Organization" EntitySet="Organizations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_AppUser" Association="NewAppAccountDBModel.FK_Employee_AppUser">
+            <End Role="AppUser" EntitySet="AppUsers" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_BankAccount" Association="NewAppAccountDBModel.FK_Employee_BankAccount">
+            <End Role="BankAccount" EntitySet="BankAccounts" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Department" Association="NewAppAccountDBModel.FK_Employee_Department">
+            <End Role="Department" EntitySet="Departments" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Designation" Association="NewAppAccountDBModel.FK_Employee_Designation">
+            <End Role="Designation" EntitySet="Designations" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_EmplyeeType" Association="NewAppAccountDBModel.FK_Employee_EmplyeeType">
+            <End Role="EmplyeeType" EntitySet="EmplyeeTypes" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_MaritalStatus" Association="NewAppAccountDBModel.FK_Employee_MaritalStatus">
+            <End Role="MaritalStatu" EntitySet="MaritalStatus" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Organization" Association="NewAppAccountDBModel.FK_Employee_Organization">
+            <End Role="Organization" EntitySet="Organizations" />
+            <End Role="Employee" EntitySet="Employees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_Employee" Association="NewAppAccountDBModel.FK_Organization_Employee">
+            <End Role="Employee" EntitySet="Employees" />
+            <End Role="Organization" EntitySet="Organizations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_OrganizationType" Association="NewAppAccountDBModel.FK_Organization_OrganizationType">
+            <End Role="OrganizationType" EntitySet="OrganizationTypes" />
+            <End Role="Organization" EntitySet="Organizations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Organization_ParentOrganization" Association="NewAppAccountDBModel.FK_Organization_ParentOrganization">
+            <End Role="Organization" EntitySet="Organizations" />
+            <End Role="Organization1" EntitySet="Organizations" />
+          </AssociationSet>
+          <EntitySet Name="AcademicYears" EntityType="NewAppAccountDBModel.AcademicYear" />
+          <EntitySet Name="ClassFees" EntityType="NewAppAccountDBModel.ClassFee" />
+          <EntitySet Name="ClassSections" EntityType="NewAppAccountDBModel.ClassSection" />
+          <EntitySet Name="StudentFees" EntityType="NewAppAccountDBModel.StudentFee" />
+          <EntitySet Name="tbl_Class" EntityType="NewAppAccountDBModel.tbl_Class" />
+          <EntitySet Name="TypeOfFees" EntityType="NewAppAccountDBModel.TypeOfFee" />
+          <AssociationSet Name="FK_AcademicYear_ClassSection" Association="NewAppAccountDBModel.FK_AcademicYear_ClassSection">
+            <End Role="ClassSection" EntitySet="ClassSections" />
+            <End Role="AcademicYear" EntitySet="AcademicYears" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AcademicYear_tbl_Class" Association="NewAppAccountDBModel.FK_AcademicYear_tbl_Class">
+            <End Role="tbl_Class" EntitySet="tbl_Class" />
+            <End Role="AcademicYear" EntitySet="AcademicYears" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_Organization" Association="NewAppAccountDBModel.FK_ClassFee_Organization">
+            <End Role="Organization" EntitySet="Organizations" />
+            <End Role="ClassFee" EntitySet="ClassFees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_tbl_Class" Association="NewAppAccountDBModel.FK_ClassFee_tbl_Class">
+            <End Role="tbl_Class" EntitySet="tbl_Class" />
+            <End Role="ClassFee" EntitySet="ClassFees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClassFee_TypeOfFee" Association="NewAppAccountDBModel.FK_ClassFee_TypeOfFee">
+            <End Role="TypeOfFee" EntitySet="TypeOfFees" />
+            <End Role="ClassFee" EntitySet="ClassFees" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudentFee_TypeOfFee" Association="NewAppAccountDBModel.FK_StudentFee_TypeOfFee">
+            <End Role="TypeOfFee" EntitySet="TypeOfFees" />
+            <End Role="StudentFee" EntitySet="StudentFees" />
+          </AssociationSet>
+          <EntitySet Name="Heights" EntityType="NewAppAccountDBModel.Height" />
+          <EntitySet Name="Students" EntityType="NewAppAccountDBModel.Student" />
+          <AssociationSet Name="FK_AcademicYear_Student" Association="NewAppAccountDBModel.FK_AcademicYear_Student">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="AcademicYear" EntitySet="AcademicYears" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_PermanentAddress" Association="NewAppAccountDBModel.FK_Student_PermanentAddress">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_PostalAddress" Association="NewAppAccountDBModel.FK_Student_PostalAddress">
+            <End Role="Address" EntitySet="Addresses" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_AppUser" Association="NewAppAccountDBModel.FK_Student_AppUser">
+            <End Role="AppUser" EntitySet="AppUsers" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_BloodGroup" Association="NewAppAccountDBModel.FK_Student_BloodGroup">
+            <End Role="BloodGroup" EntitySet="BloodGroups" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_Height" Association="NewAppAccountDBModel.FK_Student_Height">
+            <End Role="Height" EntitySet="Heights" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_Organization" Association="NewAppAccountDBModel.FK_Student_Organization">
+            <End Role="Organization" EntitySet="Organizations" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Student_StudentCategory" Association="NewAppAccountDBModel.FK_Student_StudentCategory">
+            <End Role="StudentCategory" EntitySet="StudentCategories" />
+            <End Role="Student" EntitySet="Students" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StudentFee_Student" Association="NewAppAccountDBModel.FK_StudentFee_Student">
+            <End Role="Student" EntitySet="Students" />
+            <End Role="StudentFee" EntitySet="StudentFees" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="AppRole">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="IsSystemRole" Type="Boolean" Nullable="false" />
+          <Property Name="SystemName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AppUsers" Relationship="NewAppAccountDBModel.AppUserRole_Mapping" FromRole="AppRole" ToRole="AppUser" />
+        </EntityType>
+        <EntityType Name="AppUser">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerGuid" Type="Guid" Nullable="false" />
+          <Property Name="Username" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNo" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordFormatId" Type="Int32" Nullable="false" />
+          <Property Name="PasswordSalt" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AdminComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="Boolean" Nullable="false" />
+          <Property Name="Deleted" Type="Boolean" Nullable="false" />
+          <Property Name="IsSystemAccount" Type="Boolean" Nullable="false" />
+          <Property Name="SystemName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LastIpAddress" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="LastLoginDateUtc" Type="DateTime" Precision="3" />
+          <Property Name="LastActivityDateUtc" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="AppId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AppRoles" Relationship="NewAppAccountDBModel.AppUserRole_Mapping" FromRole="AppUser" ToRole="AppRole" />
+          <NavigationProperty Name="Profiles" Relationship="NewAppAccountDBModel.FK_Profile_AppUser" FromRole="AppUser" ToRole="Profile" />
+          <NavigationProperty Name="Pictures" Relationship="NewAppAccountDBModel.FK_Picture_AppUser" FromRole="AppUser" ToRole="Picture" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_AppUser" FromRole="AppUser" ToRole="Employee" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_AppUser" FromRole="AppUser" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="Country">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="AllowsBilling" Type="Boolean" Nullable="false" />
+          <Property Name="AllowsShipping" Type="Boolean" Nullable="false" />
+          <Property Name="TwoLetterIsoCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ThreeLetterIsoCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NumericIsoCode" Type="Int32" Nullable="false" />
+          <Property Name="Published" Type="Boolean" Nullable="false" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="States" Relationship="NewAppAccountDBModel.FK_State_Country" FromRole="Country" ToRole="State" />
+          <NavigationProperty Name="Profiles" Relationship="NewAppAccountDBModel.FK_Profile_Country" FromRole="Country" ToRole="Profile" />
+          <NavigationProperty Name="Addresses" Relationship="NewAppAccountDBModel.FK_Address_Country" FromRole="Country" ToRole="Address" />
+        </EntityType>
+        <EntityType Name="District">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StateId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Abbreviation" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="State" Relationship="NewAppAccountDBModel.FK_District_State" FromRole="District" ToRole="State" />
+          <NavigationProperty Name="Profiles" Relationship="NewAppAccountDBModel.FK_Profile_District" FromRole="District" ToRole="Profile" />
+          <NavigationProperty Name="Addresses" Relationship="NewAppAccountDBModel.FK_Address_District" FromRole="District" ToRole="Address" />
+        </EntityType>
+        <EntityType Name="State">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Abbreviation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <Property Name="CountryId" Type="Int32" />
+          <NavigationProperty Name="Country" Relationship="NewAppAccountDBModel.FK_State_Country" FromRole="State" ToRole="Country" />
+          <NavigationProperty Name="Districts" Relationship="NewAppAccountDBModel.FK_District_State" FromRole="State" ToRole="District" />
+          <NavigationProperty Name="Profiles" Relationship="NewAppAccountDBModel.FK_Profile_State" FromRole="State" ToRole="Profile" />
+          <NavigationProperty Name="Addresses" Relationship="NewAppAccountDBModel.FK_Address_State" FromRole="State" ToRole="Address" />
+        </EntityType>
+        <Association Name="FK_State_Country">
+          <End Type="NewAppAccountDBModel.Country" Role="Country" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.State" Role="State" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="State">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_District_State">
+          <End Type="NewAppAccountDBModel.State" Role="State" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.District" Role="District" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="District">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AppUserRole_Mapping">
+          <End Type="NewAppAccountDBModel.AppRole" Role="AppRole" Multiplicity="*" />
+          <End Type="NewAppAccountDBModel.AppUser" Role="AppUser" Multiplicity="*" />
+        </Association>
+        <EntityType Name="Profile">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="FirstName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MiddleName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MobileNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Address1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Address2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Pincode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DistrictId" Type="Int32" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="CountryId" Type="Int32" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CustomAttributes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsDefault" Type="Boolean" />
+          <NavigationProperty Name="AppUser" Relationship="NewAppAccountDBModel.FK_Profile_AppUser" FromRole="Profile" ToRole="AppUser" />
+          <NavigationProperty Name="Country" Relationship="NewAppAccountDBModel.FK_Profile_Country" FromRole="Profile" ToRole="Country" />
+          <NavigationProperty Name="District" Relationship="NewAppAccountDBModel.FK_Profile_District" FromRole="Profile" ToRole="District" />
+          <NavigationProperty Name="State" Relationship="NewAppAccountDBModel.FK_Profile_State" FromRole="Profile" ToRole="State" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="DateOfBirth" Type="DateTime" Precision="3" />
+          <Property Name="City" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Profile_AppUser">
+          <End Type="NewAppAccountDBModel.AppUser" Role="AppUser" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_Country">
+          <End Type="NewAppAccountDBModel.Country" Role="Country" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_District">
+          <End Type="NewAppAccountDBModel.District" Role="District" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="DistrictId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Profile_State">
+          <End Type="NewAppAccountDBModel.State" Role="State" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Profile" Role="Profile" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profile">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Picture">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="550" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Path" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsDefault" Type="Boolean" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <Property Name="UserId" Type="Int32" />
+          <NavigationProperty Name="AppUser" Relationship="NewAppAccountDBModel.FK_Picture_AppUser" FromRole="Picture" ToRole="AppUser" />
+        </EntityType>
+        <Association Name="FK_Picture_AppUser">
+          <End Type="NewAppAccountDBModel.AppUser" Role="AppUser" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Picture" Role="Picture" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Picture">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Address">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Address1" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Address2" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="DistrictId" Type="Int32" />
+          <Property Name="StateId" Type="Int32" />
+          <Property Name="CountryId" Type="Int32" />
+          <Property Name="PinCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ContactCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="EmailId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Country" Relationship="NewAppAccountDBModel.FK_Address_Country" FromRole="Address" ToRole="Country" />
+          <NavigationProperty Name="District" Relationship="NewAppAccountDBModel.FK_Address_District" FromRole="Address" ToRole="District" />
+          <NavigationProperty Name="State" Relationship="NewAppAccountDBModel.FK_Address_State" FromRole="Address" ToRole="State" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_PermanentAddress" FromRole="Address" ToRole="Employee" />
+          <NavigationProperty Name="Employees1" Relationship="NewAppAccountDBModel.FK_Employee_PostalAddress" FromRole="Address" ToRole="Employee" />
+          <NavigationProperty Name="Organizations" Relationship="NewAppAccountDBModel.FK_Organization_Address" FromRole="Address" ToRole="Organization" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_PermanentAddress" FromRole="Address" ToRole="Student" />
+          <NavigationProperty Name="Students1" Relationship="NewAppAccountDBModel.FK_Student_PostalAddress" FromRole="Address" ToRole="Student" />
+          </EntityType>
+        <EntityType Name="BankAccount">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BankName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AccountHolerName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AccountNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Branch" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IFSCCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OtherInfo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_BankAccount" FromRole="BankAccount" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="BloodGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_BloodGroup" FromRole="BloodGroup" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="Department">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_Department" FromRole="Department" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Designation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_Designation" FromRole="Designation" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="EmplyeeType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_EmplyeeType" FromRole="EmplyeeType" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="MaritalStatu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_MaritalStatus" FromRole="MaritalStatu" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="OrganizationType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Organizations" Relationship="NewAppAccountDBModel.FK_Organization_OrganizationType" FromRole="OrganizationType" ToRole="Organization" />
+        </EntityType>
+        <EntityType Name="StudentCategory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_StudentCategory" FromRole="StudentCategory" ToRole="Student" />
+        </EntityType>
+        <Association Name="FK_Address_Country">
+          <End Type="NewAppAccountDBModel.Country" Role="Country" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Country">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="CountryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Address_District">
+          <End Type="NewAppAccountDBModel.District" Role="District" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="District">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="DistrictId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Address_State">
+          <End Type="NewAppAccountDBModel.State" Role="State" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="State">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Address">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrgId" Type="Int32" Nullable="false" />
+          <Property Name="EmployeeCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MiddleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="DayBirth" Type="Int32" />
+          <Property Name="MonthBirth" Type="Int32" />
+          <Property Name="YearBirth" Type="Int32" />
+          <Property Name="MaritalStatusId" Type="Int32" />
+          <Property Name="JoinDate" Type="DateTime" Precision="3" />
+          <Property Name="ResignDate" Type="DateTime" Precision="3" />
+          <Property Name="DepartmentId" Type="Int32" />
+          <Property Name="PostalAddressId" Type="Int32" />
+          <Property Name="ParmanentAddressId" Type="Int32" />
+          <Property Name="DesignationId" Type="Int32" />
+          <Property Name="EmplyeeTypeId" Type="Int32" />
+          <Property Name="MobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MobileCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AlternateMobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="AlternateMobileCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="EmailId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PersonalEmailId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccountId" Type="Int32" />
+          <Property Name="AddedBy" Type="Int32" />
+          <Property Name="AddedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="UserId" Type="Int32" />
+          <NavigationProperty Name="Address" Relationship="NewAppAccountDBModel.FK_Employee_PermanentAddress" FromRole="Employee" ToRole="Address" />
+          <NavigationProperty Name="Address1" Relationship="NewAppAccountDBModel.FK_Employee_PostalAddress" FromRole="Employee" ToRole="Address" />
+          <NavigationProperty Name="AppUser" Relationship="NewAppAccountDBModel.FK_Employee_AppUser" FromRole="Employee" ToRole="AppUser" />
+          <NavigationProperty Name="BankAccount" Relationship="NewAppAccountDBModel.FK_Employee_BankAccount" FromRole="Employee" ToRole="BankAccount" />
+          <NavigationProperty Name="Department" Relationship="NewAppAccountDBModel.FK_Employee_Department" FromRole="Employee" ToRole="Department" />
+          <NavigationProperty Name="Designation" Relationship="NewAppAccountDBModel.FK_Employee_Designation" FromRole="Employee" ToRole="Designation" />
+          <NavigationProperty Name="EmplyeeType" Relationship="NewAppAccountDBModel.FK_Employee_EmplyeeType" FromRole="Employee" ToRole="EmplyeeType" />
+          <NavigationProperty Name="MaritalStatu" Relationship="NewAppAccountDBModel.FK_Employee_MaritalStatus" FromRole="Employee" ToRole="MaritalStatu" />
+          <NavigationProperty Name="Organization" Relationship="NewAppAccountDBModel.FK_Employee_Organization" FromRole="Employee" ToRole="Organization" />
+          <NavigationProperty Name="Organizations" Relationship="NewAppAccountDBModel.FK_Organization_Employee" FromRole="Employee" ToRole="Organization" />
+          <Property Name="IsActive" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="Organization">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrganizationCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="AddressId" Type="Int32" />
+          <Property Name="Website" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ContactNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ContactCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="BannerPath" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ThumbnailPath" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TypeOfOrganizationId" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="OwnerId" Type="Int32" />
+          <Property Name="ParentId" Type="Int32" />
+          <NavigationProperty Name="Address" Relationship="NewAppAccountDBModel.FK_Organization_Address" FromRole="Organization" ToRole="Address" />
+          <NavigationProperty Name="Employees" Relationship="NewAppAccountDBModel.FK_Employee_Organization" FromRole="Organization" ToRole="Employee" />
+          <NavigationProperty Name="Employee" Relationship="NewAppAccountDBModel.FK_Organization_Employee" FromRole="Organization" ToRole="Employee" />
+          <NavigationProperty Name="OrganizationType" Relationship="NewAppAccountDBModel.FK_Organization_OrganizationType" FromRole="Organization" ToRole="OrganizationType" />
+          <NavigationProperty Name="Organization1" Relationship="NewAppAccountDBModel.FK_Organization_ParentOrganization" FromRole="Organization" ToRole="Organization1" />
+          <NavigationProperty Name="Organization2" Relationship="NewAppAccountDBModel.FK_Organization_ParentOrganization" FromRole="Organization1" ToRole="Organization" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOnUtc" Type="DateTime" Precision="3" />
+          <Property Name="CreatedBy" Type="Int32" />
+          <NavigationProperty Name="ClassFees" Relationship="NewAppAccountDBModel.FK_ClassFee_Organization" FromRole="Organization" ToRole="ClassFee" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_Organization" FromRole="Organization" ToRole="Student" />
+        </EntityType>
+        <Association Name="FK_Employee_PermanentAddress">
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="ParmanentAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_PostalAddress">
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="PostalAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_Address">
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="AddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_AppUser">
+          <End Type="NewAppAccountDBModel.AppUser" Role="AppUser" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_BankAccount">
+          <End Type="NewAppAccountDBModel.BankAccount" Role="BankAccount" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BankAccount">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="BankAccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Department">
+          <End Type="NewAppAccountDBModel.Department" Role="Department" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="DepartmentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Designation">
+          <End Type="NewAppAccountDBModel.Designation" Role="Designation" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Designation">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="DesignationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_EmplyeeType">
+          <End Type="NewAppAccountDBModel.EmplyeeType" Role="EmplyeeType" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmplyeeType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="EmplyeeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_MaritalStatus">
+          <End Type="NewAppAccountDBModel.MaritalStatu" Role="MaritalStatu" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaritalStatu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="MaritalStatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Organization">
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_Employee">
+          <End Type="NewAppAccountDBModel.Employee" Role="Employee" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="OwnerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_OrganizationType">
+          <End Type="NewAppAccountDBModel.OrganizationType" Role="OrganizationType" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrganizationType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization">
+              <PropertyRef Name="TypeOfOrganizationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Organization_ParentOrganization">
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Organization1">
+              <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AcademicYear">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int32" Nullable="false" />
+          <Property Name="AcadmicYear" Type="Int32" Nullable="false" />
+          <Property Name="ClassId" Type="Int32" Nullable="false" />
+          <Property Name="IsCurrentYear" Type="Boolean" />
+          <Property Name="SectionId" Type="Int32" />
+          <Property Name="RollNo" Type="Int32" />
+          <NavigationProperty Name="ClassSection" Relationship="NewAppAccountDBModel.FK_AcademicYear_ClassSection" FromRole="AcademicYear" ToRole="ClassSection" />
+          <NavigationProperty Name="tbl_Class" Relationship="NewAppAccountDBModel.FK_AcademicYear_tbl_Class" FromRole="AcademicYear" ToRole="tbl_Class" />
+          <NavigationProperty Name="Student" Relationship="NewAppAccountDBModel.FK_AcademicYear_Student" FromRole="AcademicYear" ToRole="Student" />
+          <Property Name="ToAcadmicYear" Type="Int32" />
+        </EntityType>
+        <EntityType Name="ClassFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrgId" Type="Int32" Nullable="false" />
+          <Property Name="ClassId" Type="Int32" Nullable="false" />
+          <Property Name="FeeTypeId" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="AcademicYear" Type="Int32" Nullable="false" />
+          <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Organization" Relationship="NewAppAccountDBModel.FK_ClassFee_Organization" FromRole="ClassFee" ToRole="Organization" />
+          <NavigationProperty Name="tbl_Class" Relationship="NewAppAccountDBModel.FK_ClassFee_tbl_Class" FromRole="ClassFee" ToRole="tbl_Class" />
+          <NavigationProperty Name="TypeOfFee" Relationship="NewAppAccountDBModel.FK_ClassFee_TypeOfFee" FromRole="ClassFee" ToRole="TypeOfFee" />
+        </EntityType>
+        <EntityType Name="ClassSection">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AcademicYears" Relationship="NewAppAccountDBModel.FK_AcademicYear_ClassSection" FromRole="ClassSection" ToRole="AcademicYear" />
+        </EntityType>
+        <EntityType Name="StudentFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StudentId" Type="Int32" Nullable="false" />
+          <Property Name="TypeOfFeeId" Type="Int32" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="DateOfFeeReceived" Type="DateTime" Precision="3" />
+          <Property Name="FeeForMonth" Type="Int32" />
+          <Property Name="AdjustedFee" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <NavigationProperty Name="TypeOfFee" Relationship="NewAppAccountDBModel.FK_StudentFee_TypeOfFee" FromRole="StudentFee" ToRole="TypeOfFee" />
+          <NavigationProperty Name="Student" Relationship="NewAppAccountDBModel.FK_StudentFee_Student" FromRole="StudentFee" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="tbl_Class">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AcademicYears" Relationship="NewAppAccountDBModel.FK_AcademicYear_tbl_Class" FromRole="tbl_Class" ToRole="AcademicYear" />
+          <NavigationProperty Name="ClassFees" Relationship="NewAppAccountDBModel.FK_ClassFee_tbl_Class" FromRole="tbl_Class" ToRole="ClassFee" />
+        </EntityType>
+        <EntityType Name="TypeOfFee">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ClassFees" Relationship="NewAppAccountDBModel.FK_ClassFee_TypeOfFee" FromRole="TypeOfFee" ToRole="ClassFee" />
+          <NavigationProperty Name="StudentFees" Relationship="NewAppAccountDBModel.FK_StudentFee_TypeOfFee" FromRole="TypeOfFee" ToRole="StudentFee" />
+        </EntityType>
+        <Association Name="FK_AcademicYear_ClassSection">
+          <End Type="NewAppAccountDBModel.ClassSection" Role="ClassSection" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.AcademicYear" Role="AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClassSection">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="SectionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AcademicYear_tbl_Class">
+          <End Type="NewAppAccountDBModel.tbl_Class" Role="tbl_Class" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.AcademicYear" Role="AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Class">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="ClassId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_Organization">
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.ClassFee" Role="ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_tbl_Class">
+          <End Type="NewAppAccountDBModel.tbl_Class" Role="tbl_Class" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.ClassFee" Role="ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbl_Class">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="ClassId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClassFee_TypeOfFee">
+          <End Type="NewAppAccountDBModel.TypeOfFee" Role="TypeOfFee" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.ClassFee" Role="ClassFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeOfFee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClassFee">
+              <PropertyRef Name="FeeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudentFee_TypeOfFee">
+          <End Type="NewAppAccountDBModel.TypeOfFee" Role="TypeOfFee" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.StudentFee" Role="StudentFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeOfFee">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudentFee">
+              <PropertyRef Name="TypeOfFeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Height">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HeightInCM" Type="Double" Nullable="false" />
+          <Property Name="HeightDescription" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HeightInFeet" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayOrder" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Students" Relationship="NewAppAccountDBModel.FK_Student_Height" FromRole="Height" ToRole="Student" />
+        </EntityType>
+        <EntityType Name="Student">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrgId" Type="Int32" Nullable="false" />
+          <Property Name="RegistrationNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="MiddleName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="DayBirth" Type="Int32" />
+          <Property Name="MonthBirth" Type="Int32" />
+          <Property Name="YearBirth" Type="Int32" />
+          <Property Name="Gender" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="CategoryId" Type="Int32" />
+          <Property Name="DateOfJoining" Type="DateTime" Precision="3" />
+          <Property Name="PhotoPath" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="BloodGroupId" Type="Int32" />
+          <Property Name="PostalAddressId" Type="Int32" />
+          <Property Name="PermanentAddressId" Type="Int32" />
+          <Property Name="FatherName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="FatherQualification" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="FatherOccupation" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="FatherMobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FatherMobileCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="FatherEmailId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="MotherName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MotherQulification" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MotherOccupation" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MotherMobileNo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="MotherMobileCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MotherEmailId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="Int32" />
+          <Property Name="Caste" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StudentCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="HeightId" Type="Int32" />
+          <Property Name="Weight" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OtherInformation" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IdentificationMarks" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AcademicYears" Relationship="NewAppAccountDBModel.FK_AcademicYear_Student" FromRole="Student" ToRole="AcademicYear" />
+          <NavigationProperty Name="Address" Relationship="NewAppAccountDBModel.FK_Student_PermanentAddress" FromRole="Student" ToRole="Address" />
+          <NavigationProperty Name="Address1" Relationship="NewAppAccountDBModel.FK_Student_PostalAddress" FromRole="Student" ToRole="Address" />
+          <NavigationProperty Name="AppUser" Relationship="NewAppAccountDBModel.FK_Student_AppUser" FromRole="Student" ToRole="AppUser" />
+          <NavigationProperty Name="BloodGroup" Relationship="NewAppAccountDBModel.FK_Student_BloodGroup" FromRole="Student" ToRole="BloodGroup" />
+          <NavigationProperty Name="Height" Relationship="NewAppAccountDBModel.FK_Student_Height" FromRole="Student" ToRole="Height" />
+          <NavigationProperty Name="Organization" Relationship="NewAppAccountDBModel.FK_Student_Organization" FromRole="Student" ToRole="Organization" />
+          <NavigationProperty Name="StudentCategory" Relationship="NewAppAccountDBModel.FK_Student_StudentCategory" FromRole="Student" ToRole="StudentCategory" />
+          <NavigationProperty Name="StudentFees" Relationship="NewAppAccountDBModel.FK_StudentFee_Student" FromRole="Student" ToRole="StudentFee" />
+        </EntityType>
+        <Association Name="FK_AcademicYear_Student">
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.AcademicYear" Role="AcademicYear" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AcademicYear">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_PermanentAddress">
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="PermanentAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_PostalAddress">
+          <End Type="NewAppAccountDBModel.Address" Role="Address" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Address">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="PostalAddressId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_AppUser">
+          <End Type="NewAppAccountDBModel.AppUser" Role="AppUser" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AppUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_BloodGroup">
+          <End Type="NewAppAccountDBModel.BloodGroup" Role="BloodGroup" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BloodGroup">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="BloodGroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_Height">
+          <End Type="NewAppAccountDBModel.Height" Role="Height" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Height">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="HeightId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_Organization">
+          <End Type="NewAppAccountDBModel.Organization" Role="Organization" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Organization">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="OrgId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Student_StudentCategory">
+          <End Type="NewAppAccountDBModel.StudentCategory" Role="StudentCategory" Multiplicity="0..1" />
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="StudentCategory">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Student">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StudentFee_Student">
+          <End Type="NewAppAccountDBModel.Student" Role="Student" Multiplicity="1" />
+          <End Type="NewAppAccountDBModel.StudentFee" Role="StudentFee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Student">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="StudentFee">
+              <PropertyRef Name="StudentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NewAppAccountDBModelStoreContainer" CdmEntityContainer="NewAppAccountDBEntities">
+          <EntitySetMapping Name="AppRoles">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.AppRole">
+              <MappingFragment StoreEntitySet="AppRole">
+                <ScalarProperty Name="SystemName" ColumnName="SystemName" />
+                <ScalarProperty Name="IsSystemRole" ColumnName="IsSystemRole" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AppUsers">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.AppUser">
+              <MappingFragment StoreEntitySet="AppUser">
+                <ScalarProperty Name="AppId" ColumnName="AppId" />
+                <ScalarProperty Name="LastActivityDateUtc" ColumnName="LastActivityDateUtc" />
+                <ScalarProperty Name="LastLoginDateUtc" ColumnName="LastLoginDateUtc" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="LastIpAddress" ColumnName="LastIpAddress" />
+                <ScalarProperty Name="SystemName" ColumnName="SystemName" />
+                <ScalarProperty Name="IsSystemAccount" ColumnName="IsSystemAccount" />
+                <ScalarProperty Name="Deleted" ColumnName="Deleted" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="AdminComment" ColumnName="AdminComment" />
+                <ScalarProperty Name="PasswordSalt" ColumnName="PasswordSalt" />
+                <ScalarProperty Name="PasswordFormatId" ColumnName="PasswordFormatId" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="CustomerGuid" ColumnName="CustomerGuid" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Countries">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Country">
+              <MappingFragment StoreEntitySet="Country">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Published" ColumnName="Published" />
+                <ScalarProperty Name="NumericIsoCode" ColumnName="NumericIsoCode" />
+                <ScalarProperty Name="ThreeLetterIsoCode" ColumnName="ThreeLetterIsoCode" />
+                <ScalarProperty Name="TwoLetterIsoCode" ColumnName="TwoLetterIsoCode" />
+                <ScalarProperty Name="AllowsShipping" ColumnName="AllowsShipping" />
+                <ScalarProperty Name="AllowsBilling" ColumnName="AllowsBilling" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Districts">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.District">
+              <MappingFragment StoreEntitySet="District">
+                <ScalarProperty Name="Abbreviation" ColumnName="Abbreviation" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="States">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.State">
+              <MappingFragment StoreEntitySet="State">
+                <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Abbreviation" ColumnName="Abbreviation" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="AppUserRole_Mapping" TypeName="NewAppAccountDBModel.AppUserRole_Mapping" StoreEntitySet="AppUserRole_Mapping">
+            <EndProperty Name="AppUser">
+              <ScalarProperty Name="Id" ColumnName="AppUserId" />
+            </EndProperty>
+            <EndProperty Name="AppRole">
+              <ScalarProperty Name="Id" ColumnName="AppRoleId" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <EntitySetMapping Name="Profiles">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Profile">
+              <MappingFragment StoreEntitySet="Profile">
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+                <ScalarProperty Name="CustomAttributes" ColumnName="CustomAttributes" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+                <ScalarProperty Name="Pincode" ColumnName="Pincode" />
+                <ScalarProperty Name="Address2" ColumnName="Address2" />
+                <ScalarProperty Name="Address1" ColumnName="Address1" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Pictures">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Picture">
+              <MappingFragment StoreEntitySet="Picture">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Addresses">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Address">
+              <MappingFragment StoreEntitySet="Address">
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="ContactCode" ColumnName="ContactCode" />
+                <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+                <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+                <ScalarProperty Name="CountryId" ColumnName="CountryId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="DistrictId" ColumnName="DistrictId" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address2" ColumnName="Address2" />
+                <ScalarProperty Name="Address1" ColumnName="Address1" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BankAccounts">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.BankAccount">
+              <MappingFragment StoreEntitySet="BankAccount">
+                <ScalarProperty Name="OtherInfo" ColumnName="OtherInfo" />
+                <ScalarProperty Name="IFSCCode" ColumnName="IFSCCode" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="AccountHolerName" ColumnName="AccountHolerName" />
+                <ScalarProperty Name="BankName" ColumnName="BankName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BloodGroups">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.BloodGroup">
+              <MappingFragment StoreEntitySet="BloodGroup">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Departments">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Department">
+              <MappingFragment StoreEntitySet="Department">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Designations">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Designation">
+              <MappingFragment StoreEntitySet="Designation">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmplyeeTypes">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.EmplyeeType">
+              <MappingFragment StoreEntitySet="EmplyeeType">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaritalStatus">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.MaritalStatu">
+              <MappingFragment StoreEntitySet="MaritalStatus">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrganizationTypes">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.OrganizationType">
+              <MappingFragment StoreEntitySet="OrganizationType">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StudentCategories">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.StudentCategory">
+              <MappingFragment StoreEntitySet="StudentCategory">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="AddedOnUtc" ColumnName="AddedOnUtc" />
+                <ScalarProperty Name="AddedBy" ColumnName="AddedBy" />
+                <ScalarProperty Name="BankAccountId" ColumnName="BankAccountId" />
+                <ScalarProperty Name="PersonalEmailId" ColumnName="PersonalEmailId" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="AlternateMobileCode" ColumnName="AlternateMobileCode" />
+                <ScalarProperty Name="AlternateMobileNo" ColumnName="AlternateMobileNo" />
+                <ScalarProperty Name="MobileCode" ColumnName="MobileCode" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="EmplyeeTypeId" ColumnName="EmplyeeTypeId" />
+                <ScalarProperty Name="DesignationId" ColumnName="DesignationId" />
+                <ScalarProperty Name="ParmanentAddressId" ColumnName="ParmanentAddressId" />
+                <ScalarProperty Name="PostalAddressId" ColumnName="PostalAddressId" />
+                <ScalarProperty Name="DepartmentId" ColumnName="DepartmentId" />
+                <ScalarProperty Name="ResignDate" ColumnName="ResignDate" />
+                <ScalarProperty Name="JoinDate" ColumnName="JoinDate" />
+                <ScalarProperty Name="MaritalStatusId" ColumnName="MaritalStatusId" />
+                <ScalarProperty Name="YearBirth" ColumnName="YearBirth" />
+                <ScalarProperty Name="MonthBirth" ColumnName="MonthBirth" />
+                <ScalarProperty Name="DayBirth" ColumnName="DayBirth" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="EmployeeCode" ColumnName="EmployeeCode" />
+                <ScalarProperty Name="OrgId" ColumnName="OrgId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Organizations">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Organization">
+              <MappingFragment StoreEntitySet="Organization">
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedOnUtc" ColumnName="CreatedOnUtc" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+                <ScalarProperty Name="OwnerId" ColumnName="OwnerId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="TypeOfOrganizationId" ColumnName="TypeOfOrganizationId" />
+                <ScalarProperty Name="ThumbnailPath" ColumnName="ThumbnailPath" />
+                <ScalarProperty Name="BannerPath" ColumnName="BannerPath" />
+                <ScalarProperty Name="ContactCode" ColumnName="ContactCode" />
+                <ScalarProperty Name="ContactNo" ColumnName="ContactNo" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="AddressId" ColumnName="AddressId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="OrganizationCode" ColumnName="OrganizationCode" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AcademicYears">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.AcademicYear">
+              <MappingFragment StoreEntitySet="AcademicYear">
+                <ScalarProperty Name="ToAcadmicYear" ColumnName="ToAcadmicYear" />
+                <ScalarProperty Name="RollNo" ColumnName="RollNo" />
+                <ScalarProperty Name="SectionId" ColumnName="SectionId" />
+                <ScalarProperty Name="IsCurrentYear" ColumnName="IsCurrentYear" />
+                <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+                <ScalarProperty Name="AcadmicYear" ColumnName="AcadmicYear" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClassFees">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.ClassFee">
+              <MappingFragment StoreEntitySet="ClassFee">
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
+                <ScalarProperty Name="AcademicYear" ColumnName="AcademicYear" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="FeeTypeId" ColumnName="FeeTypeId" />
+                <ScalarProperty Name="ClassId" ColumnName="ClassId" />
+                <ScalarProperty Name="OrgId" ColumnName="OrgId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClassSections">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.ClassSection">
+              <MappingFragment StoreEntitySet="ClassSection">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StudentFees">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.StudentFee">
+              <MappingFragment StoreEntitySet="StudentFee">
+                <ScalarProperty Name="AdjustedFee" ColumnName="AdjustedFee" />
+                <ScalarProperty Name="FeeForMonth" ColumnName="FeeForMonth" />
+                <ScalarProperty Name="DateOfFeeReceived" ColumnName="DateOfFeeReceived" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="TypeOfFeeId" ColumnName="TypeOfFeeId" />
+                <ScalarProperty Name="StudentId" ColumnName="StudentId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbl_Class">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.tbl_Class">
+              <MappingFragment StoreEntitySet="tbl_Class">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypeOfFees">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.TypeOfFee">
+              <MappingFragment StoreEntitySet="TypeOfFee">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Heights">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Height">
+              <MappingFragment StoreEntitySet="Height">
+                <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+                <ScalarProperty Name="HeightInFeet" ColumnName="HeightInFeet" />
+                <ScalarProperty Name="HeightDescription" ColumnName="HeightDescription" />
+                <ScalarProperty Name="HeightInCM" ColumnName="HeightInCM" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Students">
+            <EntityTypeMapping TypeName="NewAppAccountDBModel.Student">
+              <MappingFragment StoreEntitySet="Student">
+                <ScalarProperty Name="IdentificationMarks" ColumnName="IdentificationMarks" />
+                <ScalarProperty Name="OtherInformation" ColumnName="OtherInformation" />
+                <ScalarProperty Name="Weight" ColumnName="Weight" />
+                <ScalarProperty Name="HeightId" ColumnName="HeightId" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="StudentCode" ColumnName="StudentCode" />
+                <ScalarProperty Name="Caste" ColumnName="Caste" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="MotherEmailId" ColumnName="MotherEmailId" />
+                <ScalarProperty Name="MotherMobileCode" ColumnName="MotherMobileCode" />
+                <ScalarProperty Name="MotherMobileNo" ColumnName="MotherMobileNo" />
+                <ScalarProperty Name="MotherOccupation" ColumnName="MotherOccupation" />
+                <ScalarProperty Name="MotherQulification" ColumnName="MotherQulification" />
+                <ScalarProperty Name="MotherName" ColumnName="MotherName" />
+                <ScalarProperty Name="FatherEmailId" ColumnName="FatherEmailId" />
+                <ScalarProperty Name="FatherMobileCode" ColumnName="FatherMobileCode" />
+                <ScalarProperty Name="FatherMobileNo" ColumnName="FatherMobileNo" />
+                <ScalarProperty Name="FatherOccupation" ColumnName="FatherOccupation" />
+                <ScalarProperty Name="FatherQualification" ColumnName="FatherQualification" />
+                <ScalarProperty Name="FatherName" ColumnName="FatherName" />
+                <ScalarProperty Name="PermanentAddressId" ColumnName="PermanentAddressId" />
+                <ScalarProperty Name="PostalAddressId" ColumnName="PostalAddressId" />
+                <ScalarProperty Name="BloodGroupId" ColumnName="BloodGroupId" />
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+                <ScalarProperty Name="DateOfJoining" ColumnName="DateOfJoining" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="YearBirth" ColumnName="YearBirth" />
+                <ScalarProperty Name="MonthBirth" ColumnName="MonthBirth" />
+                <ScalarProperty Name="DayBirth" ColumnName="DayBirth" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="RegistrationNo" ColumnName="RegistrationNo" />
+                <ScalarProperty Name="OrgId" ColumnName="OrgId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

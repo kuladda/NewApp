@@ -1,0 +1,104 @@
+﻿@model List<NA.Data.Models.Blog_Post>
+@using NewApp.Extensions
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" media="screen">
+   <link href="~/Content/dataTables.min.css" rel="stylesheet" type="text/css">
+}
+
+<div class="container" style="padding-top:10px;">
+    <!-- Page Heading/Breadcrumbs -->
+ 
+    <h1 class="mt-4 mb-3">
+        Welcome to Kul Adda
+        <br/>
+        <small>
+            <a href="#">Blogs</a>
+        </small>
+    </h1>
+    <!-- /.row -->
+    <div class="row">
+        <!-- Blog Entries Column -->
+        <div class="col-lg-8 col-md-8 col-sm-8">
+            @*<div class="table-responsive">*@
+
+                <table class="table" id="dataTables-example">
+                    <thead style="display:none;">
+                        <tr>
+                            <th></th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+
+                            <tr>
+
+                                <td>
+                                    <!-- First Blog Post -->
+                                    <h2>
+                                        <a href="~/Blogs/BlogPost/@item.Id">@Html.Raw(item.Title)</a>
+                                    </h2>
+                                    <p class="lead">
+                                        by <a href="index.php">@item.Blog_Author.DisplayName</a>
+                                    </p>
+                                    @if (item.IsPublished == true)
+                                    {
+                                        <p><i class="fa fa-clock-o"></i> Posted on @item.PublishedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                                    }
+                                    else
+                                    {
+                                        <p><i class="fa fa-clock-o"></i> Created on @item.CreatedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                                    }
+                                    <hr>
+                                    @if (item.BannerImagePath != null)
+                                    {
+                                        <a href="blog-post.html">
+                                            <img class="img-responsive img-hover" src="~/Content/Images/Blogs/@item.BannerImagePath" alt="">
+                                        </a>
+                                        <hr>
+                                    }
+                                    <p>@item.Article.HtmlToPlainText().Substring(0, 300) .....</p>
+
+                                    @Html.ActionLink("Read More", "BlogPost", "Blogs", new { id = item.Id }, new { @class = "btn btn-info" })
+                                   
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            @*</div>*@
+        </div>
+        <!-- Blog Sidebar Widgets Column -->
+        <div class="col-lg-4 col-md-4 col-sm-4">
+            <!-- Blog Search Well -->
+            @Html.Action("BlogSearch", "Blogs")
+            <!-- Blog Categories Well -->
+            @Html.Action("BlogCategories", "Blogs")
+            <!-- Side Widget Well -->
+            @*@Html.Action("BlogWidget", "Blogs")*@
+
+            <div class="card text-center">
+                @Html.Action("SquareAds", "Ads")
+            </div>
+        </div>
+    </div>
+    <!-- /.row -->
+    <hr>
+</div>
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/dataTables.min.js")"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#dataTables-example').DataTable({
+                "info": false,
+                "lengthChange": false,
+                "searching": false,
+                "ordering": false
+            });
+        });
+    </script>
+}

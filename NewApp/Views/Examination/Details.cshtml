@@ -1,0 +1,123 @@
+﻿@model NA.Data.Models.Examination
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+   
+
+    <div class="card bg-dark text-white">
+        <!-- Image Header -->
+        @if (Model.Content == null)
+        {
+            <img class="card-img" src="~/Content/Images/bgExam.jpg" alt="">
+        }
+        else
+        {
+            <img class="card-img" src="~/Content/Images/Examinations/@Model.Content.ContentPath" alt="">
+        }
+       
+        <div class="card-img-overlay text-center">
+            <h1 class="card-title">@Model.Title</h1>
+            <p class="card-text"><b>Practice Sets: @Model.Tests.Count(k => k.IsPublished == true)</b></p>
+            @*<p class="card-text">Last updated 3 mins ago</p>*@
+        </div>
+    </div>
+   
+   
+
+    <p>@Html.Raw(Model.Description)</p>
+    @if(Model.JobOppenings.Count>0)
+    { 
+    <!-- Marketing Icons Section -->
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <h4 class="card-header">Card Title</h4>
+                <div class="card-body">
+                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente esse necessitatibus neque.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <h4 class="card-header">Card Title</h4>
+                <div class="card-body">
+                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis ipsam eos, nam perspiciatis natus commodi similique totam consectetur praesentium molestiae atque exercitationem ut consequuntur, sed eveniet, magni nostrum sint fuga.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <h4 class="card-header">Card Title</h4>
+                <div class="card-body">
+                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente esse necessitatibus neque.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+    @if(Model.Tests.Count>0)
+    { 
+        <!-- /.row -->
+        <h3>Practice Sets</h3>
+        <hr />
+        <div class="row" id="Tests">
+            @foreach (var item in Model.Tests.Where(k => k.IsPublished == true))
+            {
+                string str = "fa fa-medium";
+                if (item.DifficultTypeId == 2)
+                {
+                    str = "fa fa-child";
+                }
+                else if (item.DifficultTypeId == 0)
+                {
+                    str = "fa-hard-of-hearing";
+                }
+                <div class="col-lg-3 mb-3">
+                    <div class="card h-100">                  
+                        <div class="card-body text-center">
+                           
+                                <h5>
+                                    <font color="black">@item.Title</font>
+                                </h5>
+                               
+                           
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <div class="row testpro">
+                                        <div class="col-6 text-left">Questions</div>
+                                        <div class="col-6" style="font-size:small;"><b> @item.TotalQuestion</b></div>
+                                    </div>
+                                </li>
+                                <li class="list-group-item">
+                                    <div class="row testpro">
+                                        <div class="col-6 text-left">Attempted</div>
+                                        <div class="col-6"><b> @item.TestResults.Count</b></div>
+                                    </div>
+                                </li>
+                                <li class="list-group-item">
+                                    @Html.ActionLink("Start Now", "TestBoard", "Test1", new { @id = @item.TestCode }, new { @class = "btn btn-success" })
+                                    
+                                    @*<a href="~/Test1/Index/@item.Id" class="btn btn-success">Start Now</a>*@
+                                </li>
+                            </ul>    
+                           
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+</div>

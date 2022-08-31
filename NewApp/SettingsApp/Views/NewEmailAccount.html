@@ -1,0 +1,78 @@
+﻿<form class="form-horizontal" name="insertEmailAccountForm">
+    <fieldset>
+        <legend style="padding-top:10px;">Insert New Email Account</legend>
+        <hr />
+        <!--<div class="alert alert-danger" role="alert">
+            <p ng-show="insertAdsForm.Publisher.$error.required">
+                Please enter the Publisher Name!!
+            </p>
+            <p ng-show="insertAdsForm.link.$error.required">
+                Please enter the direct link of the publisher!!
+            </p>
+        </div>-->
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="DisplayName" class="control-label">Display Name <font style="color:red;">*</font></label>
+                    <input type="text" name="DisplayName" required class="form-control" ng-model="emailAccount.DisplayName" placeholder="Display Name">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label for="Email" class="control-label">Mail <font style="color:red;">*</font></label>
+                    <input type="text" name="Email" required class="form-control" ng-model="emailAccount.Email" placeholder="Mail">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-8 col-md-8 col-sm-8">
+                    <label for="Host" class="control-label">Host <font style="color:red;">*</font></label>
+                    <input type="text" name="Host" required class="form-control" ng-model="emailAccount.Host" placeholder="Host Name">
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="Port" class="control-label">Port <font style="color:red;">*</font></label>
+                    <input type="text" name="Port" required class="form-control" ng-model="emailAccount.Port" placeholder="Port">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <label><input type="checkbox" ng-model="emailAccount.IsEnableSsl" ng-checked="emailAccount.IsEnableSsl"> Is EnableSsl  </label><br />
+                    <label><input type="checkbox" ng-model="emailAccount.IsUseDefaultCredentials" ng-checked="emailAccount.IsUseDefaultCredentials"> Is Use Default Credentials  </label><br />
+                    <label><input type="checkbox" ng-model="emailAccount.IsDefault" ng-checked="emailAccount.IsDefault"> Is Default  </label>
+                </div>
+            </div>
+        </div>
+        <hr/>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="UserName" class="control-label">User Name <font style="color:red;">*</font></label>
+                    <input type="text" name="UserName" required class="form-control" ng-model="emailAccount.UserName" placeholder="User Name">
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="Password" class="control-label">Password <font style="color:red;">*</font></label>
+                    <input type="password" name="Password" required class="form-control" ng-model="emailAccount.Password" placeholder="Password">
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4">
+                    <label for="ConfirmedPassword" class="control-label">Confirmed Password <font style="color:red;">*</font></label>
+                    <input type="password" name="ConfirmedPassword" required class="form-control" ng-model="emailAccount.ConfirmedPassword" placeholder="Confirmed Password">
+                </div>
+            </div>
+        </div>        
+        
+        <div class="form-group">
+            <div class="col-lg-10 col-lg-offset-2">
+
+                <button type="button" ng-disabled="!insertEmailAccountForm.$valid" ng-click="insertNewEmailAccount(emailAccount)" class="btn btn-primary">Insert Email Account</button>
+
+                <a href="#!/EmailAccounts" class="btn btn-info">Cancel</a>
+            </div>
+
+        </div>
+    </fieldset>
+</form>

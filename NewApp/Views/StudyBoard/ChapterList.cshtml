@@ -1,0 +1,101 @@
+﻿@model NewApp.Models.StudyBoard.ChapterVerticalListViewModel
+@{
+    Layout = null;
+
+    int mnucount = 1;
+    <style>
+        #sidebar div a {
+            padding-left: 30px;
+        }
+        
+    </style>
+}
+<div class="list-group card">
+    <div class="card-header">
+        <h6>Course Contents</h6>
+    </div>
+   
+        @foreach (var item in Model.Chapter.Course.Chapters.OrderBy(k => k.DisplayOrder))
+        {
+            if (item.Chapter1.Count > 0)
+            {
+                string strmnu = "amnu" + mnucount;
+                mnucount = mnucount + 1;
+                <a href="#@strmnu" class="list-group-item" data-toggle="collapse" data-parent="#sidebar">
+                    @item.Name <i class="fa fa-caret-down"></i>
+
+                </a>
+
+                string stractive = "collapse";
+                if (item.Chapter1.Count(k => k.Id == Model.Chapter.Id) > 0 || item.ChapterContents.Count(k => k.Id == Model.ChapterContentId) > 0 || item.Chapter1.Sum(k => k.ChapterContents.Count(j => j.Id == Model.ChapterContentId)) > 0)
+                {
+                    stractive = "active";
+                }
+
+                <div class="@stractive" id="@strmnu">
+
+                    @if (item.ChapterContents.Count > 0)
+                {
+                    foreach (var itemContent in item.ChapterContents.OrderBy(k => k.DisplayOrder))
+                    {
+                <a href="@Url.Action("StartStudy", "StudyBoard", new { @id = item.Id, @contentid = itemContent.Id })" class="list-group-item" data-parent="#@strmnu">@itemContent.Content.Title</a>
+                            if (itemContent.Id==Model.ChapterContentId)
+                            {
+                <div class="progress" style="height:5px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                            }
+                    }
+                }
+                    @Html.Partial("_PartialChapterMenu", new NewApp.Models.StudyBoard.PartialChapterMenuViewModel { Chapter = item, ContentId = Model.ChapterContentId })
+                </div>
+
+            }
+            else
+            {
+                if (item.ParentChapter == null)
+                {
+                    if (item.ChapterContents.Count > 0)
+                    {
+                        string strmnu = "mnu" + mnucount;
+                        mnucount = mnucount + 1;
+                        <a href="#@strmnu" class="list-group-item" data-toggle="collapse" data-parent="#sidebar">
+                            @item.Name <i class="fa fa-caret-down"></i>
+
+                        </a>
+                        <div class="collapse" id="@strmnu">
+                            @foreach (var itemContent in item.ChapterContents.OrderBy(k => k.DisplayOrder))
+                       {
+                        <a href="@Url.Action("StartStudy", "StudyBoard", new { @id = item.Id, @contentid = itemContent.Id })" class="list-group-item" data-parent="#@strmnu">@itemContent.Content.Title</a>
+
+                            if (itemContent.Id==Model.ChapterContentId)
+                            {
+                        <div class="progress" style="height:5px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                            }
+                       }
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("StartStudy", "StudyBoard", new { @id = item.Id, @contentid = 0 })" class="list-group-item" data-parent="#sidebar">
+                            @item.Name
+                        </a>
+
+
+                    }
+                }
+            }
+        }
+    <div class="card-header">
+        <h6>Practice Sets (@Model.Chapter.Course.Tests.Count)</h6>
+    </div>
+        @foreach (var item in Model.Chapter.Course.Tests.OrderBy(k => k.Title))
+{
+    <a href="#!/TestDetails/@item.TestCode" class="list-group-item" data-parent="#sidebar">
+        @item.Title
+    </a>
+}
+   
+</div>

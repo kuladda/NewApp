@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="891e98d8d9cb46e38f6bb7855e075a07" Name="Diagram1">
+        <EntityTypeShape EntityType="NewAppAccountDBModel.AppRole" Width="1.5" PointX="3" PointY="3.25" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.AppUser" Width="1.5" PointX="5.25" PointY="0.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Country" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.District" Width="1.5" PointX="5.25" PointY="7.25" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.State" Width="1.5" PointX="3" PointY="7" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_State_Country" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_District_State" />
+        <AssociationConnector Association="NewAppAccountDBModel.AppUserRole_Mapping" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Profile" Width="1.5" PointX="7.5" PointY="2.875" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Profile_AppUser" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Profile_Country" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Profile_District" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Profile_State" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Picture" Width="1.5" PointX="7.5" PointY="0.75" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Picture_AppUser" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Address" Width="1.5" PointX="10.875" PointY="6" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.BankAccount" Width="1.5" PointX="10.875" PointY="22.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.BloodGroup" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Department" Width="1.5" PointX="10.875" PointY="12" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Designation" Width="1.5" PointX="10.875" PointY="20" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.EmplyeeType" Width="1.5" PointX="10.875" PointY="14.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.MaritalStatu" Width="1.5" PointX="10.875" PointY="17.5" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.OrganizationType" Width="1.5" PointX="13.125" PointY="11.25" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.StudentCategory" Width="1.5" PointX="17.625" PointY="13.25" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Address_Country" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Address_District" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Address_State" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Employee" Width="1.5" PointX="13.125" PointY="13.875" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Organization" Width="1.5" PointX="15.375" PointY="11.75" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_PermanentAddress" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_PostalAddress" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Organization_Address" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_AppUser" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_BankAccount" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_Department" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_Designation" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_EmplyeeType" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_MaritalStatus" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Employee_Organization" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Organization_Employee" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Organization_OrganizationType" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Organization_ParentOrganization" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.AcademicYear" Width="1.5" PointX="22.125" PointY="7.625" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.ClassFee" Width="1.5" PointX="17.625" PointY="16.125" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.ClassSection" Width="1.5" PointX="19.875" PointY="1.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.StudentFee" Width="1.5" PointX="25.125" PointY="7.75" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.tbl_Class" Width="1.5" PointX="19.875" PointY="14.25" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.TypeOfFee" Width="1.5" PointX="22.875" PointY="4.125" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_AcademicYear_ClassSection" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_AcademicYear_tbl_Class" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_ClassFee_Organization" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_ClassFee_tbl_Class" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_ClassFee_TypeOfFee" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_StudentFee_TypeOfFee" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Height" Width="1.5" PointX="22.625" PointY="15" />
+        <EntityTypeShape EntityType="NewAppAccountDBModel.Student" Width="1.5" PointX="24.875" PointY="11.25" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_AcademicYear_Student" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_PermanentAddress" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_PostalAddress" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_AppUser" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_BloodGroup" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_Height" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_Organization" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_Student_StudentCategory" />
+        <AssociationConnector Association="NewAppAccountDBModel.FK_StudentFee_Student" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

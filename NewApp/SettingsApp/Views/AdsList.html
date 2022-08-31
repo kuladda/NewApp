@@ -1,0 +1,84 @@
+﻿<div class="row" style="padding-top: 10px; padding-bottom: 5px;">
+    <div class="col-lg-8 col-md-8 col-sm-12">
+        <div ng-show="$parent.showMsgs" class="alert alert-success" role="alert">
+            {{$parent.msg}}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-4 col-sm-12 text-right">
+        <a href="#!/AdsNew" class="btn btn-primary">Add New Ads</a>
+    </div>
+</div>
+<div class="table-responsive" ng-init="getAdsList()">
+    <table class="table  table-bordered">
+        <thead>
+            <tr>
+                <th>####</th>
+                <th>Publisher Name</th>
+                <th>Height</th>
+                <th>Width</th>
+                <th>HttpCode</th>
+                <th>IsActive</th>
+                <th>IsHorizontal</th>
+                <th>IsSquare</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="ads in AdsList.Items">
+                <td>
+                    <a href="#!/AdsUpdate/{{ads.Id}}" title='Update Ads Record'>
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-circle fa-stack-2x text-danger"></i>
+                            <i class="fa fa-edit fa-stack-1x fa-inverse"></i>
+                        </span>
+                    </a>
+                    <a href="#" ng-click="DeleteAds(ads.Id)" title='Delete Ads Record'>
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-circle fa-stack-2x text-success"></i>
+                            <i class="fa fa-trash fa-stack-1x fa-inverse"></i>
+                        </span>
+                    </a>
+                    <a ng-show="ads.IsMailable" href="#" ng-click="SendMail(ads.Id)" title='Send Mail'>
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-circle fa-stack-2x text-success"></i>
+                            <i class="fa fa-mail-forward fa-stack-1x fa-inverse"></i>
+                        </span>
+                    </a>
+                </td>
+                <td>{{ads.Publisher}}</td>
+                <td>{{ads.Height}}</td>
+                <td>{{ads.Width}}</td>
+                <td>{{ads.HtmlCode}}</td>
+                <td>{{ads.IsActive}}</td>
+                <td>{{ads.IsHorizontal}}</td>
+                <td>{{ads.IsSquare}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="card border-0">
+        <div class="row">
+            <div class="col-6">
+                <label>Showing {{AdsList.StartIndex+1}} to {{AdsList.EndIndex+1}} of {{AdsList.TotalItemCount}} entries</label>
+            </div>
+            <div class="col-6">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination  justify-content-end">
+                        <li class="page-item" ng-class="{disabled:AdsList.CurrentPage<=1}">
+                            <a class="page-link" href="#" ng-click="SetPage(AdsList.CurrentPage - 1)">
+                                Previous
+                            </a>
+                        </li>
+                        <li ng-repeat="pag in AdsList.Pages" class="page-item" ng-class="{active:AdsList.CurrentPage === pag}">
+                            <a class="page-link active" ng-click="SetPage(pag)">{{pag}}</a>
+                        </li>
+                        <li class="page-item" ng-class="{disabled:AdsList.CurrentPage>=AdsList.TotalPages}">
+                            <a class="page-link" href="#" ng-click="SetPage(AdsList.CurrentPage + 1)">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

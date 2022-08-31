@@ -1,0 +1,78 @@
+﻿@model NA.Data.Models.Blog_Post
+@using NewApp.Extensions
+@{
+    ViewBag.Title = "BlogPost";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" media="screen">
+}
+
+<!-- Page Content -->
+<div class="container">
+    <!-- Page Heading/Breadcrumbs -->
+  
+    <h1 class="mt-4 mb-3">
+        @Model.Title_Clean
+        <small>
+            <br/>
+            by
+            <a href="#">@Model.Blog_Author.DisplayName</a>
+        </small>
+    </h1>
+    <!-- /.row -->
+    <!-- Content Row -->
+    <div class="row">
+        <!-- Blog Post Content Column -->
+        <div class="col-lg-8 col-md-8">
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <!-- Blog Post -->
+                    <!-- Date/Time -->
+                    @if (Model.BannerImagePath != null)
+                    {
+                        <img class="img-fluid rounded" src="~/Content/Images/Blogs/@Model.BannerImagePath" alt="">
+                        <hr>
+                    }
+                    @if (Model.IsPublished == true)
+                    {
+                        <p>Posted on @Model.PublishedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                    }
+                    else
+                    {
+                        <p> Posted on @Model.CreatedOnUtc.Value.ConvertToLocalUserDateTime().ToString("dddd, dd MMMM yyyy")</p>
+                    }
+                    <hr>
+                    <!-- Preview Image -->
+                    <!-- Post Content -->
+                    @Html.Raw(Model.Article)
+
+                    @if (Model.CommentEnabled == true)
+                    {
+                        <hr>
+                <!-- Blog Comments -->
+                        @Html.Action("PostComments", "Blogs", new { id = Model.Id })
+                <!-- Blog Comments -->
+                    }
+                </div>
+            </div>
+        </div>
+        <!-- Blog Sidebar Widgets Column -->
+        <div class="col-lg-4 col-md-4">
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                   
+                    <!-- Blog Search Well -->
+                    @Html.Action("BlogSearch", "Blogs")
+                    <!-- Blog Categories Well -->
+                    @Html.Action("BlogCategories", "Blogs")
+                    <!-- Side Widget Well -->
+                    @*@Html.Action("BlogWidget", "Blogs")*@
+                    <div class="card text-center">
+                        @Html.Action("VerticalAds", "Ads")
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+       
+</div>
+<!-- /.container -->

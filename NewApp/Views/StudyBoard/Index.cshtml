@@ -1,0 +1,142 @@
+﻿@model NewApp.Models.StudyBoard.StudyBoardViewModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutTest.cshtml";
+
+    string nm = "Guest";
+    if (Model.CurrentUser != null)
+    {
+        var profile = Model.CurrentUser.Profiles.FirstOrDefault();
+        if (profile != null)
+        {
+            nm = profile.FirstName + " " + profile.LastName;
+        }
+    }
+
+    var d = Model.Course.Chapters.Sum(k => k.Duration);
+
+    int dtime = d == null ? 0 : (int)d;
+
+    string tDuration = NewApp.Libraries.Utilities.convertDecimalToHoursMinutes(dtime);
+
+    var currentchapter = Model.Course.Chapters.FirstOrDefault();
+    var currentcontent = currentchapter == null ? null : currentchapter.ChapterContents.FirstOrDefault();
+}
+
+
+<div class="row" ng-app="TutorialBoardModule">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4">Hello, @nm</div>
+                    <div class="col-lg-4 col-md-4 col-sm-4"><center><h4>@Model.Course.Title</h4></center></div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 text-right">@DateTime.Now</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-2 col-md-2 col-lg-1 col-xl-1">
+        @*@if (currentchapter != null)
+            {
+                @Html.Action("ChapterList", "StudyBoard", new { @id = currentchapter.Id, @cpcontentid = 0 })
+            }*@
+
+        <nav class="navbar navbar-light navbar-expand-sm px-0 flex-row flex-nowrap">
+            <div class="navbar-collapse collapse" id="navbarWEX">
+                <ul class="nav flex-sm-column flex-row">
+                    <li class="nav-item active">@Html.ActionLink("Home", "Index", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Blogs", "Index", "Blogs", null, new { @class = "nav-link" })</li>
+                    <li class="nav-item">@Html.ActionLink("Contact", "Contact", "Home", null, new { @class = "nav-link" })</li>
+                </ul>
+
+            </div>
+        </nav>
+
+    </div>
+    <div class="col py-2">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <h4>Introduction</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body" style="min-height:300px;">
+                <p>
+                    @Model.Course.Description
+                </p>
+                <hr />
+                <div class="row" style="padding-top:10px;">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+                        <label>Total Chapter : @Model.Course.Chapters.Count</label>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 text-center">
+                        Total Practice Sets : @Model.Course.Tests.Count
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4" style="text-align:right;">
+                        <label>Total Duration : @tDuration</label>
+                    </div>
+                </div>
+
+                <hr />
+
+                @foreach (var item in Model.Course.Chapters)
+                {
+                    <h5>Chapter @item.Name</h5>
+                    <p>
+                        @Html.Raw(item.Description)
+                    </p>
+                }
+                <hr />
+                <div class="row" style="padding-top:10px;">
+                    <div class="col-lg-4 col-md-4 col-sm-4">
+
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 text-center">
+
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 text-right">
+                        @if (currentchapter != null)
+                        {
+                            @Html.ActionLink("Continue >>", "StartStudy", new { @id = currentchapter.Id, @contentid = currentcontent == null ? 0 : currentcontent.Id }, new { @class = "btn btn-lg btn-info", @type = "button" })
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-route.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/angular-sanitize.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/appjs/tutorialboardapp.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TutorialBoard/Controllers/CourseDetailsController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TutorialBoard/Services/courseDetailsService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestDetailsController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TutorialBoard/Services/testDetailsService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TutorialBoard/Services/TestService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TestBoardApp/Controllers/TestSummaryController.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/TutorialBoard/Services/TestSummaryService.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Scripts/jquery.touchFlow.js")"></script>
+}
+
+
+
+
+
+
+
+

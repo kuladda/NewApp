@@ -1,0 +1,194 @@
+﻿@model NewApp.Models.Test.QuestionViewModel
+@{
+    ViewBag.Title = "NewQuestion";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    @*<link href="~/Scripts/summernote/summernote.css" rel="stylesheet" media="screen">*@
+    @*<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet" media="screen">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.9/summernote-bs4.css" rel="stylesheet" media="screen">*@
+
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Add New Question
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "TestSettings", new { id = 0 })">Practice Sets</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("TestQuestions", "TestSettings", new { @id = Model.Test.Id, @groupid = Model.SelectedTestGroup })">Questions</a>
+            </li>
+            <li class="breadcrumb-item active">
+                New Question
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row admin_content">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class=" row">
+                        @if (Model.Test.Course != null)
+                        {
+                            <div class="col-lg-6 col-md-6 col-sm-6">
+                                <label>Course : @Model.Test.Course.Title</label>
+                            </div>
+                        }
+                        <div class="col-lg-6 col-md-6 col-sm-6 text-right">
+                            <label>Test : @Model.Test.Title</label>
+                        </div>
+                    </div>
+                    <hr />
+                    <div class="form-group row">
+
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <br />
+                            <label>@Html.CheckBoxFor(m => m.IsParentQuestion) Parent Question</label>
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="SelectedTestGroup">Select Question Group</label>
+                            @Html.DropDownListFor(m => m.SelectedTestGroup, Model.TestGroupList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SelectedTestGroup, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            <label for="SelectedTestGroup" class="simpleClass">Select Parent Question</label>
+                            @Html.DropDownListFor(m => m.SelectedParentQuestion, Model.ParentQuestions, new { @class = "form-control" })
+                        </div>
+
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            @Html.LabelFor(m => m.QuestionCode)
+                            @Html.TextBoxFor(m => m.QuestionCode, new { @class = "form-control", placeholder = "Test Code" })
+                            @Html.ValidationMessageFor(m => m.QuestionCode, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            @Html.LabelFor(m => m.DisplayOrder)
+                            @Html.TextBoxFor(m => m.DisplayOrder, new { @class = "form-control", placeholder = "Course Title", required = "required" })
+                            @Html.ValidationMessageFor(m => m.DisplayOrder, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            <label for="author">Select Question Pattern<span class="required">*</span></label>
+                            @Html.DropDownListFor(m => m.SelectedQuestionPattern, Model.QuestionPatternList, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.SelectedQuestionPattern, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.CleanQuetionText)
+                            @Html.TextAreaFor(m => m.CleanQuetionText, new { @class = "form-control", @rows = "5", @cols = "100", @style = "resize:none", required = "required" })
+                            @Html.ValidationMessageFor(m => m.CleanQuetionText)
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12">
+                            @Html.LabelFor(m => m.QuetionText)
+                            @Html.TextArea("QuetionText", new { @class = "summernote", @style = "width:100%", @rows = "5" })
+                            @Html.ValidationMessageFor(m => m.QuetionText, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 simpleClass">
+                            @Html.LabelFor(m => m.Description)
+                            @Html.TextAreaFor(m => m.Description, new { @class = "summernote", @style = "width:100%", @rows = "5" })
+                        </div>
+                        <div class="col-lg-12 col-md-12 col-sm-12 simpleClass">
+                            @Html.LabelFor(m => m.AnswerDescription)
+                            @Html.TextAreaFor(m => m.AnswerDescription, new { @class = "summernote", @style = "width:100%", @rows = "5" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            <br />
+                            @Html.CheckBoxFor(m => m.IsTimeLimit)
+                            @Html.LabelFor(m => m.IsTimeLimit)
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            @Html.LabelFor(m => m.TimeLimit)
+                            @Html.TextBoxFor(m => m.TimeLimit, new { @class = "form-control", placeholder = "Max Time Limit" })
+                            @Html.ValidationMessageFor(m => m.TimeLimit, "", new { @class = "field-validation-error" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4 simpleClass">
+                            @Html.LabelFor(m => m.Score)
+                            @Html.TextBoxFor(m => m.Score, new { @class = "form-control", placeholder = "Score of the Question" })
+                            @Html.ValidationMessageFor(m => m.Score, "", new { @class = "field-validation-error" })
+                        </div>
+                    </div>
+
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+                    <hr />
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <span class="fa-stack fa-1x fa-fw">
+                            <i class="fa fa-save fa-stack-1x fa-inverse"></i>
+                        </span>
+                        Save
+                    </button>
+
+                    @Html.ActionLink("Cancel", "TestQuestions", new { @id = Model.Test.Id, @groupid = Model.SelectedTestGroup }, new { @class = "btn btn-primary", @type = "button" })
+
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @*<script type="text/javascript" src="@Url.Content("https://code.jquery.com/jquery-3.2.1.slim.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js")"></script>
+        <script type="text/javascript" src="@Url.Content("https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.9/summernote-bs4.js")"></script>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $('.summernote').summernote({
+                    height: 150
+                });
+            });
+
+        </script>*@
+    <script type="text/javascript" src="@Url.Content("~/Scripts/nicEdit.js")"></script>
+    <script type="text/javascript">
+        bkLib.onDomLoaded(function () {
+            new nicEditor({ iconsPath: '../../Scripts/nicEditorIcons.gif' }).panelInstance('QuetionText');
+            new nicEditor({ iconsPath: '../../Scripts/nicEditorIcons.gif' }).panelInstance('AnswerDescription');
+            new nicEditor({ iconsPath: '../../Scripts/nicEditorIcons.gif' }).panelInstance('Description');
+
+        });
+        $(function () {
+
+            updateParentQuestion();
+
+            $("#IsParentQuestion").change(function () {
+                updateParentQuestion();
+            });
+        });
+
+        function updateParentQuestion() {
+            var mstatus = "false";
+            if ($("#IsParentQuestion").is(':checked')) {
+                mstatus = "true";
+            }
+
+            //var mstatus = $("#IsParentQuestion").val();
+            // alert(mstatus);
+            if (mstatus == "true") {
+                $('.simpleClass').css({ display: 'none' });
+            }
+            else {
+                $('.simpleClass').css({ display: 'block' });
+
+            }
+        }
+    </script>
+}

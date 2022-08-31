@@ -1,0 +1,125 @@
+﻿@model NewApp.Models.Account.ProfileViewModel
+@{
+    ViewBag.Title = "User Profile";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Page Heading/Breadcrumbs -->
+<div class="row">
+    <div class="col-lg-12">
+        <h4 class="page-title">
+            Profile Details
+        </h4>
+        <ol class="breadcrumb admin_content">
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Dashboard")">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("Index", "Admin")">Admin Panel</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="@Url.Action("ManageUser","Account")">Users</a>
+            </li>
+            <li class="breadcrumb-item active">
+                Profile
+            </li>
+        </ol>
+    </div>
+</div>
+<!-- /.row -->
+
+<div class="row">
+    <div class="col-lg-12 col-md-12 col-sm-12">
+
+        <div class="card">
+            @*<div class="card-header">
+                <h3> </h3>
+            </div>*@
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="row form-group">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">First Name <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", placeholder = "First Name", required = "required" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Middle Name</label>
+                            @Html.TextBoxFor(m => m.MiddleName, new { @class = "form-control", placeholder = "Middle Name" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Last Name <font color="red">*</font></label>
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", placeholder = "Last Name", required = "required" })
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Date of Birth</label>
+                            @Html.TextBoxFor(m => m.DateOfBirth, new { @class = "form-control", placeholder = "Date Of Birth" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Gender <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.Gender, Model.GenderList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address </label>
+                            @Html.TextAreaFor(m => m.Address1, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <label for="author">Address </label>
+                            @Html.TextAreaFor(m => m.Address2, new { @class = "form-control", @rows = "3", @cols = "100", @style = "resize:none" })
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select Country <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.CountryId, Model.CountryList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select State <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.StateId, Model.StateList, new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Select District <font color="red">*</font></label>
+                            @Html.DropDownListFor(m => m.DistrictId, Model.DistrictList, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="row form-group">
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">City</label>
+                            @Html.TextBoxFor(m => m.City, new { @class = "form-control", placeholder = "City" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Pincode</label>
+                            @Html.TextBoxFor(m => m.Pincode, new { @class = "form-control", placeholder = "Pincode" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Mobile No</label>
+                            @Html.TextBoxFor(m => m.MobileNo, new { @class = "form-control", placeholder = "Mobile No" })
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-sm-4">
+                            <label for="author">Email Id</label>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email Id" })
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div id="success"></div>
+                                            <!-- For success/fail messages -->
+
+    <button type="submit" class="btn btn-primary" onclick="this.disabled=true;this.value='Please wait...';this.form.submit();">Save</button>
+
+                    @Html.ActionLink("Cancel", "ManageUser", null, new { @class = "btn btn-info", @type = "button" })
+                }
+            </div>
+        </div>
+    </div>
+</div>

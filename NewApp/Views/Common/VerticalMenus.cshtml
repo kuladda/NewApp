@@ -1,0 +1,41 @@
+﻿@model NewApp.Models.Common.VerticalMenuViewModel
+@{
+    Layout = null;
+}
+
+<div class="list-group admin_content">
+    @if (Model.MenuFor == "Administrator")
+    {
+        <a class="list-group-item" href="~/Dashboard/Index">
+            <i class="fa fa-home fa-fw" aria-hidden="true"></i>&nbsp; Dashboard
+        </a>
+        <a class="list-group-item" href="~/Admin/Index">
+            <i class="fa fa-dashboard fa-fw" aria-hidden="true"></i>&nbsp; Admin Panel
+        </a>
+        <a class="list-group-item" href="~/Account/ProfileInfo"><i class="fa fa-user fa-fw" aria-hidden="true"></i>&nbsp; Profile</a>
+        <a class="list-group-item" href="~/Account/ManageUser">
+            <i class="fa fa-users fa-fw" aria-hidden="true"></i>&nbsp; Users
+            <span class="badge badge-danger">@Model.UserCount</span>
+        </a>        
+        <a class="list-group-item" href="~/Course/Index"><i class="fa fa-book fa-fw" aria-hidden="true"></i>&nbsp; Courses <span class="badge badge-danger">@Model.CourseCount</span></a>
+        <a class="list-group-item" href="~/Examination/Index"><i class="fa fa-book fa-fw" aria-hidden="true"></i>&nbsp; Examinations <span class="badge badge-danger">@Model.ExamCount</span></a>
+        <a class="list-group-item" href="~/TestSettings/Index/0"><i class="fa fa-pencil fa-fw" aria-hidden="true"></i>&nbsp; Practice Sets <span class="badge badge-danger">@Model.TestCount</span></a>
+        <a class="list-group-item" href="~/Blogs/BlogAuthors"><i class="fa fa-pencil fa-fw" aria-hidden="true"></i>&nbsp; Bloggers <span class="badge badge-danger">@Model.BloggerCount</span></a>
+        <a class="list-group-item" href="~/Org/">
+            <i class="fa fa-building-o fa-fw" aria-hidden="true"></i>&nbsp; Organizations
+            <span class="badge badge-danger">@Model.OrgCount</span>
+        </a>
+        <a class="list-group-item" href="@Url.Action("Index","Employee",new{id=0})">
+            <i class="fa fa-users fa-fw" aria-hidden="true"></i>&nbsp; Employees
+            <span class="badge badge-danger">@Model.EmpCount</span>
+        </a>
+        <a class="list-group-item" href="@Url.Action("Index","Student",new{id=0})">
+            <i class="fa fa-users fa-fw" aria-hidden="true"></i>&nbsp; Students
+            <span class="badge badge-danger">@Model.StudentCount</span>
+        </a>
+        <a class="list-group-item" href="~/Settings/"><i class="fa fa-cog fa-fw" aria-hidden="true"></i>&nbsp; Settings</a>
+        <a class="list-group-item" href="~/Account/Logout"><i class="fa fa-outdent fa-fw" aria-hidden="true"></i>&nbsp; Log Out</a>
+
+    }
+    
+</div>
